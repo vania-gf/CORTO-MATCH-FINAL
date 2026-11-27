@@ -4,7 +4,6 @@ import streamlit as st
 from streamlit_option_menu import option_menu
 import streamlit.components.v1 as components
 
-
 ### Opción 1: Menú vertical
 opciones_2 = option_menu(
     menu_title="MENÚ: ", 

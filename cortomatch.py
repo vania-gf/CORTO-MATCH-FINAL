@@ -5,11 +5,12 @@ from streamlit_option_menu import option_menu
 import streamlit.components.v1 as components
 
 ### Opción 1: Menú vertical
-opciones_2 = option_menu(
-    menu_title="MENÚ: ", 
-    options=['MATCH', 'DINÁMICA'], 
-    icons=['0-circle','1-circle'], 
-    menu_icon="cast", default_index=0, orientation="horizontal")
+with st.sidebar:
+    opciones_2 = option_menu(
+        menu_title="MENÚ: ", 
+        options=['MATCH', 'DINÁMICA'], 
+        icons=['0-circle','1-circle'], 
+        menu_icon="cast", default_index=0, orientation="horizontal")
 
 if opciones == 'Presentación':
     st.markdown("<h1 style='text-align: center; font-size: 50 px; color: black'>CORTO MATCH</h1>", unsafe_allow_html=True)

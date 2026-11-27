@@ -12,7 +12,7 @@ import streamlit as st
 from streamlit_option_menu import option_menu
 import streamlit.components.v1 as components
 
-### Opción 1: Menú vertical
+### Opción 1: Menú vertical y título
 with st.sidebar:
     opciones = option_menu("Selecciona una sección: ",['MATCH', 'DINÁMICA'] , 
         icons=['0-circle','1-circle'], menu_icon="filetype-py", default_index=0)
@@ -27,11 +27,12 @@ with st.sidebar:
 st.set_page_config(
     page_title="CORTOMATCH",
     page_icon="🎬",
-    layout="wide"
-)
+    layout="wide")
 st.markdown("<h1 style='text-align: center; font-size: 100 px;color: blue'>CORTOMATCH</h1>", unsafe_allow_html=True)
 st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el cortometraje ideal para tu tiempo libre sin dejar historias a la mitad.</p>", unsafe_allow_html=True)
 st.divider()
+
+#Filtro
 
 datos= pd.read_excel("BASE DE DATOS.xlsx")
 #Se quitan espacios invisibles de los nombres de las columnas

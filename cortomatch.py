@@ -1,3 +1,11 @@
+# python -m venv .venv
+# pip install Streamlit
+# pip install streamlit_option_menu
+# pip install streamlit.components.v1
+# python -m streamlit hello
+# python -m streamlit run PC4_trio.py
+
+
 import glob
 import pandas as pd
 import streamlit as st
@@ -16,9 +24,14 @@ with st.sidebar:
   #  icons=['0-circle','1-circle', '2-circle'], 
   #  menu_icon="cast", default_index=0, orientation="horizontal")
 
-if opciones == 'Presentación':
-    st.markdown("<h1 style='text-align: center; font-size: 50 px; color: black'>CORTO MATCH</h1>", unsafe_allow_html=True)
-
+st.set_page_config(
+    page_title="CORTOMATCH",
+    page_icon="🎬",
+    layout="wide"
+)
+st.markdown("<h1 style='text-align: center;'>CORTOMATCH</h1>", unsafe_allow_html=True)
+st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el cortometraje ideal para tu tiempo libre sin dejar historias a la mitad.</p>", unsafe_allow_html=True)
+st.divider()
 
 datos= pd.read_excel("BASE DE DATOS.xlsx")
 #Se quitan espacios invisibles de los nombres de las columnas

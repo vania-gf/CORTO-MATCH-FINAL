@@ -29,7 +29,7 @@ st.set_page_config(
     page_icon="🎬",
     layout="wide"
 )
-st.markdown("<h1 style='text-align: center; font-size: 90 px;color: blue'>CORTOMATCH</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='text-align: center; font-size: 100 px;color: blue'>CORTOMATCH</h1>", unsafe_allow_html=True)
 st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el cortometraje ideal para tu tiempo libre sin dejar historias a la mitad.</p>", unsafe_allow_html=True)
 st.divider()
 

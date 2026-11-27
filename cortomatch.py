@@ -6,12 +6,14 @@ import streamlit.components.v1 as components
 
 
 ### Opción 1: Menú vertical
-with st.sidebar:
-    opciones = option_menu("MENÚ: ",['MATCH', 'DINÁMICA'] , 
-        icons=['0-circle','1-circle'], menu_icon="filetype-py", default_index=0)
+opciones_2 = option_menu(
+    menu_title="Selecciona una sección: ", 
+    options=['Presentación', 'Experiencia', 'Gráficos'], 
+    icons=['0-circle','1-circle', '2-circle'], 
+    menu_icon="cast", default_index=0, orientation="horizontal")
 
 if opciones == 'Presentación':
-    st.markdown("<h1 style='text-align: center; font-size: 50 px; color: black'>CORTO MATCH</h1>", unsafe_allow_html=True)
+    st.markdown("<h1 style='text-align: center; font-size: 50 px; color: black'>Nombre del blog</h1>", unsafe_allow_html=True)
 
 #TITULO Y FRASE
 st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el cortometraje ideal para tu tiempo libre sin dejar historias a la mitad.</p>", unsafe_allow_html=True)

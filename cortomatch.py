@@ -110,7 +110,7 @@ if boton_buscar:
         
     for indice, corto in mostrar_df.head(10).iterrows():
         with st.container(border=True):
-            col1, col2 = st.colums([1, 3])
+            col1, col2 = st.columns([1, 3])
             
             with col1: 
                 url_portada = str(corto["Portada"]).strip()

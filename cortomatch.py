@@ -80,7 +80,7 @@ with st.form("filtro_cortos"):
     boton_buscar = st.form_submit_button("Recomendar cortometrajes", use_container_width=True)
 
 #RESULTADOS DE BÚSQUEDA
-if buscar: 
+if boton_buscar: 
     cortos=datos[datos["intervalos"] == intervalo_seleccionado]
     resultado = cortos
 

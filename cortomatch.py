@@ -131,7 +131,7 @@ if boton_buscar:
     # Cortos dentro del tiempo elegido
     cortos_tiempo=datos[datos["intervalos"] == intervalo_seleccionado]
     # Preferencias que haya elegido la persona
-    cantidad:preferencias = 0
+    cantidad_preferencias = 0
     if genero_seleccionado != "Cualquiera":
         cantidad_preferencias = cantidad_preferencias + 1
     if edad_seleccionada != "Cualquiera":

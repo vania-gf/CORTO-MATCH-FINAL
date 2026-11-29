@@ -116,26 +116,6 @@ with st.form("filtro_cortos"):
 
     boton_buscar = st.form_submit_button("Recomendar cortometrajes", use_container_width=True)
 
-#ESTADISTICAS DEL CATALOGO
-
-st.markdown("<h2 style='text-align: center; color: #3F48A5;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True)
-
-total_cortos = len(datos)
-duracion_promedio = round(datos["minutos"].mean(), 1)
-puntuaciones = pd.to_numeric(datos["Puntuación"], errors="coerce")
-puntuacion_promedio = round(puntuaciones.mean(), 1)
-
-a1, a2, a3 = st.columns(3)
-with a1: 
-    with st.container(border=True):
-        st.metric("Cortometrajes", total_cortos)
-with a2: 
-    with st.container(border=True):
-        st.metric("Duración promedio", f"{duracion_promedio} min")
-with a3: 
-    with st.container(border=True):
-        st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
-
 #RESULTADOS DE BÚSQUEDA
 if boton_buscar: 
     # Cortos dentro del tiempo elegido
@@ -277,6 +257,26 @@ if boton_buscar:
 st.divider()
 
 # Fila de g´raficos de barras
+#ESTADISTICAS DEL CATALOGO
+
+st.markdown("<h2 style='text-align: center; color: #3F48A5;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True)
+
+total_cortos = len(datos)
+duracion_promedio = round(datos["minutos"].mean(), 1)
+puntuaciones = pd.to_numeric(datos["Puntuación"], errors="coerce")
+puntuacion_promedio = round(puntuaciones.mean(), 1)
+
+a1, a2, a3 = st.columns(3)
+with a1: 
+    with st.container(border=True):
+        st.metric("Cortometrajes", total_cortos)
+with a2: 
+    with st.container(border=True):
+        st.metric("Duración promedio", f"{duracion_promedio} min")
+with a3: 
+    with st.container(border=True):
+        st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
+
 w1, w2, w3 = st.columns(3)
 with w1: 
      st.image("generos_seleccionados_sin_fondo.png")

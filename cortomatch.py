@@ -137,7 +137,7 @@ with a2:
         st.metric("Duración promedio", f"{duracion_promedio} min")
 with a3: 
     with st.container(border=True):
-        st.metric("Puntuación promedio", f"⭐ {puntuación_promedio}/10")
+        st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
 
 # Fila de g´raficos de barras
 w1, w2, w3 = st.columns(3)

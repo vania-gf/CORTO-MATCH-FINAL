@@ -268,7 +268,7 @@ st.divider()
 #GRÁFICOS ESTADÍSTICOS 
 st.subheader("Estadísticas Generales del Catálogo CORTOMATCH")
 
-g1, g2, g3 = st.colums(3)
+g1, g2, g3 = st.columns(3)
 with g1:
     st.image("para_cada_etapa_una_historia.png")
 with g2: 

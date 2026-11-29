@@ -234,7 +234,7 @@ if boton_buscar:
                     url_portada = str(corto["Portada"]).strip()
                     if url_portada.startswith("http"):
                         st.markdown(
-                            f"<img src='{url_portada}' style='width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; '>",
+                            f"<img src='{url_portada}' style='width: 100%; aspect-ratio: 2 / 3; object-fit: contain; background-color:#f0f2f6; border-radius: 8px; '>",
                             unsafe_allow_html=True
                         )
                     else:

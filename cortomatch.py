@@ -115,7 +115,7 @@ if boton_buscar:
             with col1: 
                 url_portada = str(corto["Portada"]).strip()
                 if url_portada.startswith("http"):
-                    st.image(url_portada, use_container_with=True)
+                    st.image(url_portada, use_container_width=True)
                 else:
                     st.into("Sin portada")
             

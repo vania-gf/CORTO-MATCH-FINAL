@@ -168,7 +168,7 @@ if boton_buscar:
                 motivos = motivos + "diálogos, "
 
         if categoria_elegida != "Cualquiera":
-            if str(corto["Categoria"].strip() == categoria_elegida: 
+            if str(corto["Categoria"]).strip() == categoria_elegida: 
                 puntaje = puntaje + 1 
                 coincidencias = coincidencias + 1 
                 motivos = motivos + "categoría, "

@@ -33,7 +33,7 @@ st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la pl
 st.divider()
 
 #Filtro
-datos= pd.read_excel("BASE DE DATOS.xlsx")
+datos= pd.read_csv("BASE DE DATOS.cvs")
 #Se quitan espacios invisibles de los nombres de las columnas
 datos.columns = datos.columns.str.strip()
 #Creación de una columna para los diálogos

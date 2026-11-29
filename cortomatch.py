@@ -175,12 +175,12 @@ if boton_buscar:
                 coincidencias = coincidencias + 1 
                 motivos = motivos + "categoría, "
 
-        lista_puntajes.append(puntaje)
+        lista_puntaje.append(puntaje)
         lista_cantidad_coincidencias.append(coincidencias)
         lista_motivos.append(motivos)
 
     resultado = cortos_tiempo.copy()
-    resultado["puntaje"] = lista_puntajes
+    resultado["puntaje"] = lista_puntaje
     resultado["coincidencias"] = lista_cantidad_coincidencias
     resultado["motivos"] = lista_motivos
 

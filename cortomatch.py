@@ -6,34 +6,28 @@
 # python -m streamlit run PC4_trio.py
 
 
-import glob
 import pandas as pd
 import streamlit as st
 from streamlit_option_menu import option_menu
 import streamlit.components.v1 as components
+
+st.set_page_config(
+    page_title="CORTOMATCH",
+    page_icon="🎬",
+    layout="wide"
+)
+
+st.markdown("<h1 style='text-align: center; font-size: 100 px;color: blue'>CORTOMATCH</h1>", unsafe_allow_html=True)
+st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el cortometraje ideal para tu tiempo libre sin dejar historias a la mitad.</p>", unsafe_allow_html=True)
+st.divider()
 
 ### Opción 1: Menú vertical y título
 with st.sidebar:
     opciones = option_menu("Selecciona una sección: ",['MATCH', 'DINÁMICA'] , 
         icons=['0-circle','1-circle'], menu_icon="filetype-py", default_index=0)
 
-### Opción 2: Menú horizontal
-#opciones_2 = option_menu(
-  #  menu_title="Selecciona una sección: ", 
-   # options=['Presentación', 'Experiencia', 'Gráficos'], 
-  #  icons=['0-circle','1-circle', '2-circle'], 
-  #  menu_icon="cast", default_index=0, orientation="horizontal")
-
-st.set_page_config(
-    page_title="CORTOMATCH",
-    page_icon="🎬",
-    layout="wide")
-st.markdown("<h1 style='text-align: center; font-size: 100 px;color: blue'>CORTOMATCH</h1>", unsafe_allow_html=True)
-st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el cortometraje ideal para tu tiempo libre sin dejar historias a la mitad.</p>", unsafe_allow_html=True)
-st.divider()
-
 #Filtro
-datos= pd.read_csv("BASE DE DATOS.cvs")
+datos= pd.read_excel("BASE DE DATOS.xlsx")
 #Se quitan espacios invisibles de los nombres de las columnas
 datos.columns = datos.columns.str.strip()
 #Creación de una columna para los diálogos

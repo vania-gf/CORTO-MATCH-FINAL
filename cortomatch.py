@@ -108,7 +108,7 @@ if boton_buscar:
         st.warnign(f"No hubo coincidencia exacta con todos los filtros, pero aquí tienes **{len(cortos)}** opciones de{intervalo_seleccionado} min:")
         mostrar_df = cortos
         
-    for indice, corto in mostrar_df.head(10).interrows():
+    for indice, corto in mostrar_df.head(10).iterrows():
         with st.container(border=True):
             col1, col2 = st.colums([1, 3])
             

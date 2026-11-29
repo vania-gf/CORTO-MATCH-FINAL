@@ -64,7 +64,7 @@ lista_categorias = ["Cualquiera"] + list(datos["Categoria"].unique())
 #FORMULARIO DE FILTRADO
 st.subheader("Encuentra tu cortometraje ideal")
 with st.form("filtro_cortos"):
-    f1, f2, f3 = st.columns(3)
+    col1, col2, col3 = st.columns(3)
     with col1:
         intervalo_seleccionado = st.selectbox("1. Tiempo disponible (min)", lista_intervalos)
     with col2:

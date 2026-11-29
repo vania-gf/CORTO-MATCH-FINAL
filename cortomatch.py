@@ -124,7 +124,7 @@ st.markdown("<h2 style='text-align: center; color: #3F48A5;'>Estadísticas del c
 st.caption("Conoce de un vistazo qué hay en CORTOMATCH")
 
 total_cortos = len(datos)
-duracion_promedio = round(datos["Minutos"].mean(), 1)
+duracion_promedio = round(datos["minutos"].mean(), 1)
 puntuaciones = pd.to_numeric(datos["Puntuación"], errors="coerce")
 puntuacion_promedio = round(puntuaciones.mean(), 1)
 

@@ -233,7 +233,10 @@ if boton_buscar:
                 with c1:
                     url_portada = str(corto["Portada"]).strip()
                     if url_portada.startswith("http"):
-                        st.image(url_portada)
+                        st.markdown(
+                            f"<img src='{url_portada}' style='width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; '>",
+                            unsafe_allow_html=True
+                        )
                     else:
                         st.into("Sin portada")
             

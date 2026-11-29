@@ -207,7 +207,7 @@ if boton_buscar:
         for indice, corto in top3.iterrows():
             numero = numero + 1
 
-            titulos = corto["Título"]
+            titulo = corto["Títulos"]
             minutos = corto["minutos"]
             edad = corto["Clasificación por edad"]
             categoria = corto["Categoria"]

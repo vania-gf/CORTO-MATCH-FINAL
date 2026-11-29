@@ -70,7 +70,7 @@ for texto in datos["Especificaciones"]:
 datos["dialogo_limpio"]=lista_dialogos_limpios
 
 # Links de Disney+ 
-hoja = load_workbook("BASE DE DATOS.xlsx").active 
+hoja = load_workbook("BASEDEDATOS.xlsx").active 
 
 encabezados = []
 for celda in hoja[1]:

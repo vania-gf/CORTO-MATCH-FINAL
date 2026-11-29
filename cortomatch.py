@@ -96,7 +96,7 @@ if buscar:
         resultado = resultado[resultado["Clasificación por edad"] == edad_seleccionada]
     if dialogo_seleccionado != "Cualquiera":
         resultado = resultado[resultado["dialogo_limpio"] == dialogo_seleccionado]
-    if categoria_seleccionada != "Cualquiera"
+    if categoria_seleccionada != "Cualquiera":
         resultado = resultado[resultado["Categoria"] == categoria_seleccionada]
 
     if len(resultado) > 0:

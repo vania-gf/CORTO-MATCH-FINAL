@@ -105,7 +105,7 @@ with st.form("filtro_cortos"):
     with col1:
         intervalo_seleccionado = st.selectbox("1. Tiempo disponible (min)", lista_intervalos)
     with col2:
-        genero_seleccionado = st.selectbox("2. Género preferido", lista_generos)
+        genero_seleccionado = st.selectbox("2. Género preferido", lista_genero)
     with col3:
         edad_seleccionada = st.selectbox("3. Clasificación por edad", lista_edades)
     

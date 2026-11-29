@@ -58,7 +58,7 @@ for fila_genero in datos["Género"]:
 lista_intervalos =["2-5","6-10","11-20","21-41"]
 lista_edades =["Cualquiera", "0+", "7+", "10+", "12+"]
 lista_dialogos =["Cualquiera", "Con diálogos","Sin diálogos", "Con narración"]
-lista_categorias = ["Cualquiera"] + list(datos["Categoría"].unique())
+lista_categorias = ["Cualquiera"] + list(datos["Categoria"].unique())
 
 
 #FORMULARIO DE FILTRADO

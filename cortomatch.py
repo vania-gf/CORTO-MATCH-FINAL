@@ -153,7 +153,7 @@ with w3:
         st.markdown("**Años de estreno**")
         st.image("coleccion_periodos_sin_fondo.png")
 # Gráficos circulares
- margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
+margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
 with p1:
     with st.container(border=True)
         st.markdown("**Puntuaciones**")

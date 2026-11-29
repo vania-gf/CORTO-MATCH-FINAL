@@ -155,7 +155,7 @@ with w3:
 # Gráficos circulares
 margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
 with p1:
-    with st.container(border=True)
+    with st.container(border=True): 
         st.markdown("**Puntuaciones**")
         st.image("distribucion_puntuaciones_sin_fondo.png")
 with p2: 

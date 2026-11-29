@@ -93,10 +93,10 @@ if len(lista_links) == len(datos):
 
 # SECCIÓN MATCH
 if opciones == "MATCH":         
-lista_intervalos =["2-10","11-20","21-30","31-41"]
-lista_edades =["Cualquiera", "0+", "7+", "10+", "12+"]
-lista_dialogos =["Cualquiera", "Con diálogos","Sin diálogos", "Con narración"]
-lista_categorias = ["Cualquiera"] + list(datos["Categoria"].unique())
+    lista_intervalos =["2-10","11-20","21-30","31-41"]
+    lista_edades =["Cualquiera", "0+", "7+", "10+", "12+"]
+    lista_dialogos =["Cualquiera", "Con diálogos","Sin diálogos", "Con narración"]
+    lista_categorias = ["Cualquiera"] + list(datos["Categoria"].unique())
 
 #FORMULARIO DE FILTRADO
 st.subheader("Encuentra tu cortometraje ideal")

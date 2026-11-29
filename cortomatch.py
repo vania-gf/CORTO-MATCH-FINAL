@@ -33,7 +33,6 @@ st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la pl
 st.divider()
 
 #Filtro
-
 datos= pd.read_excel("BASE DE DATOS.xlsx")
 #Se quitan espacios invisibles de los nombres de las columnas
 datos.columns = datos.columns.str.strip()
@@ -54,20 +53,8 @@ for texto in datos["Especificaciones"]:
 datos["dialogo_limpio"]=lista_dialogos_limpios
 
 st.subheader("Encuentra tu cortometraje ideal")
-
-lista_generos =["Cualquiera"]
-for fila_genero in datos["Género"]:
-  generos_separados =str(fila_genero).split(",")
-  for g in generos_separados:
-    genero_limpio =g.strip()
-    if genero_limpio not in lista_generos and genero_limpio !="":
-      lista_generos.append(genero_limpio)
-lista_intervalos =["2-5","6-10","11-20","21-41"]
-lista_edades =["Cualquiera", "0+", "7+", "10+", "12+"]
-lista_dialogos =["Cualquiera", "Con diálogos","Sin diálogos", "Con narración"]
-lista_categorias = ["Cualquiera"] + list(datos["Categoría"].unique())
-with st.form("barra_filtros"):
-    col1, col2, col3 = st.columns(3)
+with st.form("filtro_cortos):
+    f1, f2, f3 = st.columns(3)
     with col1:
         intervalo_seleccionado = st.selectbox("1. Tiempo disponible (min)", lista_intervalos)
     with col2:
@@ -81,3 +68,54 @@ with st.form("barra_filtros"):
         categoria_elegida = st.selectbox("5. Categoría", lista_categorias)
 
     boton_buscar = st.form_submit_button("Recomendar cortometrajes", use_container_width=True)
+#RESULTADOS DE BÚSQUEDA
+if buscar: 
+    cortos=df[df["intervalos"] == sel_intervalo]
+    resultado = cortos.copy()
+
+    if sel_genero != "Cualquiera":
+        resultado = resultado[resultado["Género"].str.contains(sel_genero, case=False, na=False)]
+    if sel_edad != "Cualquiera":
+        resultado = resultado[resultado["Clasificación por edad"] == sel_edad]
+    if sel_dialogo != "Cualquiera":
+        resultado = resultado[resultado["dialogo_limpio"] == sel_dialogo]
+    if sel_categoria != "Cualquiera"
+        resultado = resultado[resultado["Categoria"] == sel_categoria]
+
+    if len(resultado) > 0:
+        st.success(f"¡Encontramos **{len(resultado)}** cortometrajes exactos para ti!")
+        mostrar_df = cortos
+
+    for corto in mostrar_df.head(10).interrows():
+        with st.container(border=True):
+            col1, col2 = st.colums([1, 3])
+            with col1: 
+                url_portada = str(corto["Portada"]).strip()
+                if url_portada.starwith("http"):
+                    st.image(url_portada, use_container_with=True)
+                else:
+                    st.into("Sin portada")
+            with col2: 
+                st.markdown(f"###{corto["Títulos"]}({corto["Duración"]})")
+                st.markdown(
+                    f"**Intervalo:**'{corto["intervalos"]}min' |"
+                    f"**Edad:**'{corto["Clasificación por edad"]}' |"
+                    f"**Categoría:**'{corto["Categoria"]}' |"
+                    f"**Estreno:**'{corto["Fecha de estreno"]}"
+                )
+                st.markdown(f"**Género:**{corto["Género"]} | **Especificaciones:**{corto['Especificaciones']}")
+                st.write(f"**Sinopsis:** {corto['Sinopsis']}")
+
+                link = str(corto[corto["Link plataforma"]).strip()
+                if link.startswith("http"):
+                    st.link_button("Ver en Disney+", link)
+                with st.expander("Ver ficha técnica completa"):
+                    st.write(f"Dirección:**{corto['Dirección']}")
+                    st.write(f"Elenco:**{corto['Elenco']}")
+                    st.write(f"Banda sonora:**{corto['Banda sonora']}")
+                    st.write(f"País:**{corto['País']}")
+                    st.write(f"Premios:**{corto['Premios']}")
+st.divider()
+#GRÁFICOS ESTADÍSTICOS 
+st.subheader("Estadísticas Generales del Catálogo")
+

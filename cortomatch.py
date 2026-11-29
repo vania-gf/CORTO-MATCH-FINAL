@@ -74,7 +74,7 @@ hoja = load_workbook("BASE DE DATOS.xlsx").active
 
 encabezados = []
 for celda in hoja[1]:
-    encabezados.append(str(celda.value).strp())
+    encabezados.append(str(celda.value).strip())
 
 posicion_link = encabezados.index("Link plataforma")
 

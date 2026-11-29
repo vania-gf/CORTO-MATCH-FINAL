@@ -276,10 +276,10 @@ with g2:
 with g3:
     st.image("coleccion_periodos_sin_fondo.png")
 
-g4, g5 = st.columns(2)
-with g4:
+f1, f2 = st.columns(2)
+with f1:
     st.image("distribucion_puntuaciones_sin_fondo.png", width=400)
-with g5: 
+with f2: 
     st.image("para_cada_etapa_una_historia.png", width=400)
 st.divider()
 

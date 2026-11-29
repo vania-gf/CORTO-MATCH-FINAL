@@ -128,7 +128,7 @@ if buscar:
                 st.markdown(f"**Género:**{corto["Género"]} | **Especificaciones:**{corto['Especificaciones']}")
                 st.write(f"**Sinopsis:** {corto['Sinopsis']}")
 
-                link = str(corto[corto["Link plataforma"]).strip()
+                link = str(corto[corto["Link plataforma"]]).strip()
                 if link.startswith("http"):
                     st.link_button("Ver en Disney+", link)
                     

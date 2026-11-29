@@ -1,5 +1,1 @@
-glob
-streamlit
-pandas
-openpyxl
 streamlit_option_menu

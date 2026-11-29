@@ -153,7 +153,7 @@ if boton_buscar:
 
         if genero_seleccionado != "Cualquiera":
             if genero_seleccionado.lower() in str(corto["Género"]).lower():
-                puntaje = puntake + 3
+                puntaje = puntaje + 3
                 coincidencias = coincidencias + 1
                 motivos = motivos + "género, "
 

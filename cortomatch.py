@@ -121,7 +121,6 @@ with st.form("filtro_cortos"):
 #ESTADISTICAS DEL CATALOGO
 
 st.markdown("<h2 style='text-align: center; color: #3F48A5;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True)
-st.caption("Conoce de un vistazo qué hay en CORTOMATCH")
 
 total_cortos = len(datos)
 duracion_promedio = round(datos["minutos"].mean(), 1)

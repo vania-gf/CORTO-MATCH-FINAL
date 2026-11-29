@@ -20,7 +20,6 @@ st.set_page_config(
 
 st.markdown("<h1 style='text-align: center; font-size: 100 px;color: blue'>CORTOMATCH</h1>", unsafe_allow_html=True)
 st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el cortometraje ideal para tu tiempo libre sin dejar historias a la mitad.</p>", unsafe_allow_html=True)
-st.divider()
 
 ### Opción 1: Menú vertical y título
 with st.sidebar:
@@ -100,7 +99,6 @@ if opciones == "MATCH":
     lista_categorias = ["Cualquiera"] + list(datos["Categoria"].unique())
 
 #FORMULARIO DE FILTRADO
-st.subheader("Encuentra tu cortometraje ideal")
 with st.form("filtro_cortos"):
     col1, col2, col3 = st.columns(3)
     with col1:

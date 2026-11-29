@@ -52,7 +52,7 @@ for fila_genero in datos["Género"]:
   generos_separados =str(fila_genero).split(",")
   for g in generos_separados:
     genero_limpio =g.strip()
-    if genero_limpio not in lista_generos and genero_limpio !="":
+    if genero_limpio not in lista_generos and genero_limpio != "" and genero_limpio != "nan":
       lista_generos.append(genero_limpio)
         
 lista_intervalos =["2-5","6-10","11-20","21-41"]
@@ -81,17 +81,17 @@ with st.form("filtro_cortos"):
 
 #RESULTADOS DE BÚSQUEDA
 if buscar: 
-    cortos=df[df["intervalos"] == intervalo_seleccionado]
+    cortos=datos[datos["intervalos"] == intervalo_seleccionado]
     resultado = cortos
 
     if genero_seleccionado != "Cualquiera":
         resultado = resultado[resultado["Género"].str.contains(genero_seleccionado, case=False, na=False)]
     if edad_seleccionada != "Cualquiera":
         resultado = resultado[resultado["Clasificación por edad"] == edad_seleccionada]
-    if dialogo_seleccionado != "Cualquiera":
-        resultado = resultado[resultado["dialogo_limpio"] == dialogo_seleccionado]
-    if categoria_seleccionada != "Cualquiera":
-        resultado = resultado[resultado["Categoria"] == categoria_seleccionada]
+    if dialogo_elegido != "Cualquiera":
+        resultado = resultado[resultado["dialogo_limpio"] == dialogo_elegido]
+    if categoria_elegida != "Cualquiera":
+        resultado = resultado[resultado["Categoria"] == categoria_elegida]
 
     if len(resultado) > 0:
         st.success(f"¡Encontramos **{len(resultado)}** cortometrajes exactos para ti!")
@@ -122,7 +122,7 @@ if buscar:
                 st.markdown(f"**Género:**{corto["Género"]} | **Especificaciones:**{corto['Especificaciones']}")
                 st.write(f"**Sinopsis:** {corto['Sinopsis']}")
 
-                link = str(corto[corto["Link plataforma"]]).strip()
+                link = str(corto["Link plataforma"]).strip()
                 if link.startswith("http"):
                     st.link_button("Ver en Disney+", link)
                     

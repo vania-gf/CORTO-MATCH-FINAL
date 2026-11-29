@@ -238,7 +238,7 @@ if boton_buscar:
                         st.into("Sin portada")
             
             with c2: 
-                st.markdown(f"###{numero}.{titulo}")
+                st.markdown(f"{numero}.**{titulo}**")
                 if cantidad_preferencias > 0 and cantidad > 0:
                     st.success(f"Coincide en {cantidad} de {cantidad_preferencias} preferencias: {motivos}")
 

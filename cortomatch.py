@@ -93,6 +93,7 @@ if len(lista_links) == len(datos):
 
 # SECCIÓN MATCH
 if opciones == "MATCH":         
+    lista_genero = ["Cualquiera", "Drama", "Fantasía","Comedia", "Ciencia ficción", "Romance", "Documental", "La aventura de crecer", "Terror", "Deportes", "Supervivencia", "Baile", "Animación", "Musical", "Acción y aventura", "Crimen", "Animales y naturaleza", "Parodia", "Cine negro", "Amistad", "Héroes y heroínas"]
     lista_intervalos =["2-10","11-20","21-30","31-41"]
     lista_edades =["Cualquiera", "0+", "7+", "10+", "12+"]
     lista_dialogos =["Cualquiera", "Con diálogos","Sin diálogos", "Con narración"]

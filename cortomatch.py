@@ -270,17 +270,17 @@ st.subheader("Estadísticas Generales del Catálogo CORTOMATCH")
 
 g1, g2, g3 = st.columns(3)
 with g1:
-    st.image("para_cada_etapa_una_historia.png")
-with g2: 
     st.image("generos_seleccionados_sin_fondo.png")
-with g3:
+with g2: 
     st.image("duracion_intervalos_colores.png")
+with g3:
+    st.image("coleccion_periodos_sin_fondo.png")
 
 g4, g5 = st.columns(2)
 with g4:
     st.image("distribucion_puntuaciones_sin_fondo.png")
 with g5: 
-    st.image("coleccion_periodos_sin_fondo.png")
+    st.image("para_cada_etapa_una_historia.png")
 st.divider()
 
 

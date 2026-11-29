@@ -32,6 +32,15 @@ datos= pd.read_excel("BASE DE DATOS.xlsx")
 datos.columns = datos.columns.str.strip()
 #Creación de una columna para los diálogos
 lista_dialogos_limpios=[]
+#ANADIDO
+datos["minutos"] = datos["Duración"].str.extract(r"(\d+)")[0].astype(float)
+
+# Intervalos calculados (la columna "Intervalo" del Excel está dañada)
+datos["intervalos"] = pd.cut(
+    datos["minutos"],
+    bins=[0, 10, 20, 30, 100],
+    labels=["2-10", "11-20", "21-30", "31-41"]
+).astype(str)
 
 for texto in datos["Especificaciones"]:
   texto_minuscula = str(texto).lower()
@@ -55,11 +64,10 @@ for fila_genero in datos["Género"]:
     if genero_limpio not in lista_generos and genero_limpio != "" and genero_limpio != "nan":
       lista_generos.append(genero_limpio)
         
-lista_intervalos =["2-5","6-10","11-20","21-41"]
+lista_intervalos =["2-10","11-20","21-30","31-41"]
 lista_edades =["Cualquiera", "0+", "7+", "10+", "12+"]
 lista_dialogos =["Cualquiera", "Con diálogos","Sin diálogos", "Con narración"]
 lista_categorias = ["Cualquiera"] + list(datos["Categoria"].unique())
-
 
 #FORMULARIO DE FILTRADO
 st.subheader("Encuentra tu cortometraje ideal")

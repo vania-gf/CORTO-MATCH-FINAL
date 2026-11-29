@@ -24,45 +24,82 @@ st.divider()
 ### Opción 1: Menú vertical y título
 with st.sidebar:
     opciones = option_menu("Selecciona una sección: ",['MATCH', 'DINÁMICA'] , 
-        icons=['0-circle','1-circle'], menu_icon="filetype-py", default_index=0)
+        icons=['0-circle','1-circle'], menu_icon="film", default_index=0)
 
 #Filtro
 datos= pd.read_excel("BASE DE DATOS.xlsx")
 #Se quitan espacios invisibles de los nombres de las columnas
 datos.columns = datos.columns.str.strip()
-#Creación de una columna para los diálogos
-lista_dialogos_limpios=[]
-#ANADIDO
-datos["minutos"] = datos["Duración"].str.extract(r"(\d+)")[0].astype(float)
 
-# Intervalos calculados (la columna "Intervalo" del Excel está dañada)
-datos["intervalos"] = pd.cut(
-    datos["minutos"],
-    bins=[0, 10, 20, 30, 100],
-    labels=["2-10", "11-20", "21-30", "31-41"]
-).astype(str)
+#Cálculamos los minutos y el intervalo de cada corto
+lista_minutos = []
+lista_intervalos_calculados = []
+#ANADIDO
+for duracion in datos["Duración"]:
+    texto = str(duracion)
+    numero = int(texto.split()[0])
+    lista_munitos.append(numero)
+
+    if numero <=10:
+        lista_intervalos_calculados.append("2-10")
+    elif numero <=20:
+        lista_intervalos_calculados.append("11-20")
+    elif numero <=30:
+        lista_intervalos_calculados.append("21-30")
+    else: 
+        lista_intervalos_calculados.append("31-41")
+
+datos["minutos"] = lista_minutos
+datos["intervalos"] = lista_intervalos_calculados
+# Creamos columna de dialogos limpia 
+lista_dialogos_limpios = []
 
 for texto in datos["Especificaciones"]:
-  texto_minuscula = str(texto).lower()
+    texto_minuscula = str(texto).lower()
+    texto_minuscula = texto_minuscula.replace(" ", " ") # se quitan espacios dobles
 
-  if "no contiene" in texto_minuscula or "sin diálogos" in texto_minuscula:
-    lista_dialogos_limpios.append("Sin diálogos")
-  elif "narración" in texto_minuscula:
-    lista_dialogos_limpios.append("Con narración")
-  else:
-    lista_dialogos_limpios.append("Con diálogos")
+    if "no contiene" in texto_minuscula or "sin diálogos" in texto_minuscula:
+        lista_dialogos_limpios.append("Sin diálogos")
+    elif "narración" in texto_minuscula:
+        lista_dialogos_limpios.append("Con narración")
+    else:
+        lista_dialogos_limpios.append("Con diálogos")
 
 #Guardamos la lista nueva como una columna en nuestra tabla
 datos["dialogo_limpio"]=lista_dialogos_limpios
 
-#MENÚS DESPLEGABLES
-lista_generos =["Cualquiera"]
-for fila_genero in datos["Género"]:
-  generos_separados =str(fila_genero).split(",")
-  for g in generos_separados:
-    genero_limpio =g.strip()
-    if genero_limpio not in lista_generos and genero_limpio != "" and genero_limpio != "nan":
-      lista_generos.append(genero_limpio)
+# Links de Disney+ 
+hoja = load_workbook("BASE DE DATOS.xlsx").active 
+
+encabezados = []
+for celda in hoja[1]:
+    encabezados.append(str(celda.value).strp())
+
+posicion_link = encabezados.index("Link plataforma")
+
+lista_links = []
+for fila in hoja.iter_rows(min_row=2):
+    celda = fila[posicion_link]
+    link = ""
+    if celda.hyperlink is not None and celda.hyperlink.target is not None: 
+        link = str(celda.hyperlink.target)
+    elif celda.value is not None: 
+        link = str(celda.value)
+    lista_links.append(link.strip())
+
+if len(lista_links) == len(datos):
+    datos["Link plataforma"] = lista_links
+
+# SECCIÓN MATCH
+if opciones = "MATCH": 
+
+    lista_generos =["Cualquiera"]
+    for fila_genero in datos["Género"]:
+        generos_separados =str(fila_genero).split(",")
+        for g in generos_separados:
+            genero_limpio =g.strip()
+            if genero_limpio not in lista_generos and genero_limpio != "" and genero_limpio != "nan":
+                lista_generos.append(genero_limpio)
         
 lista_intervalos =["2-10","11-20","21-30","31-41"]
 lista_edades =["Cualquiera", "0+", "7+", "10+", "12+"]
@@ -79,6 +116,7 @@ with st.form("filtro_cortos"):
         genero_seleccionado = st.selectbox("2. Género preferido", lista_generos)
     with col3:
         edad_seleccionada = st.selectbox("3. Clasificación por edad", lista_edades)
+    
     col4, col_5 = st.columns(2)
     with col4:
         dialogo_elegido = st.selectbox("4. Preferencia de diálogos", lista_dialogos)
@@ -89,46 +127,119 @@ with st.form("filtro_cortos"):
 
 #RESULTADOS DE BÚSQUEDA
 if boton_buscar: 
-    cortos=datos[datos["intervalos"] == intervalo_seleccionado]
-    resultado = cortos
-
+    # Cortos dentro del tiempo elegido
+    cortos_tiempo=datos[datos["intervalos"] == intervalo_seleccionado]
+    # Preferencias que haya elegido la persona
     if genero_seleccionado != "Cualquiera":
-        resultado = resultado[resultado["Género"].str.contains(genero_seleccionado, case=False, na=False)]
+        cantidad_preferencias = cantidad_preferencias + 1
     if edad_seleccionada != "Cualquiera":
-        resultado = resultado[resultado["Clasificación por edad"] == edad_seleccionada]
+        cantidad_preferencias = cantidad_preferencias + 1
     if dialogo_elegido != "Cualquiera":
-        resultado = resultado[resultado["dialogo_limpio"] == dialogo_elegido]
+        cantidad_preferencias = cantidad_preferencias + 1
     if categoria_elegida != "Cualquiera":
-        resultado = resultado[resultado["Categoria"] == categoria_elegida]
+       cantidad_preferencias = cantidad_preferencias + 1
 
-    if len(resultado) > 0:
-        st.success(f"¡Encontramos **{len(resultado)}** cortometrajes exactos para ti!")
-        mostrar_df = resultado
+    # Le damos puntos a cada corto según coincida con las preferencias 
+    lista_puntaje = []
+    lista_cantidad_coincidencias = []
+    lista_motivos = []
+
+    for indice, corto in cortos_tiempo.iterrows():
+        puntaje = 0 
+        coincidencias = 0 
+        motivos = ""
+
+        if genero_seleccionado != "Cualquiera":
+            if genero_seleccionado.lower() in str(corto["Género"]).lower():
+                puntaje = puntake + 3
+                coincidencias = coincidencias + 1
+                motivos = motivos + "género, "
+
+        if edad_seleccionada != "Cualquiera":
+            if str(corto["Clasificación por edad"]).strip() == edad_seleccionada:
+                puntaje = puntaje + 2
+                coincidencias = coincidencias + 1
+                motivos = motivos + "edad, "
+
+        if dialogo_elegido != "Cualquiera":
+            if corto["dialogo_limpio"] == dialogo_elegido:
+                puntaje = puntaje + 2 
+                coincidencias = coincidencias + 1 
+                motivos = motivos + "diálogos, "
+
+        if categoria_elegida != "Cualquiera":
+            if str(corto["Categoria"].strip() == categoria_elegida: 
+                puntaje = puntaje + 1 
+                coincidencias = coincidencias + 1 
+                motivos = motivos + "categoría, "
+
+        lista_puntajes.append(puntaje)
+        lista_cantidad_coincidencias.append(coincidencias)
+        lista_motivos.append(motivos)
+
+    resultado = cortos_tiempo.copy()
+    resultado["puntaje"] = lista_puntajes
+    resultado["coincidencias"] = lista_cantidad_coincidencias
+    resultado["motivos"] = lista_motivos
+
+    # Mezclamos al azar y luego ordenamos de mator a mejor puntuación  (si hay empateno, no saldrá siempre el mismo)
+    resultado= resultado.sample(frac=1)
+    resultado = resultado.sort_values("puntaje", ascending=False)
+
+    # Nos quedamos con las 3 mejores recomendaciones 
+    top3 = resultado.head(3)
+    # Mensajes
+    if len(top3) == 0:
+        st.info("No hay cortometrajes para ese tiempo. Prueba con otro intervalo.")
     else: 
-        st.warnign(f"No hubo coincidencia exacta con todos los filtros, pero aquí tienes **{len(cortos)}** opciones de{intervalo_seleccionado} min:")
-        mostrar_df = cortos
-        
-    for indice, corto in mostrar_df.head(10).iterrows():
-        with st.container(border=True):
-            col1, col2 = st.columns([1, 3])
-            
-            with col1: 
-                url_portada = str(corto["Portada"]).strip()
-                if url_portada.startswith("http"):
-                    st.image(url_portada, use_container_width=True)
+        st.subheader("Tus 3 mejores opciones")
+
+        if cantidad_preferencias == 0:
+            st.info("No elegiste preferencias, así que te mostramos 3 sugerencias al azar de tu tiempo disponible.")
+        elif top3["puntaje"].max()== 0:
+            st.warning("Ningún corto cumple con tus preferencias, pero estas son opciones que sí cambien en tu tiempo.")
+
+        #Mostrar cada corto 
+
+        numero = 0
+        for indice, corto in top3.iterrows():
+            numero = numero + 1
+
+            titulos = corto["Título"]
+            minutos = corto["minutos"]
+            edad = corto["Clasificación por edad"]
+            categoria = corto["Categoria"]
+            estreno = corto["Fecha de estreno"]
+            genero = corto["Género"]
+            especificaciones = corto["dialogo_limpio"]
+            sinopsis = corto["Sinopsis"]
+            cantidad = corto["coincidencias"]
+            motivos = str(corto["motivos"])
+            motivos = motivos[:-2]
+
+            with st.container(border=True):
+                c1, c2, = st.columns([1, 3])
+
+                with c1:
+                    url_portada = str(corto["Portada"]).strip()
+                    if url_portada.startswith("http"):
+                    st.image(url_portada)
                 else:
                     st.into("Sin portada")
             
-            with col2: 
-                st.markdown(f"###{corto["Títulos"]}({corto["Duración"]})")
+            with c2: 
+                st.markdown(f"###{numero}.{titulo}")
+                if cantidad_preferencias > 0 and cantidad > 0:
+                    st.success(f"Coincide en {cantidad} de {cantidad_preferencias} preferencias: {motivos}")
+
                 st.markdown(
-                    f"**Intervalo:**'{corto["intervalos"]}min' |"
-                    f"**Edad:**'{corto["Clasificación por edad"]}' |"
-                    f"**Categoría:**'{corto["Categoria"]}' |"
-                    f"**Estreno:**'{corto["Fecha de estreno"]}"
+                    f"**Duración:** {minutos} min' |"
+                    f"**Edad:** {edad} |"
+                    f"**Categoría:**{categoria} |"
+                    f"**Estreno:**{esteno}"
                 )
-                st.markdown(f"**Género:**{corto["Género"]} | **Especificaciones:**{corto['Especificaciones']}")
-                st.write(f"**Sinopsis:** {corto['Sinopsis']}")
+                st.markdown(f"**Género:**{genero} | **Diálogos:**{especificaciones}")
+                st.write(f"**Sinopsis:** {sinopsis}")
 
                 link = str(corto["Link plataforma"]).strip()
                 if link.startswith("http"):
@@ -143,4 +254,10 @@ if boton_buscar:
 st.divider()
 #GRÁFICOS ESTADÍSTICOS 
 st.subheader("Estadísticas Generales del Catálogo")
+
+
+# SECCIÓN DINÁMICA
+elif opciones == "DINÁMICA":
+    st.subheader("Dinámica")
+    
 

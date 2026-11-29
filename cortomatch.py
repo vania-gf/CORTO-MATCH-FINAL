@@ -38,7 +38,7 @@ lista_intervalos_calculados = []
 for duracion in datos["Duración"]:
     texto = str(duracion)
     numero = int(texto.split()[0])
-    lista_munitos.append(numero)
+    lista_minutos.append(numero)
 
     if numero <=10:
         lista_intervalos_calculados.append("2-10")

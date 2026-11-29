@@ -284,7 +284,7 @@ w1, w2, w3 = st.columns(3)
 with w1: 
      st.image("generos_seleccionados_sin_fondo.png")
 with w2: 
-     st.image("duracion_intervalos_colores..png")
+     st.image("duracion_intervalos_colores.png")
 with w3: 
      st.image("coleccion_periodos_sin_fondo.png")
 # Gráficos circulares

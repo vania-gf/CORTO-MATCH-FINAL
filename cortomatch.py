@@ -266,7 +266,8 @@ if boton_buscar:
                     st.write(f"**Premios:** {corto['Premios']}")
 st.divider()
 #GRÁFICOS ESTADÍSTICOS 
-st.subheader("Estadísticas Generales del Catálogo")
+st.subheader("Estadísticas Generales del Catálogo CORTOMATCH")
+
 
 
 

@@ -92,16 +92,7 @@ if len(lista_links) == len(datos):
     datos["Link plataforma"] = lista_links
 
 # SECCIÓN MATCH
-if opciones == "MATCH": 
-
-    lista_generos =["Cualquiera"]
-    for fila_genero in datos["Género"]:
-        generos_separados =str(fila_genero).split(",")
-        for g in generos_separados:
-            genero_limpio =g.strip()
-            if genero_limpio not in lista_generos and genero_limpio != "" and genero_limpio != "nan":
-                lista_generos.append(genero_limpio)
-        
+if opciones == "MATCH":         
 lista_intervalos =["2-10","11-20","21-30","31-41"]
 lista_edades =["Cualquiera", "0+", "7+", "10+", "12+"]
 lista_dialogos =["Cualquiera", "Con diálogos","Sin diálogos", "Con narración"]
@@ -125,6 +116,54 @@ with st.form("filtro_cortos"):
         categoria_elegida = st.selectbox("5. Categoría", lista_categorias)
 
     boton_buscar = st.form_submit_button("Recomendar cortometrajes", use_container_width=True)
+
+#ESTADISTICAS DEL CATALOGO
+
+st.markdown("<h2 style='text-align: center; color: #3F48A5;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True)
+st.caption("Conoce de un vistazo qué hay en CORTOMATCH")
+
+total_cortos = len(datos)
+duracion_promedio = round(datos["Minutos"].mean(), 1)
+puntuaciones = pd.to_numeric(datos["Puntuación"], errors="coerce")
+puntuacion_promedio = round(puntuaciones.mean(), 1)
+
+a1, a2, a3 = st.columns(3)
+with a1: 
+    with st.container(border=True):
+        st.metric("Cortometrajes", total_cortos)
+with a2: 
+    with st.container(border=True):
+        st.metric("Duración promedio", f"{duracion_promedio} min")
+with a3: 
+    with st.container(border=True):
+        st.metric("Puntuación promedio", f"⭐ {puntuación_promedio}/10")
+
+# Fila de g´raficos de barras
+w1, w2, w3 = st.columns(3)
+with w1: 
+    with st.container(border=True):
+        st.markdown("**Géneros**")
+        st.image("generos_seleccionados_sin_fondo.png")
+with w2: 
+    with st.container(border=True):
+        st.markdown("**Duración**")
+        st.image("duracion_intervalos_colores..png")
+with w3: 
+    with st.container(border=True):
+        st.markdown("**Años de estreno**")
+        st.image("coleccion_periodos_sin_fondo.png")
+# Gráficos circulares
+ margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
+with p1:
+    with st.container(border=True)
+        st.markdown("**Puntuaciones**")
+        st.image("distribucion_puntuaciones_sin_fondo.png")
+with p2: 
+    with st.container(border=True):
+        st.markdown("**Clasificación por edad**")
+        st.image("para_cada_etapa_una_historia.png")
+
+st.divider()
 
 #RESULTADOS DE BÚSQUEDA
 if boton_buscar: 
@@ -265,23 +304,15 @@ if boton_buscar:
                     st.write(f"**País:** {corto['País']}")
                     st.write(f"**Premios:** {corto['Premios']}")
 st.divider()
-#GRÁFICOS ESTADÍSTICOS 
-st.subheader("Estadísticas Generales del Catálogo CORTOMATCH")
 
-g1, g2, g3 = st.columns(3)
-with g1:
-    st.image("generos_seleccionados_sin_fondo.png")
-with g2: 
-    st.image("duracion_intervalos_colores.png")
-with g3:
-    st.image("coleccion_periodos_sin_fondo.png")
 
-f1, f2 = st.columns(2)
-with f1:
-    st.image("distribucion_puntuaciones_sin_fondo.png", width=400)
-with f2: 
-    st.image("para_cada_etapa_una_historia.png", width=400)
-st.divider()
+
+
+
+
+
+
+
 
 
 

@@ -28,7 +28,7 @@ with st.sidebar:
         icons=['0-circle','1-circle'], menu_icon="film", default_index=0)
 
 #Filtro
-datos= pd.read_excel("BASE DE DATOS.xlsx")
+datos= pd.read_excel("BASE_DE_DATOS.xlsx")
 #Se quitan espacios invisibles de los nombres de las columnas
 datos.columns = datos.columns.str.strip()
 

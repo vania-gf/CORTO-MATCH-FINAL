@@ -94,7 +94,6 @@ if len(lista_links) == len(datos):
 # SECCIÓN MATCH
 if opciones == "MATCH":         
     lista_generos = ["Cualquiera"]
-        for fila_genero in datos["Género"]:
     lista_intervalos =["2-10","11-20","21-30","31-41"]
     lista_edades =["Cualquiera", "0+", "7+", "10+", "12+"]
     lista_dialogos =["Cualquiera", "Con diálogos","Sin diálogos", "Con narración"]

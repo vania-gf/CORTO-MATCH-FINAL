@@ -219,6 +219,14 @@ if boton_buscar:
             motivos = str(corto["motivos"])
             motivos = motivos[:-2]
 
+           # Puntuación:
+            puntuacion = corto["Puntuación"]
+            numero_puntuacion = pd.to_numeric(puntuacion, errors="coerce")
+            if pd,isnull(numero_puntuacion):
+                texto_puntuación = "Sin puntuación"
+            else: 
+                texto_puntuación = "⭐" + str(int(numero_puntuacion)) + "/10"
+            
             with st.container(border=True):
                 c1, c2, = st.columns([1, 3])
 

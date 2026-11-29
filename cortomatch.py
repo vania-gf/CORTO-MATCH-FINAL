@@ -139,33 +139,6 @@ with a3:
     with st.container(border=True):
         st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
 
-# Fila de g´raficos de barras
-w1, w2, w3 = st.columns(3)
-with w1: 
-    with st.container(border=True):
-        st.markdown("**Géneros**")
-        st.image("generos_seleccionados_sin_fondo.png")
-with w2: 
-    with st.container(border=True):
-        st.markdown("**Duración**")
-        st.image("duracion_intervalos_colores..png")
-with w3: 
-    with st.container(border=True):
-        st.markdown("**Años de estreno**")
-        st.image("coleccion_periodos_sin_fondo.png")
-# Gráficos circulares
-margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
-with p1:
-    with st.container(border=True): 
-        st.markdown("**Puntuaciones**")
-        st.image("distribucion_puntuaciones_sin_fondo.png")
-with p2: 
-    with st.container(border=True):
-        st.markdown("**Clasificación por edad**")
-        st.image("para_cada_etapa_una_historia.png")
-
-st.divider()
-
 #RESULTADOS DE BÚSQUEDA
 if boton_buscar: 
     # Cortos dentro del tiempo elegido
@@ -304,6 +277,23 @@ if boton_buscar:
                     st.write(f"**Banda sonora:** {corto['Banda sonora']}")
                     st.write(f"**País:** {corto['País']}")
                     st.write(f"**Premios:** {corto['Premios']}")
+st.divider()
+
+# Fila de g´raficos de barras
+w1, w2, w3 = st.columns(3)
+with w1: 
+     st.image("generos_seleccionados_sin_fondo.png")
+with w2: 
+     st.image("duracion_intervalos_colores..png")
+with w3: 
+     st.image("coleccion_periodos_sin_fondo.png")
+# Gráficos circulares
+margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
+with p1:
+     st.image("distribucion_puntuaciones_sin_fondo.png")
+with p2: 
+     st.image("para_cada_etapa_una_historia.png")
+
 st.divider()
 
 

@@ -238,7 +238,7 @@ if boton_buscar:
                     f"**Duración:** {minutos} min' |"
                     f"**Edad:** {edad} |"
                     f"**Categoría:**{categoria} |"
-                    f"**Estreno:**{esteno}"
+                    f"**Estreno:**{estreno}"
                 )
                 st.markdown(f"**Género:**{genero} | **Diálogos:**{especificaciones}")
                 st.write(f"**Sinopsis:** {sinopsis}")

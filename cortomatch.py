@@ -91,7 +91,7 @@ if len(lista_links) == len(datos):
     datos["Link plataforma"] = lista_links
 
 # SECCIÓN MATCH
-if opciones = "MATCH": 
+if opciones == "MATCH": 
 
     lista_generos =["Cualquiera"]
     for fila_genero in datos["Género"]:

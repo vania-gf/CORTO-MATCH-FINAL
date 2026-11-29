@@ -223,9 +223,9 @@ if boton_buscar:
                 with c1:
                     url_portada = str(corto["Portada"]).strip()
                     if url_portada.startswith("http"):
-                    st.image(url_portada)
+                        st.image(url_portada)
                     else:
-                    st.into("Sin portada")
+                        st.into("Sin portada")
             
             with c2: 
                 st.markdown(f"###{numero}.{titulo}")

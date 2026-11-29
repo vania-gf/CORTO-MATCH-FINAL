@@ -256,8 +256,5 @@ st.divider()
 st.subheader("Estadísticas Generales del Catálogo")
 
 
-# SECCIÓN DINÁMICA
-elif opciones == "DINÁMICA":
-    st.subheader("Dinámica")
-    
+
 

@@ -245,10 +245,10 @@ if boton_buscar:
                 st.markdown(
                     f"**Duración:** {minutos} min' |"
                     f"**Edad:** {edad} |"
-                    f"**Categoría:**{categoria} |"
-                    f"**Estreno:**{estreno}"
+                    f"**Categoría:** {categoria} |"
+                    f"**Estreno:** {estreno}"
                 )
-                st.markdown(f"**Género:**{genero} | **Diálogos:**{especificaciones}")
+                st.markdown(f"**Género:** {genero} | **Diálogos:** {especificaciones}")
                 st.write(f"**Sinopsis:** {sinopsis}")
 
                 link = str(corto["Link plataforma"]).strip()
@@ -256,11 +256,11 @@ if boton_buscar:
                     st.link_button("Ver en Disney+", link)
                     
                 with st.expander("Ver ficha técnica completa"):
-                    st.write(f"Dirección:**{corto['Dirección']}")
-                    st.write(f"Elenco:**{corto['Elenco']}")
-                    st.write(f"Banda sonora:**{corto['Banda sonora']}")
-                    st.write(f"País:**{corto['País']}")
-                    st.write(f"Premios:**{corto['Premios']}")
+                    st.write(f"Dirección:** {corto['Dirección']}")
+                    st.write(f"Elenco:** {corto['Elenco']}")
+                    st.write(f"Banda sonora:** {corto['Banda sonora']}")
+                    st.write(f"País:** {corto['País']}")
+                    st.write(f"Premios:** {corto['Premios']}")
 st.divider()
 #GRÁFICOS ESTADÍSTICOS 
 st.subheader("Estadísticas Generales del Catálogo")

@@ -1,7 +1,7 @@
 [theme]
-primaryColor = "#F9473B" #color se las secciones del menú
-backgroundColor = "#222C53" # color de fondo principal
-secondaryBackgroundColor = "#8D1632" # color de fondo de los botones del filtro
+primaryColor = "#FBCED5" #color se las secciones del menú
+backgroundColor = "#09316D" # color de fondo principal
+secondaryBackgroundColor = "#9D1006" # color de fondo de los botones del filtro
 font = "Verdana"
 codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
 textColor = "#FEFBE8"

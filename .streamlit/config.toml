@@ -6,9 +6,9 @@ font = "Verdana"
 codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
 textColor = "#92BAF6"
 linkColor = "#FBCED5"
-borderColor = "#0C4497"
+borderColor = "#687BC4"
 greenColor = "#FABDD1"
-blueColor ="#92BAF6"
+blueColor ="#FABDD1"
 
 # Barra lateral
 [theme.sidebar]

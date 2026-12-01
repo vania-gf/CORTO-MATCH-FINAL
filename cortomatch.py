@@ -1,23 +1,18 @@
-# python -m venv .venv
-# pip install Streamlit
-# pip install streamlit_option_menu
-# pip install streamlit.components.v1
-# python -m streamlit hello
-# python -m streamlit run PC4_trio.py
-
-
+# Importamos las librerias que utilizaremos en nuestros códigos
 import pandas as pd
 import streamlit as st
 from streamlit_option_menu import option_menu
 import streamlit.components.v1 as components
 from openpyxl import load_workbook
 
+# Configuramos el nombre de la página
 st.set_page_config(
     page_title="CORTOMATCH",
     page_icon="🎬",
     layout="wide"
 )
 
+# Indicamos el título de la página y personalizamos el color, tamaño, ubicación. Del mismo modo, personalizamos la frase de bienvenida que va debajo del título
 st.markdown("<h1 style='text-align: center; font-size: 100 px;color: blue'>CORTOMATCH</h1>", unsafe_allow_html=True)
 st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el cortometraje ideal para tu tiempo libre sin dejar historias a la mitad.</p>", unsafe_allow_html=True)
 

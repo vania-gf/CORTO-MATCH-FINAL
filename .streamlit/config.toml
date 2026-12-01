@@ -13,5 +13,5 @@ blueColor ="#FABDD1"
 # Barra lateral
 [theme.sidebar]
 backgroundColor ="#92BAF6"
-secondaryBackgroundColor = "#FBCED5"
+secondaryBackgroundColor = "#FABDD1"
 textColor = "#051C3E"

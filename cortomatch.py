@@ -264,9 +264,9 @@ st.divider()
 st.markdown("<h2 style='text-align: center;; font-size: 70 px; color: #FECDD3;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True)
 
 total_cortos = len(datos)
-    duracion_promedio = round(datos["minutos"].mean(), 1)
-    puntuaciones = pd.to_numeric(datos["Puntuación"], errors="coerce")
-    puntuacion_promedio = round(puntuaciones.mean(), 1)
+duracion_promedio = round(datos["minutos"].mean(), 1)
+puntuaciones = pd.to_numeric(datos["Puntuación"], errors="coerce")
+puntuacion_promedio = round(puntuaciones.mean(), 1)
 
     a1, a2, a3 = st.columns(3)
     with a1: 

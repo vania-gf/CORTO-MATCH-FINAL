@@ -256,7 +256,7 @@ if opciones == 'MATCH':
                         st.write(f"**Banda sonora:** {corto['Banda sonora']}")
                         st.write(f"**País:** {corto['País']}")
                         st.write(f"**Premios:** {corto['Premios']}")
-st.divider()
+    st.divider()
 
 # Fila de g´raficos de barras
 #ESTADISTICAS DEL CATALOGO

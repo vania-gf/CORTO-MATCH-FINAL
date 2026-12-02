@@ -191,9 +191,9 @@ if boton_buscar:
         st.subheader("Tus 3 mejores opciones")
 
         if cantidad_preferencias == 0:
-            st.info("No elegiste preferencias, así que te mostramos 3 sugerencias al azar de tu tiempo disponible.")
+            st.info("No elegiste preferencias, así que te mostramos 3 sugerencias al azar para tu tiempo disponible.")
         elif top3["puntaje"].max()== 0:
-            st.warning("Ningún corto cumple con tus preferencias, pero estas son opciones que sí cambien en tu tiempo.")
+            st.warning("No hubo MATCH, pero estas son 3 sugerencias para ti.")
 
         #Mostrar cada corto 
 

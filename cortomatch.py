@@ -322,7 +322,7 @@ intentos = st.session_station["intentos"]
 #Creamos una copia de las letras en mayusculas y sin tildes para que no haya problemas
 palabra_original = palabra_secreta.upper()
 palabra_limpia = palabra_original
-for con_tilde, sin_tilde in [("Á", "A"), ("É","E"), ("Í","I"), ("Ó","O"), ("Ú","U"))]:
+for con_tilde, sin_tilde in [("Á", "A"), ("É","E"), ("Í","I"), ("Ó","O"), ("Ú","U")]:
     palabra_limpia = palabra_limpia.replace(con_tilde, sin_tilde)
 
 #Contamos cúantas letras se debe adivinar 

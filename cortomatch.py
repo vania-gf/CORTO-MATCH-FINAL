@@ -260,8 +260,7 @@ st.divider()
 
 # Fila de g´raficos de barras
 #ESTADISTICAS DEL CATALOGO
-
-        st.markdown("<h2 style='text-align: center;; font-size: 70 px; color: #FECDD3;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True)
+st.markdown("<h2 style='text-align: center;; font-size: 70 px; color: #FECDD3;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True)
 
     total_cortos = len(datos)
     duracion_promedio = round(datos["minutos"].mean(), 1)

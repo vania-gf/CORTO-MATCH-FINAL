@@ -114,7 +114,7 @@ with st.form("filtro_cortos"):
     
     col4, col_5 = st.columns(2)
     with col4:
-        dialogo_elegido = st.selectbox("**Preferencia de diálogos**", lista_dialogos)
+        dialogo_elegido = st.selectbox("**Especificaciones**", lista_dialogos)
     with col_5:
         categoria_elegida = st.selectbox("**Categoría**", lista_categorias)
 
@@ -295,6 +295,7 @@ with p2:
 
 st.divider()
 
+elif  opciones == '¡CORTEN!':
 
 
 

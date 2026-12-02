@@ -293,14 +293,7 @@ if opciones == 'MATCH':
             st.image("para_cada_etapa_una_historia.png")
 
 elif  opciones == '¡CORTEN!':
-
-
-
-
-
-
-
-
+    st.markdown("<h1 style='text-align: center; font-size: 50 px; color: black'>¡ADIVINA EL CORTO!</h1>", unsafe_allow_html=True)
 
 
 

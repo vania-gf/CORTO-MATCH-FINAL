@@ -294,73 +294,92 @@ if opciones == 'MATCH':
             st.image("para_cada_etapa_una_historia.png")
 
 elif  opciones == '¡CORTEN!':
-    st.markdown("<h1 style='text-align: center; font-size: 50 px; color: #FBCED5'>¡ADIVINA EL CORTO!</h1>", unsafe_allow_html=True)
-    # Importamos la líbrería random
+    st.markdown("<h1 style='text-align: center; font-size: 100 px; color: #FBCED5'>¡ADIVINA EL CORTO!</h1>", unsafe_allow_html=True)
+    st.write("Adivina el título del corto. Si no lo logras, **¡TE LO RECOMENDAMOS!**")
 
-# Creamos una lista
-    palabras_corto = ["Títulos"]
+    # Creamos una lista del abecedario
+    abc = "ABCDEFGHYJKLMNÑOPQRSTUVWXYZ"
+    intentos_total= 5 
+    
+    # Creamos una lista con los títulos de los cortos. Solo consideramos los títulos hasta 20 letras para que el juego no sea tan complejo
+    palabras_corto = []
+    for titulo_datos in datos["Títulos"]:
+        titulos_datos = str(titulo_datos).strp()
+        if len(titulo_datos)<=20:
+            palabras_corto.append(titulo_datos)
 
-# Elegir palabra aleatoria de la lista creada previamente
-palabra_secreta = random.choice(palabras_corto)
+# Aplicamos st.session_state ya que permite guardar los datos del juego entre interacciones
+if "palabra_secreta" not in st.session_state:
+    # Indicamos que se elija una palabra secreta aleatoria de la lista creada
+    st.session_state["letras_adivinadas"] = []
+    # El número de intentos fallidos
+    st.session_state["intentos"] = 0 
 
-# Creamos una lista vacía para guardar los caracteres adivinados
-letras_adivinadas = []
+palabra_secreta = st.session_state["palabra_secreta"]
+letras_adivinadas = st.session_state["letras_adivinadas"]
+intentos = st.session_station["intentos"]
 
-# Creamos dos variables donde se asignarán los intentos máximos y el número de intento en el que nos encontramos
-intentos_maximos = 5
-intentos = 0
+#Creamos una copia de las letras en mayusculas y sin tildes para que no haya problemas
+palabra_original = palabra_secreta.upper()
+palabra_limpia = palabra_original
+for con_tilde, sin_tilde in [("Á", "A"), ("É","E"), ("Í","I"), ("Ó","O"), ("Ú","U"))]:
+    palabra_limpia = palabra_limpia.replace(con_tilde, sin_tilde)
 
-# Con la función print() damos la bievenida al juego y le incamos al jugador cuántas letras debe adivinar.
-print("¡Bienvenido al juego del Ahorcado!")
-print("La palabra tiene", len(palabra_secreta), "letras.")
+#Contamos cúantas letras se debe adivinar 
+cantidad = 0
+for letra in palabra_limpia:
+    if letra in abc:
+        cantidad_letras = cantidad_letras + 1
 
-# Con el bucle while generamos iteraciones sobre los intentos que tiene el jugar tomando como punto límite los intentos máximos
-while intentos < intentos_maximos:
-    # Con el bucle for generamos una iteración de la letra adivinada según el contenido de la palabra secreta
-    for letra in palabra_secreta:
-        if letra in letras_adivinadas: # Evalúa si la letra actual ya ha sido adivinada
-            print(letra, end=" ")
-        else: # Si no se indica que esa letra aún está oculta
-            print("_", end=" ")
-    print()  # salto de línea
+# Establecemos lo que se mostrará en pantalla
+letras_mostradas = []
+for i in range(len(palabra_limpia)):
+    letra: palabra_limpia[i]
+    if letra in abc and letra not in letras_adivinadas:
+        letras_mostradas.append("_")
+    else:
+        letras_mostradas.append(palabra_original[i])
+palabra_mostrada = " ".join(letras_mostradas)
 
-    intento = input("Adivina una letra: ")
+palabra_completa = "_" not in letras_mostradas
+sin_intentos = intentos >= intentos_maximos
+juego_terminado = palabra_completa or sin_intentos
 
-    # Verifica que el jugador solo haya ingresado una caracter
-    if len(intento) != 1:
-        print("Por favor, ingresa una sola letra válida.")
-        continue
+# Indicamos que se de una pista al usuario
+fila_corto = datos[datos["Títulos"].astype(str).str.strp() == palbra_secreta].iloc[0]
+st.caption(f"Pista: género {fila_corto['Género']}")
 
-    # Controla que el jugador no repita letras que ya ha probado
-    if intento in letras_adivinadas:
-        print("Ya adivinaste esa letra.")
-        continue
+st.markdown(
+    f"<div style='text-aling: center; font-size: 34px; letter-spacing: 4px; color:#FFCED4;'>{palabra_mostrada}</div>",unsafe>allow_html=True)
+st.wrte(f"El título tiene {cantidad_letras} letras. Te quedan {intentos_maximos - intentos} intentos.")
 
-    # Agrega la letra ingresada a la lista de letras ya jugadas
-    letras_adivinadas.append(intento)
+# Al finalizar se muestra la recomendación del corto
+if juego_terminado:
+    if palabra_completa:
+        st.success(f"¡Felicidades! Adivinaste el título:{palabra_secreta}. Si aún no lo viste, aquí lo tienes.")
+    else: 
+        st.error(f"¡Has perdido! El corto era {palabra_secreta}. ¡Te lo recomendamos!")
 
-    # Si la letra está en la palabra, se felicita al jugador
-    if intento in palabra_secreta:
-        print("¡Bien hecho!")
-    else: # Si no, se incrementa el contador de intentos fallidos, y se informa cuántos le quedan.
-        intentos += 1
-        print("Letra incorrecta. Te quedan", intentos_maximos - intentos, "intentos.")
+nombre_link = "Link"
+if "Link" not in datos.columns:
+    nombre_columna_link = "Link plataforma"
+    nombre_columna_link = "Link plataforma"
 
-    # Se asume inicialmente que el jugador sí ha adivinado toda la palabra.
-    palabra_completa = True
-    for letra in palabra_secreta: # Se recorre cada letra de la palabra secreta que el jugador debe adivinar.
-        if letra not in letras_adivinadas: # Si alguna de las letras no ha sido adivinada aún, Se cambia el valor a False, porque la palabra aún no está completa
-            palabra_completa = False
-            break # Se usa break para salir del bucle inmediatamente, ya que con una sola letra faltante es suficiente para saber que no se ha ganado.
-
-    if palabra_completa: # Si se logra adivinar la palabra, el juego se detendrá y se felicita al jugador
-        print("¡Felicidades! Adivinaste la palabra:", palabra_secreta)
-        break
-else: # solo se ejecuta si el bucle termina de forma natural y no se logró adivinar la palabra y se agotó los intentos
-    print("¡Has perdido!")
-    print("La palabra era:", palabra_secreta)
-
-
+with st.container(border=True):
+    col1, col2 = st.columns([1,3])
+    with col1:
+        url_portada = str(fila_corto["Portada"]).strip()
+        if url_portada.startswith("http"):
+            st.image(url_portada)
+        else:
+            st.info("Sin portada")
+    with col2:
+        st.markdown(f"**{palabra_secreta}**")
+        st.markdown(f"**Género:** {fila_corto['Género']}")
+        st.write(f"**Sinopsis:** {fila_corto['Sinopsis']}")
+        link = str(fila_corto[nombre_link]).strip()
+        if link.startswith("http"):
+            st.link_button("Ver en Disney+", link)
 
 
 

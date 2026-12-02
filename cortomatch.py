@@ -268,7 +268,7 @@ duracion_promedio = round(datos["minutos"].mean(), 1)
 puntuaciones = pd.to_numeric(datos["Puntuación"], errors="coerce")
 puntuacion_promedio = round(puntuaciones.mean(), 1)
 
-    a1, a2, a3 = st.columns(3)
+a1, a2, a3 = st.columns(3)
     with a1: 
         with st.container(border=True):
             st.metric("Cortometrajes", total_cortos)

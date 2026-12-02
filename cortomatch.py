@@ -19,7 +19,7 @@ st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la pl
 ### Opción 1: Menú vertical y título
 with st.sidebar:
     opciones = option_menu("Menú: ",['MATCH', '¡CORTEN!'] , 
-        icons=['0-circle','1-circle'], menu_icon="film", default_index=0,
+        icons=['film.svg','joystick.svg'], menu_icon="film", default_index=0,
         styles={
             "container": {"background-color": "#08183A"},
             "menu-title": {"color":"#FECDD3"},

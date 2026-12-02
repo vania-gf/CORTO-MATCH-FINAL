@@ -293,7 +293,6 @@ with p1:
 with p2: 
         st.image("para_cada_etapa_una_historia.png")
 
-st.divider()
 elif  opciones == '¡CORTEN!':
 
 

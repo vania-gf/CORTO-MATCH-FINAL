@@ -106,7 +106,7 @@ if opciones == "MATCH":
 with st.form("filtro_cortos"):
     col1, col2, col3 = st.columns(3)
     with col1:
-        intervalo_seleccionado = st.selectbox("1. Tiempo disponible (min)", lista_intervalos)
+        intervalo_seleccionado = st.selectbox("**Tiempo disponible (min)**", lista_intervalos)
     with col2:
         genero_seleccionado = st.selectbox("2. Género preferido", lista_genero)
     with col3:

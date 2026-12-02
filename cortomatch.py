@@ -305,6 +305,11 @@ elif  opciones == '¡CORTEN!':
     palabras_corto = []
     for titulo_datos in corto["Títulos"]:
 
+
+
+
+
+
         
         titulos_datos = str(titulo_datos).strp()
         if len(titulo_datos)<=20:

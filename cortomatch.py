@@ -326,7 +326,7 @@ if "palabra_secreta" not in st.session_state:
 
 palabra_secreta = st.session_state["palabra_secreta"]
 letras_adivinadas = st.session_state["letras_adivinadas"]
-intentos = st.session_station["intentos"]
+intentos = st.session_state["intentos"]
 
 #Creamos una copia de las letras en mayusculas y sin tildes para que no haya problemas
 palabra_original = palabra_secreta.upper()

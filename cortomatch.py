@@ -311,83 +311,83 @@ elif opciones == '¡CORTEN!':
             palabras_corto.append(titulo_datos)
             
 # Aplicamos st.session_state ya que permite guardar los datos del juego entre interacciones
-if "palabra_secreta" not in st.session_state:
-    titulos_corto = []
-    for titulo_datos in datos["Títulos"]:
-        titulo_datos = str(titulo_datos).strip()
-        if len(titulo_datos) <=20:
-            titulos_corto.append(titulo_datos)
-    st.session_state["palabra_secreta"] = random.choice(titulos_corto)
-    # Indicamos que se elija una palabra secreta aleatoria de la lista creada
-    st.session_state["letras_adivinadas"] = []
-    # El número de intentos fallidos
-    st.session_state["intentos"] = 0 
-
-palabra_secreta = st.session_state["palabra_secreta"]
-letras_adivinadas = st.session_state["letras_adivinadas"]
-intentos = st.session_state["intentos"]
-
-#Creamos una copia de las letras en mayusculas y sin tildes para que no haya problemas
-palabra_original = palabra_secreta.upper()
-palabra_limpia = palabra_original
-for con_tilde, sin_tilde in [("Á", "A"), ("É","E"), ("Í","I"), ("Ó","O"), ("Ú","U")]:
-    palabra_limpia = palabra_limpia.replace(con_tilde, sin_tilde)
-
-#Contamos cúantas letras se debe adivinar 
-cantidad = 0
-for letra in palabra_limpia:
-    if letra in abc:
-        cantidad_letras = cantidad_letras + 1
-
-# Establecemos lo que se mostrará en pantalla
-letras_mostradas = []
-for i in range(len(palabra_limpia)):
-    letra: palabra_limpia[i]
-    if letra in abc and letra not in letras_adivinadas:
-        letras_mostradas.append("_")
-    else:
-        letras_mostradas.append(palabra_original[i])
-palabra_mostrada = " ".join(letras_mostradas)
-
-palabra_completa = "_" not in letras_mostradas
-sin_intentos = intentos >= intentos_maximos
-juego_terminado = palabra_completa or sin_intentos
-
-# Indicamos que se de una pista al usuario
-fila_corto = datos[datos["Títulos"].astype(str).str.strp() == palbra_secreta].iloc[0]
-st.caption(f"Pista: género {fila_corto['Género']}")
-
-st.markdown(
-    f"<div style='text-aling: center; font-size: 34px; letter-spacing: 4px; white-space: pre-wrap; color:#FFCED4;'>{palabra_mostrada}</div>", unsafe_allow_html=True)
-st.wrte(f"El título tiene {cantidad_letras} letras. Te quedan {intentos_maximos - intentos} intentos.")
-
-# Al finalizar se muestra la recomendación del corto
-if juego_terminado:
-    if palabra_completa:
-        st.success(f"¡Felicidades! Adivinaste el título:{palabra_secreta}. Si aún no lo viste, aquí lo tienes.")
-    else: 
-        st.error(f"¡Has perdido! El corto era {palabra_secreta}. ¡Te lo recomendamos!")
-
-nombre_link = "Link"
-if "Link" not in datos.columns:
-    nombre_columna_link = "Link plataforma"
-    nombre_columna_link = "Link plataforma"
-
-with st.container(border=True):
-    col1, col2 = st.columns([1,3])
-    with col1:
-        url_portada = str(fila_corto["Portada"]).strip()
-        if url_portada.startswith("http"):
-            st.image(url_portada)
+    if "palabra_secreta" not in st.session_state:
+        titulos_corto = []
+        for titulo_datos in datos["Títulos"]:
+            titulo_datos = str(titulo_datos).strip()
+            if len(titulo_datos) <=20:
+                titulos_corto.append(titulo_datos)
+        st.session_state["palabra_secreta"] = random.choice(titulos_corto)
+        # Indicamos que se elija una palabra secreta aleatoria de la lista creada
+        st.session_state["letras_adivinadas"] = []
+        # El número de intentos fallidos
+        st.session_state["intentos"] = 0 
+    
+    palabra_secreta = st.session_state["palabra_secreta"]
+    letras_adivinadas = st.session_state["letras_adivinadas"]
+    intentos = st.session_state["intentos"]
+    
+    #Creamos una copia de las letras en mayusculas y sin tildes para que no haya problemas
+    palabra_original = palabra_secreta.upper()
+    palabra_limpia = palabra_original
+    for con_tilde, sin_tilde in [("Á", "A"), ("É","E"), ("Í","I"), ("Ó","O"), ("Ú","U")]:
+        palabra_limpia = palabra_limpia.replace(con_tilde, sin_tilde)
+    
+    #Contamos cúantas letras se debe adivinar 
+    cantidad = 0
+    for letra in palabra_limpia:
+        if letra in abc:
+            cantidad_letras = cantidad_letras + 1
+    
+    # Establecemos lo que se mostrará en pantalla
+    letras_mostradas = []
+    for i in range(len(palabra_limpia)):
+        letra: palabra_limpia[i]
+        if letra in abc and letra not in letras_adivinadas:
+            letras_mostradas.append("_")
         else:
-            st.info("Sin portada")
-    with col2:
-        st.markdown(f"**{palabra_secreta}**")
-        st.markdown(f"**Género:** {fila_corto['Género']}")
-        st.write(f"**Sinopsis:** {fila_corto['Sinopsis']}")
-        link = str(fila_corto[nombre_link]).strip()
-        if link.startswith("http"):
-            st.link_button("Ver en Disney+", link)
+            letras_mostradas.append(palabra_original[i])
+    palabra_mostrada = " ".join(letras_mostradas)
+    
+    palabra_completa = "_" not in letras_mostradas
+    sin_intentos = intentos >= intentos_maximos
+    juego_terminado = palabra_completa or sin_intentos
+    
+    # Indicamos que se de una pista al usuario
+    fila_corto = datos[datos["Títulos"].astype(str).str.strp() == palbra_secreta].iloc[0]
+    st.caption(f"Pista: género {fila_corto['Género']}")
+    
+    st.markdown(
+        f"<div style='text-aling: center; font-size: 34px; letter-spacing: 4px; white-space: pre-wrap; color:#FFCED4;'>{palabra_mostrada}</div>", unsafe_allow_html=True)
+    st.wrte(f"El título tiene {cantidad_letras} letras. Te quedan {intentos_maximos - intentos} intentos.")
+    
+    # Al finalizar se muestra la recomendación del corto
+    if juego_terminado:
+        if palabra_completa:
+            st.success(f"¡Felicidades! Adivinaste el título:{palabra_secreta}. Si aún no lo viste, aquí lo tienes.")
+        else: 
+            st.error(f"¡Has perdido! El corto era {palabra_secreta}. ¡Te lo recomendamos!")
+    
+    nombre_link = "Link"
+    if "Link" not in datos.columns:
+        nombre_columna_link = "Link plataforma"
+        nombre_columna_link = "Link plataforma"
+    
+    with st.container(border=True):
+        col1, col2 = st.columns([1,3])
+        with col1:
+            url_portada = str(fila_corto["Portada"]).strip()
+            if url_portada.startswith("http"):
+                st.image(url_portada)
+            else:
+                st.info("Sin portada")
+        with col2:
+            st.markdown(f"**{palabra_secreta}**")
+            st.markdown(f"**Género:** {fila_corto['Género']}")
+            st.write(f"**Sinopsis:** {fila_corto['Sinopsis']}")
+            link = str(fila_corto[nombre_link]).strip()
+            if link.startswith("http"):
+                st.link_button("Ver en Disney+", link)
 
 
 

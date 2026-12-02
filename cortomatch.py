@@ -295,7 +295,7 @@ if opciones == 'MATCH':
     with p2: 
             st.image("para_cada_etapa_una_historia.png")
 
-elif  opciones == '¡CORTEN!':
+elif opciones == '¡CORTEN!':
     st.markdown("<h1 style='text-align: center; font-size: 100 px; color: #FBCED5'>¡ADIVINA EL CORTO!</h1>", unsafe_allow_html=True)
     st.write("Adivina el título del corto. Si no lo logras, **¡TE LO RECOMENDAMOS!**")
 

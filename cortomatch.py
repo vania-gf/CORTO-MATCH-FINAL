@@ -350,7 +350,7 @@ fila_corto = datos[datos["Títulos"].astype(str).str.strp() == palbra_secreta].i
 st.caption(f"Pista: género {fila_corto['Género']}")
 
 st.markdown(
-    f"<div style='text-aling: center; font-size: 34px; letter-spacing: 4px; color:#FFCED4;'>{palabra_mostrada}</div>", unsafe>allow_html=True)
+    f"<div style='text-aling: center; font-size: 34px; letter-spacing: 4px; white-space: pre-wrap; color:#FFCED4;'>{palabra_mostrada}</div>", unsafe_allow_html=True)
 st.wrte(f"El título tiene {cantidad_letras} letras. Te quedan {intentos_maximos - intentos} intentos.")
 
 # Al finalizar se muestra la recomendación del corto

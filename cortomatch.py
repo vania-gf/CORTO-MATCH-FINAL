@@ -269,29 +269,29 @@ puntuaciones = pd.to_numeric(datos["Puntuación"], errors="coerce")
 puntuacion_promedio = round(puntuaciones.mean(), 1)
 
 a1, a2, a3 = st.columns(3)
-    with a1: 
-        with st.container(border=True):
-            st.metric("Cortometrajes", total_cortos)
-    with a2: 
-        with st.container(border=True):
-            st.metric("Duración promedio", f"{duracion_promedio} min")
-    with a3: 
-        with st.container(border=True):
-            st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
+with a1: 
+    with st.container(border=True):
+        st.metric("Cortometrajes", total_cortos)
+with a2: 
+    with st.container(border=True):
+        st.metric("Duración promedio", f"{duracion_promedio} min")
+with a3: 
+    with st.container(border=True):
+        st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
 
-    w1, w2, w3 = st.columns(3)
-    with w1: 
-         st.image("generos_seleccionados_sin_fondo.png")
-    with w2: 
-         st.image("duracion_intervalos_colores.png")
-    with w3: 
-         st.image("coleccion_periodos_sin_fondo.png")
+w1, w2, w3 = st.columns(3)
+with w1: 
+        st.image("generos_seleccionados_sin_fondo.png")
+with w2: 
+        st.image("duracion_intervalos_colores.png")
+with w3: 
+        st.image("coleccion_periodos_sin_fondo.png")
 # Gráficos circulares
-    margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
-    with p1:
-         st.image("distribucion_puntuaciones_sin_fondo.png")
-    with p2: 
-         st.image("para_cada_etapa_una_historia.png")
+margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
+with p1:
+        st.image("distribucion_puntuaciones_sin_fondo.png")
+with p2: 
+        st.image("para_cada_etapa_una_historia.png")
 
 st.divider()
 

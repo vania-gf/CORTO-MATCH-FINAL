@@ -295,7 +295,7 @@ with p2:
 
 st.divider()
 
-elif  opciones == '¡CORTEN!':
+    elif  opciones == '¡CORTEN!':
 
 
 

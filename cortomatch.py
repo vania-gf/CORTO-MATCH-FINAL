@@ -303,11 +303,13 @@ elif  opciones == '¡CORTEN!':
     
     # Creamos una lista con los títulos de los cortos. Solo consideramos los títulos hasta 20 letras para que el juego no sea tan complejo
     palabras_corto = []
-    for titulo_datos in datos["Títulos"]:
+    for titulo_datos in corto["Títulos"]:
+
+        
         titulos_datos = str(titulo_datos).strp()
         if len(titulo_datos)<=20:
             palabras_corto.append(titulo_datos)
-
+            
 # Aplicamos st.session_state ya que permite guardar los datos del juego entre interacciones
 if "palabra_secreta" not in st.session_state:
     # Indicamos que se elija una palabra secreta aleatoria de la lista creada

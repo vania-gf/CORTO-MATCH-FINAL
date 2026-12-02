@@ -4,7 +4,7 @@ backgroundColor = "#051C3E" # color de fondo principal
 secondaryBackgroundColor = "#2E3C76" # color de fondo de los botones del filtro
 font = "Verdana"
 codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
-textColor = "#92BAF6"
+textColor = "#C0D1F6"
 linkColor = "#FBCED5"
 borderColor = "#687BC4"
 greenColor = "#FABDD1"
@@ -12,6 +12,6 @@ blueColor ="#FABDD1"
 
 # Barra lateral
 [theme.sidebar]
-backgroundColor ="#92BAF6"
+backgroundColor ="#C0D1F6"
 secondaryBackgroundColor = "#FABDD1"
 textColor = "#051C3E"

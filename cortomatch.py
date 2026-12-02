@@ -237,7 +237,9 @@ if opciones == 'MATCH':
             
                 with c2: 
                     st.markdown(f"# **{titulo}**")
-
+                    if cantidad_preferencias > 0 and cantidad > 0:
+                        st.success(f"Coincide en {cantidad} de {cantidad_preferencias} preferencias: {motivos}")
+                    
                     st.markdown(
                         f"**Duración:** {minutos} min' |"
                         f"**Edad:** {edad} |"

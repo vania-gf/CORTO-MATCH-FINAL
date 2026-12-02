@@ -1,5 +1,6 @@
 # Importamos las librerias que utilizaremos en nuestros códigos
 import pandas as pd
+import random
 import streamlit as st
 from streamlit_option_menu import option_menu
 import streamlit.components.v1 as components
@@ -295,7 +296,6 @@ if opciones == 'MATCH':
 elif  opciones == '¡CORTEN!':
     st.markdown("<h1 style='text-align: center; font-size: 50 px; color: #FBCED5'>¡ADIVINA EL CORTO!</h1>", unsafe_allow_html=True)
     # Importamos la líbrería random
-    import random
 
 # Creamos una lista
     palabras_corto = ["Títulos"]

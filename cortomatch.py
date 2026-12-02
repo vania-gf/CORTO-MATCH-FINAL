@@ -108,17 +108,17 @@ with st.form("filtro_cortos"):
     with col1:
         intervalo_seleccionado = st.selectbox("**Tiempo disponible (min)**", lista_intervalos)
     with col2:
-        genero_seleccionado = st.selectbox("2. Género preferido", lista_genero)
+        genero_seleccionado = st.selectbox("**Género preferido**", lista_genero)
     with col3:
-        edad_seleccionada = st.selectbox("3. Clasificación por edad", lista_edades)
+        edad_seleccionada = st.selectbox("**Clasificación por edad**", lista_edades)
     
     col4, col_5 = st.columns(2)
     with col4:
-        dialogo_elegido = st.selectbox("4. Preferencia de diálogos", lista_dialogos)
+        dialogo_elegido = st.selectbox("**Preferencia de diálogos**", lista_dialogos)
     with col_5:
-        categoria_elegida = st.selectbox("5. Categoría", lista_categorias)
+        categoria_elegida = st.selectbox("**Categoría**", lista_categorias)
 
-    boton_buscar = st.form_submit_button("Recomendar cortometrajes", use_container_width=True)
+    boton_buscar = st.form_submit_button("**RECOMENDAR CORTOS**", use_container_width=True)
 
 #RESULTADOS DE BÚSQUEDA
 if boton_buscar: 

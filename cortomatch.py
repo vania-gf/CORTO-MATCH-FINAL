@@ -26,15 +26,17 @@ with st.sidebar:
             "nav-link-selected":{"background-color": "#FECDD3", "color": "#08183A"},
         }
                           )
-# Indicamos el título de la página y personalizamos el color, tamaño, ubicación. Del mismo modo, personalizamos la frase de bienvenida que va debajo del título
-if opciones == 'MATCH':
-    st.markdown("<h1 style='text-align: center; font-size: 250 px;color: #FBCED5'>CORTOMATCH</h1>", unsafe_allow_html=True)
-    st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el corto ideal para tu tiempo libre, sin dejar historias a la mitad.</p>", unsafe_allow_html=True)
 
 #Filtro
     datos= pd.read_excel("BASEDEDATOS.xlsx")
 #Se quitan espacios invisibles de los nombres de las columnas
     datos.columns = datos.columns.str.strip()
+
+# Indicamos el título de la página y personalizamos el color, tamaño, ubicación. Del mismo modo, personalizamos la frase de bienvenida que va debajo del título
+if opciones == 'MATCH':
+    st.markdown("<h1 style='text-align: center; font-size: 250 px;color: #FBCED5'>CORTOMATCH</h1>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el corto ideal para tu tiempo libre, sin dejar historias a la mitad.</p>", unsafe_allow_html=True)
+
 
 #Cálculamos los minutos y el intervalo de cada corto
     lista_minutos = []

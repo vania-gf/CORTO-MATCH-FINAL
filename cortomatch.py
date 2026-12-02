@@ -294,6 +294,71 @@ if opciones == 'MATCH':
 
 elif  opciones == '¡CORTEN!':
     st.markdown("<h1 style='text-align: center; font-size: 50 px; color: #FBCED5'>¡ADIVINA EL CORTO!</h1>", unsafe_allow_html=True)
+    # Importamos la líbrería random
+    import random
+
+# Creamos una lista
+    palabras_corto = ["Títulos"]
+
+# Elegir palabra aleatoria de la lista creada previamente
+palabra_secreta = random.choice(palabras_corto)
+
+# Creamos una lista vacía para guardar los caracteres adivinados
+letras_adivinadas = []
+
+# Creamos dos variables donde se asignarán los intentos máximos y el número de intento en el que nos encontramos
+intentos_maximos = 5
+intentos = 0
+
+# Con la función print() damos la bievenida al juego y le incamos al jugador cuántas letras debe adivinar.
+print("¡Bienvenido al juego del Ahorcado!")
+print("La palabra tiene", len(palabra_secreta), "letras.")
+
+# Con el bucle while generamos iteraciones sobre los intentos que tiene el jugar tomando como punto límite los intentos máximos
+while intentos < intentos_maximos:
+    # Con el bucle for generamos una iteración de la letra adivinada según el contenido de la palabra secreta
+    for letra in palabra_secreta:
+        if letra in letras_adivinadas: # Evalúa si la letra actual ya ha sido adivinada
+            print(letra, end=" ")
+        else: # Si no se indica que esa letra aún está oculta
+            print("_", end=" ")
+    print()  # salto de línea
+
+    intento = input("Adivina una letra: ")
+
+    # Verifica que el jugador solo haya ingresado una caracter
+    if len(intento) != 1:
+        print("Por favor, ingresa una sola letra válida.")
+        continue
+
+    # Controla que el jugador no repita letras que ya ha probado
+    if intento in letras_adivinadas:
+        print("Ya adivinaste esa letra.")
+        continue
+
+    # Agrega la letra ingresada a la lista de letras ya jugadas
+    letras_adivinadas.append(intento)
+
+    # Si la letra está en la palabra, se felicita al jugador
+    if intento in palabra_secreta:
+        print("¡Bien hecho!")
+    else: # Si no, se incrementa el contador de intentos fallidos, y se informa cuántos le quedan.
+        intentos += 1
+        print("Letra incorrecta. Te quedan", intentos_maximos - intentos, "intentos.")
+
+    # Se asume inicialmente que el jugador sí ha adivinado toda la palabra.
+    palabra_completa = True
+    for letra in palabra_secreta: # Se recorre cada letra de la palabra secreta que el jugador debe adivinar.
+        if letra not in letras_adivinadas: # Si alguna de las letras no ha sido adivinada aún, Se cambia el valor a False, porque la palabra aún no está completa
+            palabra_completa = False
+            break # Se usa break para salir del bucle inmediatamente, ya que con una sola letra faltante es suficiente para saber que no se ha ganado.
+
+    if palabra_completa: # Si se logra adivinar la palabra, el juego se detendrá y se felicita al jugador
+        print("¡Felicidades! Adivinaste la palabra:", palabra_secreta)
+        break
+else: # solo se ejecuta si el bucle termina de forma natural y no se logró adivinar la palabra y se agotó los intentos
+    print("¡Has perdido!")
+    print("La palabra era:", palabra_secreta)
 
 
 

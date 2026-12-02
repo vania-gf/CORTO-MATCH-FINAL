@@ -19,7 +19,16 @@ st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la pl
 ### Opción 1: Menú vertical y título
 with st.sidebar:
     opciones = option_menu("Selecciona una sección: ",['MATCH', 'DINÁMICA'] , 
-        icons=['0-circle','1-circle'], menu_icon="film", default_index=0)
+        icons=['0-circle','1-circle'], menu_icon="film", default_index=0,
+        styles={
+            "container": {"background-color": "#08183A"},
+            "menu-title": {"color":"#FECDD3"},
+            "menu-icon":{"color": "#FECDD3"},
+            "icon":{"color":"#08183A"},
+            "nav-link":{"color": "#9FB2D0"},
+            "nav-link-selected":{"background-color": "#FECDD3", "color": "#08183A"},
+        }
+                          )
 
 #Filtro
 datos= pd.read_excel("BASEDEDATOS.xlsx")

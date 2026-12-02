@@ -317,7 +317,7 @@ if "palabra_secreta" not in st.session_state:
         titulo_datos = str(titulo_datos).strip()
         if len(titulo_datos) <=20:
             titulos_corto.append(titulo_datos)
-    st.session_state["palabra_secreta"] = random.choice(palabras_corto)
+    st.session_state["palabra_secreta"] = random.choice(titulos_corto)
     # Indicamos que se elija una palabra secreta aleatoria de la lista creada
     st.session_state["letras_adivinadas"] = []
     # El número de intentos fallidos

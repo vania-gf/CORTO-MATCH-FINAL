@@ -312,6 +312,7 @@ elif opciones == '¡CORTEN!':
             
 # Aplicamos st.session_state ya que permite guardar los datos del juego entre interacciones
 if "palabra_secreta" not in st.session_state:
+    st.session_state["palabra_secreta"] = random.choice(palabras_corto)
     # Indicamos que se elija una palabra secreta aleatoria de la lista creada
     st.session_state["letras_adivinadas"] = []
     # El número de intentos fallidos

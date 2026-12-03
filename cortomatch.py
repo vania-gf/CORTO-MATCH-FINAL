@@ -4,7 +4,7 @@ import random # nos permite hacer operaciones al azar
 import streamlit as st # hace que podamos crear e interactuar con aplicaciones web
 from streamlit_option_menu import option_menu # nos permite crear menús interactivos dentro de nuestra página
 from openpyxl import load_workbook # hace que podamos abrir,cargar y modificar un archivo excel
-import streamlit.components.v1 as componets 
+import streamlit.components.v1 as components #Para visualizar los mapitas 
 
 # Configuramos el nombre de la página. Indicamos el nombre y el ícono elegido
 st.set_page_config(page_title="CORTOMATCH",page_icon="🎬", layout="wide")

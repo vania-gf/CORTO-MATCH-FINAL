@@ -36,12 +36,12 @@ if opciones == 'MATCH':
 #Cálculamos los minutos y el intervalo de cada corto
     lista_minutos = []
     lista_intervalos_contados = []
-#ANADIDO
+# Añadimos el bucle for, ya que permite repetir un bloque de código por cada elemento de los datos de Duración.
     for duracion in datos["Duración"]:
         texto = str(duracion)
         numero = int(texto.split()[0])
         lista_minutos.append(numero)
-
+# Recurrimos a condiciones para controlar qué bloques de código se ejecutaran cuando los intervalos coincidan con el rango establecido.
         if numero <=10:
             lista_intervalos_contados.append("2-10")
         elif numero <=20:
@@ -53,13 +53,14 @@ if opciones == 'MATCH':
 
     datos["minutos"] = lista_minutos
     datos["intervalos"] = lista_intervalos_contados
-# Creamos columna de dialogos limpia 
-    lista_dialogos_limpios = []
 
+# Creamos una columna de dialogos limpios 
+    lista_dialogos_limpios = []
+# Establecemos bucle for para los datos de Especificaciones. Se revisaran las condiciones(if, eleif, else) en cada vuelta del bucle.
     for texto in datos["Especificaciones"]:
         texto_minuscula = str(texto).lower()
         texto_minuscula = texto_minuscula.replace(" ", " ") # se quitan espacios dobles
-
+# Establecemos las condiciones del blucle
         if "no contiene" in texto_minuscula or "sin diálogos" in texto_minuscula:
             lista_dialogos_limpios.append("Sin diálogos")
         elif "narración" in texto_minuscula:
@@ -71,9 +72,7 @@ if opciones == 'MATCH':
     datos["dialogo_limpio"]=lista_dialogos_limpios
 
 # Links de Disney+ 
-    hoja = load_workbook("BASEDEDATOS.xlsx").active 
-
-    encabezados = []
+        encabezados = []
     for celda in hoja[1]:
         encabezados.append(str(celda.value).strip())
 

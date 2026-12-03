@@ -99,7 +99,7 @@ if opciones == 'MATCH':
         lista_intervalos =["2-10","11-20","21-30","31-41"]
         lista_edades =["Cualquiera", "0+", "7+", "10+", "12+"]
         lista_dialogos =["Cualquiera", "Con diálogos","Sin diálogos", "Con narración"]
-        lista_tecnica = ["Cualquiera"] + list(datos["Ténica"].unique())
+        lista_tecnica = ["Cualquiera"] + list(datos["Técnica"].unique())
 
 #Trabajos nuestro filtro de recomendaciones. Establecemos 3 columnas para los primeros datos (tiempo disponible, género y rango de edad) y 2 columnas más para (especificaciones de los cortos y las categorías)
     with st.form("filtro_cortos"):

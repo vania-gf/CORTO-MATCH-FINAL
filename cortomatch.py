@@ -3,15 +3,10 @@ import pandas as pd # para poder trabajar con nuestros datos en las tablas
 import random # nos permite hacer operaciones al azar
 import streamlit as st # hace que podamos crear e interactuar con aplicaciones web
 from streamlit_option_menu import option_menu # nos permite crear menús interactivos dentro de nuestra página
-
-from openpyxl import load_workbook
+from openpyxl import load_workbook # hace que podamos abrir,cargar y modificar un archivo excel
 
 # Configuramos el nombre de la página
-st.set_page_config(
-    page_title="CORTOMATCH",
-    page_icon="🎬",
-    layout="wide"
-)
+st.set_page_config(page_title="CORTOMATCH",page_icon="🎬", layout="wide")
 
 ### Opción 1: Menú vertical y título
 with st.sidebar:

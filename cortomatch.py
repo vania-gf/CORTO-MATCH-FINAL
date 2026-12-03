@@ -164,8 +164,8 @@ if opciones == 'MATCH':
                     coincidencias = coincidencias + 1 
                     motivos = motivos + "diálogos, "
 
-            if tipo_elegido != "Cualquiera":
-                if str(corto["Tipo"]).strip() == tipo_elegido: 
+            if tecnica_elegida != "Cualquiera":
+                if str(corto["Técnica"]).strip() == tecnica_elegida: 
                     puntaje = puntaje + 1 
                     coincidencias = coincidencias + 1 
                     motivos = motivos + "categoría, "

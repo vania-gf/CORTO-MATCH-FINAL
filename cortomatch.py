@@ -5,10 +5,10 @@ import streamlit as st # hace que podamos crear e interactuar con aplicaciones w
 from streamlit_option_menu import option_menu # nos permite crear menús interactivos dentro de nuestra página
 from openpyxl import load_workbook # hace que podamos abrir,cargar y modificar un archivo excel
 
-# Configuramos el nombre de la página
+# Configuramos el nombre de la página. Indicamos el nombre y el ícono elegido
 st.set_page_config(page_title="CORTOMATCH",page_icon="🎬", layout="wide")
 
-### Opción 1: Menú vertical y título
+#Configuramos el menú vertical y títulos. Tambien especificamos los colores que manejaremos en nuestra página para una mayor personalización.
 with st.sidebar:
     opciones = option_menu("Menú: ",['MATCH', '¡CORTEN!'] , 
         icons=['film','joystick'], menu_icon="gear-fill", default_index=0,
@@ -22,14 +22,14 @@ with st.sidebar:
         }
                           )
 
-#Leemos los datos de nuestra base de datos
+#Leemos los datos de nuestra base de datos de excel
     datos= pd.read_excel("BASEDEDATOS.xlsx")
-#Se quitan espacios invisibles de los nombres de las columnas
+# Quitamos los espacios invisibles de los nombres de las columnas
     datos.columns = datos.columns.str.strip()
 
-# Indicamos el título de la página y personalizamos el color, tamaño, ubicación. Del mismo modo, personalizamos la frase de bienvenida que va debajo del título
+# Indicamos el título de la ventana principal y personalizamos el color, tamaño, ubicación. Del mismo modo, personalizamos la frase de bienvenida que va debajo del título.
 if opciones == 'MATCH':
-    st.markdown("<h1 style='text-align: center; font-size: 250 px;color: #FBCED5'>CORTOMATCH</h1>", unsafe_allow_html=True)
+    st.markdown("<h1 style='text-align: center; font-size: 250px;color: #FBCED5'>CORTOMATCH</h1>", unsafe_allow_html=True)
     st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el corto ideal para tu tiempo libre, sin dejar historias a la mitad.</p>", unsafe_allow_html=True)
 
 

@@ -99,7 +99,7 @@ if opciones == 'MATCH':
         lista_intervalos =["2-10","11-20","21-30","31-41"]
         lista_edades =["Cualquiera", "0+", "7+", "10+", "12+"]
         lista_dialogos =["Cualquiera", "Con diálogos","Sin diálogos", "Con narración"]
-        lista_tipo = ["Cualquiera"] + list(datos["Tipo"].unique())
+        lista_tecnica = ["Cualquiera"] + list(datos["Ténica"].unique())
 
 #Trabajos nuestro filtro de recomendaciones. Establecemos 3 columnas para los primeros datos (tiempo disponible, género y rango de edad) y 2 columnas más para (especificaciones de los cortos y las categorías)
     with st.form("filtro_cortos"):
@@ -115,7 +115,7 @@ if opciones == 'MATCH':
         with col4:
             dialogo_elegido = st.selectbox("**Especificaciones**", lista_dialogos)
         with col_5:
-            tipo_elegido = st.selectbox("**Tipo**", lista_tipo)
+            tecnica_elegida = st.selectbox("**Ténica**", lista_tecnica)
 # Incorporamos el botón de busqueda para la recomendación
         boton_buscar = st.form_submit_button("**RECOMENDAR CORTOS**", use_container_width=True)
 
@@ -132,7 +132,7 @@ if opciones == 'MATCH':
             cantidad_preferencias = cantidad_preferencias + 1
         if dialogo_elegido != "Cualquiera":
             cantidad_preferencias = cantidad_preferencias + 1
-        if tipo_elegido != "Cualquiera":
+        if tecnica_elegida != "Cualquiera":
            cantidad_preferencias = cantidad_preferencias + 1
 
     # Le damos puntos a cada corto si coincide con las preferencias seleccionadas.
@@ -205,7 +205,7 @@ if opciones == 'MATCH':
                 titulo = corto["Títulos"]
                 minutos = corto["minutos"]
                 edad = corto["Clasificación por edad"]
-                tipo = corto["Tipo"]
+                tecnica = corto["Técnica"]
                 estreno = corto["Fecha de estreno"]
                 genero = corto["Género"]
                 especificaciones = corto["dialogo_limpio"]
@@ -243,7 +243,7 @@ if opciones == 'MATCH':
                     st.markdown(
                         f"**Duración:** {minutos} min' |"
                         f"**Edad:** {edad} |"
-                        f"**Tipo:** {tipo} |"
+                        f"**Técnica:** {tecnica} |"
                         f"**Estreno:** {estreno}"
                     )
                     st.markdown(f"**Género:** {genero} | **Diálogos:** {especificaciones}")

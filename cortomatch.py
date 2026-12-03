@@ -304,7 +304,7 @@ if opciones == 'MATCH':
 #SEGUNDO MAPA 
 #ESTUDIOS DE ANIMACIÓN Y PRODUCTORAS AUDIOVISUALES 
 
-    st.subheader("Estudios de animación y productoras audiovisuales") 
+    st.markdown("<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>Estudios de animación y productoras audiovisuales</h2>", unsafe_allow_html=True)
     with open("mapa_estudios.html", "r", encoding = "utf-8") as mapa: 
         html_content = mapa.read() 
     

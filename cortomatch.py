@@ -35,7 +35,7 @@ if opciones == 'MATCH':
 
 #Cálculamos los minutos y el intervalo de cada corto
     lista_minutos = []
-    lista_intervalos_calculados = []
+    lista_intervalos_contados = []
 #ANADIDO
     for duracion in datos["Duración"]:
         texto = str(duracion)
@@ -43,16 +43,16 @@ if opciones == 'MATCH':
         lista_minutos.append(numero)
 
         if numero <=10:
-            lista_intervalos_calculados.append("2-10")
+            lista_intervalos_contados.append("2-10")
         elif numero <=20:
-            lista_intervalos_calculados.append("11-20")
+            lista_intervalos_contados.append("11-20")
         elif numero <=30:
-            lista_intervalos_calculados.append("21-30")
+            lista_intervalos_contados.append("21-30")
         else: 
-            lista_intervalos_calculados.append("31-41")
+            lista_intervalos_contados.append("31-41")
 
     datos["minutos"] = lista_minutos
-    datos["intervalos"] = lista_intervalos_calculados
+    datos["intervalos"] = lista_intervalos_contados
 # Creamos columna de dialogos limpia 
     lista_dialogos_limpios = []
 

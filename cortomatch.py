@@ -372,8 +372,8 @@ elif opciones == '¡CORTEN!':
     
     nombre_link = "Link"
     if "Link" not in datos.columns:
-        nombre_columna_link = "Link plataforma"
-        nombre_columna_link = "Link plataforma"
+        nombre_link = "Link plataforma"
+        nombre_link = "Link plataforma"
     
     with st.container(border=True):
         col1, col2 = st.columns([1,3])

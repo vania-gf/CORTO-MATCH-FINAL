@@ -296,10 +296,9 @@ if opciones == 'MATCH':
             st.image("para_cada_etapa_una_historia.png")
 #PRIMER MAPA 
 #DISTRIBUCIÓN DE CORTOMETRAJES POR PAÍSES 
-    st.subheader("Distribución de cortometrajes por países") 
+    st.markdown("<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>Distribución de cortometrajes por países</h2>", unsafe_allow_html=True)
     with open("mapa_cortititos.html", "r", encoding = "utf-8") as mapa: 
         html_content = mapa.read() 
-    
     components.html(html_content, height=600) 
 
 #SEGUNDO MAPA 

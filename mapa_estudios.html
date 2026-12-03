@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b80c475cae9d74274dcc22ed9a13aef0 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_b80c475cae9d74274dcc22ed9a13aef0" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_b80c475cae9d74274dcc22ed9a13aef0 = L.map(
+                "map_b80c475cae9d74274dcc22ed9a13aef0",
+                {
+                    center: [20.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_b80c475cae9d74274dcc22ed9a13aef0);
+
+            
+
+        
+    
+            var tile_layer_ef44ea5110c51a9d6054ba4561130567 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap contributors\u003c/a\u003e | Datos bajo licencia \u003ca href=\"https://opendatacommons.org/licenses/odbl/\"\u003eODbL\u003c/a\u003e",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+  "referrerPolicy": "strict-origin",
+}
+
+            );
+        
+    
+            tile_layer_ef44ea5110c51a9d6054ba4561130567.addTo(map_b80c475cae9d74274dcc22ed9a13aef0);
+        
+    
+            var marker_cluster_236368ffdc5c1e887e31a6a23597ec67 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_f7ec0b4d52db586172530264af388ff9 = L.marker(
+                [50.0755, 14.4378],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_e21cd6bd5a58b266a509a4a2168f57c3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b5c365aa7f7734dbf9341c7b9b727f8a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c7fd74d92981dd1bf98921c4cdeb5ebf = $(`<div id="html_c7fd74d92981dd1bf98921c4cdeb5ebf" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Arts & Sciences</h2>        <img src="https://www.a-p-a.net/content/uploads/2020/11/artssciences.png" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Praga</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Siempre Princesa</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_b5c365aa7f7734dbf9341c7b9b727f8a.setContent(html_c7fd74d92981dd1bf98921c4cdeb5ebf);
+            
+        
+
+        marker_f7ec0b4d52db586172530264af388ff9.bindPopup(popup_b5c365aa7f7734dbf9341c7b9b727f8a)
+        ;
+
+        
+    
+    
+            marker_f7ec0b4d52db586172530264af388ff9.bindTooltip(
+                `<div>
+                     Arts & Sciences
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f7ec0b4d52db586172530264af388ff9.setIcon(icon_e21cd6bd5a58b266a509a4a2168f57c3);
+            
+    
+            var marker_9570a0511b1e499a2185951cd9a3e2c1 = L.marker(
+                [50.0755, 14.4378],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_d09dc739bec6abab88e396c007fa7d7f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e6caf194c43dcfbf81bd6a42e0fe528e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d397bffd0635f261cc9a4697b530bc2a = $(`<div id="html_d397bffd0635f261cc9a4697b530bc2a" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Comfort Films</h2>        <img src="https://www.crowdlevels.com/assets/news/once-a-princess-disney-short-2026.jpg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Praga</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Siempre Princesa</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_e6caf194c43dcfbf81bd6a42e0fe528e.setContent(html_d397bffd0635f261cc9a4697b530bc2a);
+            
+        
+
+        marker_9570a0511b1e499a2185951cd9a3e2c1.bindPopup(popup_e6caf194c43dcfbf81bd6a42e0fe528e)
+        ;
+
+        
+    
+    
+            marker_9570a0511b1e499a2185951cd9a3e2c1.bindTooltip(
+                `<div>
+                     Comfort Films
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9570a0511b1e499a2185951cd9a3e2c1.setIcon(icon_d09dc739bec6abab88e396c007fa7d7f);
+            
+    
+            var marker_ad8ad21366ed2f2d5d4ac2de8802d1e7 = L.marker(
+                [36.7783, -119.4179],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_839c41890f960bd3de75f4e887923c7d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9bfec0dae9150ea737e594efe890e39e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d5d2cfd4027c5eeede1ce8ab97961345 = $(`<div id="html_d5d2cfd4027c5eeede1ce8ab97961345" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Pixar Animation Studios</h2>        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pixar_logo.svg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> California</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">54</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Cars: Spooky Halloween Adventure</li><li>Self</li><li>La vida de Dug: la cita de Carl</li><li>Hola, Alberto</li><li>Nona</li><li>Veintialgo</li><li>22 contra la Tierra</li><li>Madriguera </li><li>Smash and Grab</li><li>OUT</li><li>Forky pregunta - ¿Qué es el dinero?</li><li>Lazos</li><li>Flota</li><li>Gat-Bull</li><li>Forky pregunta: ¿Qué es el queso?</li><li>Forky pregunta: ¿Qué es una computadora?</li><li>Forky pregunta - ¿Qué es el amor?</li><li>Forky pregunta - ¿Qué es el tiempo?</li><li>Forky pregunta: ¿Qué es una mascota?</li><li>Forky pregunta - ¿Qué es el arte?</li><li>Wind</li><li>Forky Pregunta - ¿Qué es un amigo?</li><li>Lamp Life</li><li>Forky pregunta: ¿Qué es un líder?</li><li>Purl</li><li>Forky pregunta: ¿Qué es leer?</li><li>Bao</li><li>Piper esperando la marea</li><li>Cars Toon: Mate detective privado</li><li>Cars Toon: Mate Lunático</li><li>Cars Toon: Heavy Mate</li><li>Cars Toon: Monster Truck Mate</li><li>Cars Toon: MVNI - Mate Volador No Identificado</li><li>Cars Toon: Karate Mate</li><li>Cars Toon: El Matedor</li><li>Cars Toon: Mate el Grande</li><li>Lava</li><li>Toy Story Toons: Vacaciones en Hawái</li><li>Tu amiga la rata</li><li>Hombre orquesta</li><li>Tin Toy</li><li>Brincando</li><li>Geri's Game</li><li>Liftded</li><li>La Luna</li><li>Día y noche</li><li>Presto</li><li>El nuevo automóvil de Mike</li><li>Para pajaritos</li><li>Luxo Jr</li><li>Lou</li><li>El Súper Equipo</li><li>Tía Edna</li><li>La Primera cita de Riley</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_9bfec0dae9150ea737e594efe890e39e.setContent(html_d5d2cfd4027c5eeede1ce8ab97961345);
+            
+        
+
+        marker_ad8ad21366ed2f2d5d4ac2de8802d1e7.bindPopup(popup_9bfec0dae9150ea737e594efe890e39e)
+        ;
+
+        
+    
+    
+            marker_ad8ad21366ed2f2d5d4ac2de8802d1e7.bindTooltip(
+                `<div>
+                     Pixar Animation Studios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ad8ad21366ed2f2d5d4ac2de8802d1e7.setIcon(icon_839c41890f960bd3de75f4e887923c7d);
+            
+    
+            var marker_67a68cf0c5cfe3e870d85d59f2762f5a = L.marker(
+                [36.7783, -119.4179],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_28e0aae1efe414273c4c900ca5d48ac9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5ea0487df7a4d5c65b2ed5747aa774be = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_12ba4614c459b3be23c81e4a4e876e96 = $(`<div id="html_12ba4614c459b3be23c81e4a4e876e96" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Disney Television Animation</h2>        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Disney_Television_Animation_logo.png" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> California</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">5</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Stitch y Angel: Un día perfecto de verano</li><li>Cortos Mickey+: Mickey y Bluey</li><li>Cortos Mickey+: Mickey y Spidey</li><li>Phineas y Ferb: Un repaso de Percy Jackson</li><li>Cortos Mickey+: Mickey y Stitch</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_5ea0487df7a4d5c65b2ed5747aa774be.setContent(html_12ba4614c459b3be23c81e4a4e876e96);
+            
+        
+
+        marker_67a68cf0c5cfe3e870d85d59f2762f5a.bindPopup(popup_5ea0487df7a4d5c65b2ed5747aa774be)
+        ;
+
+        
+    
+    
+            marker_67a68cf0c5cfe3e870d85d59f2762f5a.bindTooltip(
+                `<div>
+                     Disney Television Animation
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_67a68cf0c5cfe3e870d85d59f2762f5a.setIcon(icon_28e0aae1efe414273c4c900ca5d48ac9);
+            
+    
+            var marker_e2330d52cb6e7a7cbee3196c23ac8c72 = L.marker(
+                [53.7267, -127.6476],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_60f90b57fb4c10dc4ada657b102fa8e6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e74f9ef30b6d1d21c67d68924b87b569 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5ccf87cac68ac9bc22d635f9367e91b1 = $(`<div id="html_5ccf87cac68ac9bc22d635f9367e91b1" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Walt Disney Animation Studios Vancouver</h2>        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Walt_Disney_Animation_Studios_logo.svg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Columbia Británica</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Versa</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_e74f9ef30b6d1d21c67d68924b87b569.setContent(html_5ccf87cac68ac9bc22d635f9367e91b1);
+            
+        
+
+        marker_e2330d52cb6e7a7cbee3196c23ac8c72.bindPopup(popup_e74f9ef30b6d1d21c67d68924b87b569)
+        ;
+
+        
+    
+    
+            marker_e2330d52cb6e7a7cbee3196c23ac8c72.bindTooltip(
+                `<div>
+                     Walt Disney Animation Studios Vancouver
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e2330d52cb6e7a7cbee3196c23ac8c72.setIcon(icon_60f90b57fb4c10dc4ada657b102fa8e6);
+            
+    
+            var marker_2e65eef09dc68d84b37a90da69e458f6 = L.marker(
+                [-20.9176, 142.7028],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_9b8c411c1c724398e2740fa10667096f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_237007d84995e6e0aee006fee7fa511d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_45a64dade39e116fb39a77d4a7860545 = $(`<div id="html_45a64dade39e116fb39a77d4a7860545" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Ludo Studio</h2>        <img src="https://vietnamtimes.thoidai.com.vn/stores/news_dataimages/2023/062023/25/15/a84d16c74b465359463811f3d40a8933.jpg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Queensland</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Cortos Mickey+: Mickey y Bluey</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_237007d84995e6e0aee006fee7fa511d.setContent(html_45a64dade39e116fb39a77d4a7860545);
+            
+        
+
+        marker_2e65eef09dc68d84b37a90da69e458f6.bindPopup(popup_237007d84995e6e0aee006fee7fa511d)
+        ;
+
+        
+    
+    
+            marker_2e65eef09dc68d84b37a90da69e458f6.bindTooltip(
+                `<div>
+                     Ludo Studio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2e65eef09dc68d84b37a90da69e458f6.setIcon(icon_9b8c411c1c724398e2740fa10667096f);
+            
+    
+            var marker_e2c38954de7165c52876e358be76600b = L.marker(
+                [44.3148, -85.6024],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_5edebb808d558642f8e49333e21b705f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6125e48fad29657f86ff649c514cec8b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d2efe3313ef2443111ba261799522cae = $(`<div id="html_d2efe3313ef2443111ba261799522cae" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">The Kennedy/Marshall Company</h2>        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Kennedy_Marshall_Company_logo.svg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Michigan</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Personas y Lugares: Campamento Alec</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_6125e48fad29657f86ff649c514cec8b.setContent(html_d2efe3313ef2443111ba261799522cae);
+            
+        
+
+        marker_e2c38954de7165c52876e358be76600b.bindPopup(popup_6125e48fad29657f86ff649c514cec8b)
+        ;
+
+        
+    
+    
+            marker_e2c38954de7165c52876e358be76600b.bindTooltip(
+                `<div>
+                     The Kennedy/Marshall Company
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e2c38954de7165c52876e358be76600b.setIcon(icon_5edebb808d558642f8e49333e21b705f);
+            
+    
+            var marker_7ff442b71ad497c5fd208956bca6c4c1 = L.marker(
+                [40.6331, -89.3985],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_c24e16c4a4310f0dad49e1c652688ac8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_99dcd99a2bc5123ef4c18210deffab95 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1be576ca0dbd3eb9069f56aecf3a6294 = $(`<div id="html_1be576ca0dbd3eb9069f56aecf3a6294" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Wolf + Me Films</h2>        <img src="https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/f6168a38-e265-49d7-a17b-c8c4b9338ecc/compose?format=webp&width=2560" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Illinois</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Personas y Lugares: DJ Ice Cream</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_99dcd99a2bc5123ef4c18210deffab95.setContent(html_1be576ca0dbd3eb9069f56aecf3a6294);
+            
+        
+
+        marker_7ff442b71ad497c5fd208956bca6c4c1.bindPopup(popup_99dcd99a2bc5123ef4c18210deffab95)
+        ;
+
+        
+    
+    
+            marker_7ff442b71ad497c5fd208956bca6c4c1.bindTooltip(
+                `<div>
+                     Wolf + Me Films
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7ff442b71ad497c5fd208956bca6c4c1.setIcon(icon_c24e16c4a4310f0dad49e1c652688ac8);
+            
+    
+            var marker_0970f922621c56bef948d466daccfef5 = L.marker(
+                [34.5199, -105.8701],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_6eb0dd7dfefac079835537173d316147 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_467764766e32ac517a9441c8ed1681f3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8daa2dda33d44bfb9aae94eaf55152d6 = $(`<div id="html_8daa2dda33d44bfb9aae94eaf55152d6" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Violet Films</h2>        <img src="https://images.squarespace-cdn.com/content/v1/5b3a2d8c12b13f4747e68d13/1530550617662-KZG2MZHC7YVNGB8TFD6T/Violet_Films_Logo%2B%281%29.png?format=1500w" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Nuevo México</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Personas y Lugares: Sophie y Baron</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_467764766e32ac517a9441c8ed1681f3.setContent(html_8daa2dda33d44bfb9aae94eaf55152d6);
+            
+        
+
+        marker_0970f922621c56bef948d466daccfef5.bindPopup(popup_467764766e32ac517a9441c8ed1681f3)
+        ;
+
+        
+    
+    
+            marker_0970f922621c56bef948d466daccfef5.bindTooltip(
+                `<div>
+                     Violet Films
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0970f922621c56bef948d466daccfef5.setIcon(icon_6eb0dd7dfefac079835537173d316147);
+            
+    
+            var marker_c6b036667cfc595745447e9096537997 = L.marker(
+                [-33.2278, 21.8569],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_a07afce6e457850080fe34afda7d8f14 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ba70a8f112b3764c91ad07c5a12ed091 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0971de6a6b3ef3034008b5e19090cb0d = $(`<div id="html_0971de6a6b3ef3034008b5e19090cb0d" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Southern Point Pictures</h2>        <img src="" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Cabo Occidental</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Personas y Lugares: Academia de navegantes</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_ba70a8f112b3764c91ad07c5a12ed091.setContent(html_0971de6a6b3ef3034008b5e19090cb0d);
+            
+        
+
+        marker_c6b036667cfc595745447e9096537997.bindPopup(popup_ba70a8f112b3764c91ad07c5a12ed091)
+        ;
+
+        
+    
+    
+            marker_c6b036667cfc595745447e9096537997.bindTooltip(
+                `<div>
+                     Southern Point Pictures
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c6b036667cfc595745447e9096537997.setIcon(icon_a07afce6e457850080fe34afda7d8f14);
+            
+    
+            var marker_eadf3bcd4ffb6dc1490bdd16fbc30fb4 = L.marker(
+                [52.3555, -1.1743],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_12c05bc5a835abcf6f7faa54903e70f6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8953198e5400ab0f2764d9e426ca902e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d25c887d55bef5f2b2aa692ee4b12123 = $(`<div id="html_d25c887d55bef5f2b2aa692ee4b12123" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">SMUGGLER London</h2>        <img src="https://www.a-p-a.net/content/uploads/2017/03/smuggler-new-logo.png" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Inglaterra</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>The Last Verse</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_8953198e5400ab0f2764d9e426ca902e.setContent(html_d25c887d55bef5f2b2aa692ee4b12123);
+            
+        
+
+        marker_eadf3bcd4ffb6dc1490bdd16fbc30fb4.bindPopup(popup_8953198e5400ab0f2764d9e426ca902e)
+        ;
+
+        
+    
+    
+            marker_eadf3bcd4ffb6dc1490bdd16fbc30fb4.bindTooltip(
+                `<div>
+                     SMUGGLER London
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_eadf3bcd4ffb6dc1490bdd16fbc30fb4.setIcon(icon_12c05bc5a835abcf6f7faa54903e70f6);
+            
+    
+            var marker_b2dca40e8b484b5d6fc08df2898bec1f = L.marker(
+                [36.7783, -119.4179],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_82ba59d0640edfae2449f127b180d040 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_57cf6a8b4e8e7c1f3e86bcef8c53136a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5cb609054fd37eadd0c68991071a0526 = $(`<div id="html_5cb609054fd37eadd0c68991071a0526" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Walt Disney Animation Studios</h2>        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Walt_Disney_Animation_Studios_logo.svg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> California</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">17</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Donald Duck en Hazlo tú mismo</li><li>Había una vez un estudio</li><li>Oswald, el conejo de la suerte </li><li>Lejos del árbol</li><li>Juntos Nuevamente </li><li>Mito: Un cuento de Frozen</li><li>Érase una vez un muñeco de nieve</li><li>El plan de Mickey</li><li>Cabeza o corazón</li><li>Frozen: Fiebre congelada</li><li>Buenas migas</li><li>Mickey Mouse: Es hora de viajar!</li><li>Paperman</li><li>Enredados por siempre</li><li>La Balada de Nessie</li><li>El cuento del reloj</li><li>Olaf: Otra aventura congelada de Frozen</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_57cf6a8b4e8e7c1f3e86bcef8c53136a.setContent(html_5cb609054fd37eadd0c68991071a0526);
+            
+        
+
+        marker_b2dca40e8b484b5d6fc08df2898bec1f.bindPopup(popup_57cf6a8b4e8e7c1f3e86bcef8c53136a)
+        ;
+
+        
+    
+    
+            marker_b2dca40e8b484b5d6fc08df2898bec1f.bindTooltip(
+                `<div>
+                     Walt Disney Animation Studios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b2dca40e8b484b5d6fc08df2898bec1f.setIcon(icon_82ba59d0640edfae2449f127b180d040);
+            
+    
+            var marker_743c5b4a600fee272775541db5bea769 = L.marker(
+                [36.7783, -119.4179],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_2ee9f38c15c5fcef0d17417c6871717e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_86a6ea7fdf9c9c0d3e2d037b1b9bbdfd = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_fb18202afe94fedf22776c35bef44f3b = $(`<div id="html_fb18202afe94fedf22776c35bef44f3b" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Tippett Studio</h2>        <img src="https://images.squarespace-cdn.com/content/v1/60a7e7a9de98fd0f5ae126c1/13699d10-806b-40d0-8f5c-762991149bf3/tippett%2Blogo.jpg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> California</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Self</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_86a6ea7fdf9c9c0d3e2d037b1b9bbdfd.setContent(html_fb18202afe94fedf22776c35bef44f3b);
+            
+        
+
+        marker_743c5b4a600fee272775541db5bea769.bindPopup(popup_86a6ea7fdf9c9c0d3e2d037b1b9bbdfd)
+        ;
+
+        
+    
+    
+            marker_743c5b4a600fee272775541db5bea769.bindTooltip(
+                `<div>
+                     Tippett Studio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_743c5b4a600fee272775541db5bea769.setIcon(icon_2ee9f38c15c5fcef0d17417c6871717e);
+            
+    
+            var marker_b93b0348e483592719ea7422d0d86307 = L.marker(
+                [36.7783, -119.4179],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_d6542ce4f4ec86b0d74e5839e315c502 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d89fcfc88a9823eb3a3b5d9b8c9f9374 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_605a9eb4f998bce342eaaf79b8b202bd = $(`<div id="html_605a9eb4f998bce342eaaf79b8b202bd" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Walt Disney Pictures</h2>        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Walt_Disney_Pictures_text_logo.svg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> California</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">12</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Proyecto clon</li><li>Maxine</li><li>El tejado</li><li>Beautiful, FL</li><li>Fantasma</li><li>Cinturones negros</li><li>Cuando crecen los colmillos</li><li>El princesito</li><li>El último Chupacabras </li><li>Seamos tigres</li><li>La cena está servida</li><li>Eid estadounidense</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_d89fcfc88a9823eb3a3b5d9b8c9f9374.setContent(html_605a9eb4f998bce342eaaf79b8b202bd);
+            
+        
+
+        marker_b93b0348e483592719ea7422d0d86307.bindPopup(popup_d89fcfc88a9823eb3a3b5d9b8c9f9374)
+        ;
+
+        
+    
+    
+            marker_b93b0348e483592719ea7422d0d86307.bindTooltip(
+                `<div>
+                     Walt Disney Pictures
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b93b0348e483592719ea7422d0d86307.setIcon(icon_d6542ce4f4ec86b0d74e5839e315c502);
+            
+    
+            var marker_9a7fef7cdd507d286af51bf0da1172bb = L.marker(
+                [35.6762, 139.6503],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_b5df9f10defb5a996ee19b0e265f735d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2e807b0cae7d7a7f4bd0cd394e5aa7f8 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_89a697d2be4f96234c04b9d6213aeec5 = $(`<div id="html_89a697d2be4f96234c04b9d6213aeec5" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Studio Ghibli</h2>        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Studio_Ghibli.png" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Tokio</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Zen: Grogu y las criaturas del estudio Ghibli</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_2e807b0cae7d7a7f4bd0cd394e5aa7f8.setContent(html_89a697d2be4f96234c04b9d6213aeec5);
+            
+        
+
+        marker_9a7fef7cdd507d286af51bf0da1172bb.bindPopup(popup_2e807b0cae7d7a7f4bd0cd394e5aa7f8)
+        ;
+
+        
+    
+    
+            marker_9a7fef7cdd507d286af51bf0da1172bb.bindTooltip(
+                `<div>
+                     Studio Ghibli
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9a7fef7cdd507d286af51bf0da1172bb.setIcon(icon_b5df9f10defb5a996ee19b0e265f735d);
+            
+    
+            var marker_cc9567fd7ec7b8a46c52e81d13b250d5 = L.marker(
+                [-36.8509, 174.7645],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_93de1ca15f84ceee301b6706eec65955 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fd04301caf209d1858358d8556fda988 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_298d606ba94e07e19d9044bf6dba779d = $(`<div id="html_298d606ba94e07e19d9044bf6dba779d" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Flux Animation Studio</h2>        <img src="https://animationclub.school/wp-content/uploads/2025/07/Flux-animation-studio-logo.jpg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Auckland</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Celebrando la magia: El regalo</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_fd04301caf209d1858358d8556fda988.setContent(html_298d606ba94e07e19d9044bf6dba779d);
+            
+        
+
+        marker_cc9567fd7ec7b8a46c52e81d13b250d5.bindPopup(popup_fd04301caf209d1858358d8556fda988)
+        ;
+
+        
+    
+    
+            marker_cc9567fd7ec7b8a46c52e81d13b250d5.bindTooltip(
+                `<div>
+                     Flux Animation Studio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cc9567fd7ec7b8a46c52e81d13b250d5.setIcon(icon_93de1ca15f84ceee301b6706eec65955);
+            
+    
+            var marker_e658ffd7ce18f03365601f87e0786080 = L.marker(
+                [51.2538, -85.3232],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_b59701b7f157ab0c659ee15eda11c2d0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dafa251a26e8a16fd94a17510ba69919 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_53c678dd2aa0b9a6bf05f0492315e35f = $(`<div id="html_53c678dd2aa0b9a6bf05f0492315e35f" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Mercury Filmworks</h2>        <img src="https://industrialbrand.com/wp-content/uploads/2013/03/Mercury_1_fc1-970x550.jpg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Ontario</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>El maravilloso otoño de Mickey Mouse</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_dafa251a26e8a16fd94a17510ba69919.setContent(html_53c678dd2aa0b9a6bf05f0492315e35f);
+            
+        
+
+        marker_e658ffd7ce18f03365601f87e0786080.bindPopup(popup_dafa251a26e8a16fd94a17510ba69919)
+        ;
+
+        
+    
+    
+            marker_e658ffd7ce18f03365601f87e0786080.bindTooltip(
+                `<div>
+                     Mercury Filmworks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e658ffd7ce18f03365601f87e0786080.setIcon(icon_b59701b7f157ab0c659ee15eda11c2d0);
+            
+    
+            var marker_c201b280d2377e5563e00b2577987e48 = L.marker(
+                [37.5665, 126.978],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_dc89dfe02c9708d56a0ea89a47189c36 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_771307e2f7e06bce8ccb265b617d24b8 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4e328d51b4f6eae672020af4787ec76f = $(`<div id="html_4e328d51b4f6eae672020af4787ec76f" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">AKOM Production</h2>        <img src="" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Seúl</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Los Simpson: Bienvenidos al Club</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_771307e2f7e06bce8ccb265b617d24b8.setContent(html_4e328d51b4f6eae672020af4787ec76f);
+            
+        
+
+        marker_c201b280d2377e5563e00b2577987e48.bindPopup(popup_771307e2f7e06bce8ccb265b617d24b8)
+        ;
+
+        
+    
+    
+            marker_c201b280d2377e5563e00b2577987e48.bindTooltip(
+                `<div>
+                     AKOM Production
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c201b280d2377e5563e00b2577987e48.setIcon(icon_dc89dfe02c9708d56a0ea89a47189c36);
+            
+    
+            var marker_bd1821becb0755c31ba3a56e08e955d0 = L.marker(
+                [44.4949, 11.3426],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_407705e89c52d593b0bbf89d54d3f9a6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9f72d79f785f52a3f11e2b37b3ad8201 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a750fde9a1d97ef1628cd6cf40645be3 = $(`<div id="html_a750fde9a1d97ef1628cd6cf40645be3" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Tempesta</h2>        <img src="https://www.tempestafilm.it/images/logo.png" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Emilia-Romaña</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Le Pupille</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_9f72d79f785f52a3f11e2b37b3ad8201.setContent(html_a750fde9a1d97ef1628cd6cf40645be3);
+            
+        
+
+        marker_bd1821becb0755c31ba3a56e08e955d0.bindPopup(popup_9f72d79f785f52a3f11e2b37b3ad8201)
+        ;
+
+        
+    
+    
+            marker_bd1821becb0755c31ba3a56e08e955d0.bindTooltip(
+                `<div>
+                     Tempesta
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bd1821becb0755c31ba3a56e08e955d0.setIcon(icon_407705e89c52d593b0bbf89d54d3f9a6);
+            
+    
+            var marker_3e0200da299f1b7697945d2cccabcc30 = L.marker(
+                [36.7783, -119.4179],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_21be7b3d65a9f15119684c7715184fdd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a4f236a91a6ec04b2a80b99b6638e62e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_910dab352eb3824efbeae3b6f6b5937f = $(`<div id="html_910dab352eb3824efbeae3b6f6b5937f" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Walt Disney Productions</h2>        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Walt_Disney_Productions_1929.jpg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> California</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">43</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Wynkey, Blynken y Nod</li><li>Decorador de interiores</li><li>Líos acuáticos</li><li>Mickey Mouse: El canguro de Mickey</li><li>El viejo MacDonald</li><li>La melodía de Mickey Mouse</li><li>El patito feo</li><li>El viejo molino</li><li>La Liebre y la Tortuga</li><li>Árboles y flores</li><li>Chef Donald</li><li>Beezy Bear</li><li>El oso no duerme</li><li>Goofy: Aquiamanía</li><li>Un dragón en los alrededores</li><li>El nuevo vecino</li><li>La fuente de la juventud de Donald</li><li>Pluto: El árbol de Navidad</li><li>Dulce o travesura</li><li>Donald Duck: Out on a Limb</li><li>Pluto: Pelea por comida</li><li>Donald Duck: Crazy Over Daisy</li><li>Goofy: Goofy gimnasta</li><li>El paquete sorpresa de Pluto</li><li>Pluto: Ladrón de huesos</li><li>Mickey Mouse: Mickey retrasado para la cita</li><li>Pluto: Perro de rescate </li><li>Donald Duck: El trasto volador</li><li>Goofy: Como pescar </li><li>Goofy: Como nadar</li><li>Pluto: Pluto junior</li><li>Mickey Mouse: El pequeño torbellino</li><li>Pluto: Problemas de huesos</li><li>Donald Duck: Pícnic en la playa</li><li>Donald Duck: El primo Gus</li><li>Goofy: Goofy y Wilbur</li><li>Donald Duck: Los sobrinos de Donald</li><li>El canguro de Mickey</li><li>Mickey Mouse: La aplanadora de Mickey</li><li>Mickey Mouse: El travieso Pluto</li><li>Santa's Workshop</li><li>El Flautista de Hamelín</li><li>El regreso de la tortuga Toby</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_a4f236a91a6ec04b2a80b99b6638e62e.setContent(html_910dab352eb3824efbeae3b6f6b5937f);
+            
+        
+
+        marker_3e0200da299f1b7697945d2cccabcc30.bindPopup(popup_a4f236a91a6ec04b2a80b99b6638e62e)
+        ;
+
+        
+    
+    
+            marker_3e0200da299f1b7697945d2cccabcc30.bindTooltip(
+                `<div>
+                     Walt Disney Productions
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3e0200da299f1b7697945d2cccabcc30.setIcon(icon_21be7b3d65a9f15119684c7715184fdd);
+            
+    
+            var marker_561e919584ae1e28acf33d0cc8f2ed10 = L.marker(
+                [36.7783, -119.4179],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_2c4b0ac1d0bb7b24f0376e1c5d7ef0b3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8c6240455b50bb6c720ab3ef28e99290 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6559c14915a2221af4e97174de4d5cfb = $(`<div id="html_6559c14915a2221af4e97174de4d5cfb" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Walt Disney Feature Animation</h2>        <img src="https://logowik.com/content/uploads/images/walt-disney-feature-animation2224.logowik.com.webp" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> California</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">2</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>La vendedora de fósforos</li><li>Lorenzo</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_8c6240455b50bb6c720ab3ef28e99290.setContent(html_6559c14915a2221af4e97174de4d5cfb);
+            
+        
+
+        marker_561e919584ae1e28acf33d0cc8f2ed10.bindPopup(popup_8c6240455b50bb6c720ab3ef28e99290)
+        ;
+
+        
+    
+    
+            marker_561e919584ae1e28acf33d0cc8f2ed10.bindTooltip(
+                `<div>
+                     Walt Disney Feature Animation
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_561e919584ae1e28acf33d0cc8f2ed10.setIcon(icon_2c4b0ac1d0bb7b24f0376e1c5d7ef0b3);
+            
+    
+            var marker_764370d810f79fee05644f8437dc12a8 = L.marker(
+                [48.8566, 2.3522],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_f137a1dc58dfb756e58bb6597f096ce9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_da6c4386617a38aa19999f57eab23e83 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6b8bc509ff222464fd049566b24c7762 = $(`<div id="html_6b8bc509ff222464fd049566b24c7762" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Walt Disney Feature Animation</h2>        <img src="https://logowik.com/content/uploads/images/walt-disney-feature-animation2224.logowik.com.webp" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Isla de Francia</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">2</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>La vendedora de fósforos</li><li>Lorenzo</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_da6c4386617a38aa19999f57eab23e83.setContent(html_6b8bc509ff222464fd049566b24c7762);
+            
+        
+
+        marker_764370d810f79fee05644f8437dc12a8.bindPopup(popup_da6c4386617a38aa19999f57eab23e83)
+        ;
+
+        
+    
+    
+            marker_764370d810f79fee05644f8437dc12a8.bindTooltip(
+                `<div>
+                     Walt Disney Feature Animation
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_764370d810f79fee05644f8437dc12a8.setIcon(icon_f137a1dc58dfb756e58bb6597f096ce9);
+            
+    
+            var marker_767a576a87023f2878c4b77478196ccd = L.marker(
+                [36.7783, -119.4179],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_3aaf4e41443d579a07f40e4d13cbdbab = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0158901513cecc72ce23bc643e0b0322 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_004bd00d390c140c7b6e713018b10e59 = $(`<div id="html_004bd00d390c140c7b6e713018b10e59" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Walt Disney Animation France</h2>        <img src="https://www.shortoftheweek.com/wp-content/uploads/2021/01/Destino-Disney-Short-Film.jpg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> California</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Destino</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_0158901513cecc72ce23bc643e0b0322.setContent(html_004bd00d390c140c7b6e713018b10e59);
+            
+        
+
+        marker_767a576a87023f2878c4b77478196ccd.bindPopup(popup_0158901513cecc72ce23bc643e0b0322)
+        ;
+
+        
+    
+    
+            marker_767a576a87023f2878c4b77478196ccd.bindTooltip(
+                `<div>
+                     Walt Disney Animation France
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_767a576a87023f2878c4b77478196ccd.setIcon(icon_3aaf4e41443d579a07f40e4d13cbdbab);
+            
+    
+            var marker_33b18bcffb1c9f8500d85e18b503ca6c = L.marker(
+                [48.8566, 2.3522],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_55a2bc85d9b82b4d468eabcbbb527d71 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b7db9d1b1153d9bf0f186d26b1cf38f8 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e8b3df18a7e2be95e493d5bb58cc7f13 = $(`<div id="html_e8b3df18a7e2be95e493d5bb58cc7f13" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Walt Disney Animation France</h2>        <img src="https://www.shortoftheweek.com/wp-content/uploads/2021/01/Destino-Disney-Short-Film.jpg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Isla de Francia</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Destino</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_b7db9d1b1153d9bf0f186d26b1cf38f8.setContent(html_e8b3df18a7e2be95e493d5bb58cc7f13);
+            
+        
+
+        marker_33b18bcffb1c9f8500d85e18b503ca6c.bindPopup(popup_b7db9d1b1153d9bf0f186d26b1cf38f8)
+        ;
+
+        
+    
+    
+            marker_33b18bcffb1c9f8500d85e18b503ca6c.bindTooltip(
+                `<div>
+                     Walt Disney Animation France
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_33b18bcffb1c9f8500d85e18b503ca6c.setIcon(icon_55a2bc85d9b82b4d468eabcbbb527d71);
+            
+    
+            var marker_63fe373e701c124408c82d9816d31d36 = L.marker(
+                [36.7783, -119.4179],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_43175ca396c84967ce308a3dc6c5d822 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_331eed4fbc36a0b6b3871d7e3e732653 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_44212a8580ef8451d5dd482555682835 = $(`<div id="html_44212a8580ef8451d5dd482555682835" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Even/Odd</h2>        <img src="https://d3q27bh1u24u2o.cloudfront.net/company_office/EvenOdd_Logo_Black_bitmap.jpg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> California</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">1</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Abuela y abuela</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_331eed4fbc36a0b6b3871d7e3e732653.setContent(html_44212a8580ef8451d5dd482555682835);
+            
+        
+
+        marker_63fe373e701c124408c82d9816d31d36.bindPopup(popup_331eed4fbc36a0b6b3871d7e3e732653)
+        ;
+
+        
+    
+    
+            marker_63fe373e701c124408c82d9816d31d36.bindTooltip(
+                `<div>
+                     Even/Odd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_63fe373e701c124408c82d9816d31d36.setIcon(icon_43175ca396c84967ce308a3dc6c5d822);
+            
+    
+            var marker_194fbc8a758fe53a566cee82030ab798 = L.marker(
+                [53.7267, -127.6476],
+                {
+}
+            ).addTo(marker_cluster_236368ffdc5c1e887e31a6a23597ec67);
+        
+    
+            var icon_09fb8d77ae60a6442f209e4324068436 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "film",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4796ae16c25aca01dc0b09ae505d1411 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c928d4b88eee44efc45ab7331140a8f4 = $(`<div id="html_c928d4b88eee44efc45ab7331140a8f4" style="width: 100.0%; height: 100.0%;">     <div style="width:280px; text-align:center;">        <h2 style="color:#3F49A5;">Pixar Canada</h2>        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pixar_Canada_-_logo.svg" width="240"       style="border-radius:8px; margin-bottom:10px;"       onerror="this.style.display='none'">        <hr style="border:1px solid #EDBD60;">        <p><b>Región:</b> Columbia Británica</p>        <p><b>Total de cortometrajes de la compañía:</b></p>        <h1 style="color:#AB3730;">8</h1>        <hr style="border:1px solid #EDBD60;">        <h4 style="color:#3F49A5;">Cortometrajes</h4>        <div style="max-height:180px; overflow-y:auto; text-align:left;">         <ul>           <li>Toy Story Toons: Fiesta Saurus Rex</li><li>Toy Story Toons: Extra Small</li><li>Cars Toon: Escarabauto</li><li>Cars Toon: Los 500 1/2 de Radiator Springs</li><li>Cars Toon: Señal de giro</li><li>Cars Toon: Hipo</li><li>Cars Toon: Mate viaja en el tiempo</li><li>Cars Toon: Disparates de Mate</li>         </ul>       </div>      </div>     </div>`)[0];
+                popup_4796ae16c25aca01dc0b09ae505d1411.setContent(html_c928d4b88eee44efc45ab7331140a8f4);
+            
+        
+
+        marker_194fbc8a758fe53a566cee82030ab798.bindPopup(popup_4796ae16c25aca01dc0b09ae505d1411)
+        ;
+
+        
+    
+    
+            marker_194fbc8a758fe53a566cee82030ab798.bindTooltip(
+                `<div>
+                     Pixar Canada
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_194fbc8a758fe53a566cee82030ab798.setIcon(icon_09fb8d77ae60a6442f209e4324068436);
+            
+    
+            marker_cluster_236368ffdc5c1e887e31a6a23597ec67.addTo(map_b80c475cae9d74274dcc22ed9a13aef0);
+        
+</script>
+</html>

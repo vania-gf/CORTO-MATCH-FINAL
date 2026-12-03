@@ -72,7 +72,7 @@ if opciones == 'MATCH':
     datos["dialogo_limpio"]=lista_dialogos_limpios
 
 # Links de Disney+ 
-        encabezados = []
+    encabezados = []
     for celda in hoja[1]:
         encabezados.append(str(celda.value).strip())
 

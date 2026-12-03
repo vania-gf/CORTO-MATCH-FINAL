@@ -98,7 +98,7 @@ if opciones == 'MATCH':
         lista_intervalos =["2-10","11-20","21-30","31-41"]
         lista_edades =["Cualquiera", "0+", "7+", "10+", "12+"]
         lista_dialogos =["Cualquiera", "Con diálogos","Sin diálogos", "Con narración"]
-        lista_categorias = ["Cualquiera"] + list(datos["Categoria"].unique())
+        lista_tipo = ["Cualquiera"] + list(datos["Tipo"].unique())
 
 #Trabajos nuestro filtro de recomendaciones. Establecemos 3 columnas para los primeros datos (tiempo disponible, género y rango de edad) y 2 columnas más para (especificaciones de los cortos y las categorías)
     with st.form("filtro_cortos"):
@@ -114,7 +114,7 @@ if opciones == 'MATCH':
         with col4:
             dialogo_elegido = st.selectbox("**Especificaciones**", lista_dialogos)
         with col_5:
-            categoria_elegida = st.selectbox("**Categoría**", lista_categorias)
+            tipo_elegido = st.selectbox("**Tipo**", lista_tipo)
 # Incorporamos el botón de busqueda para la recomendación
         boton_buscar = st.form_submit_button("**RECOMENDAR CORTOS**", use_container_width=True)
 
@@ -131,7 +131,7 @@ if opciones == 'MATCH':
             cantidad_preferencias = cantidad_preferencias + 1
         if dialogo_elegido != "Cualquiera":
             cantidad_preferencias = cantidad_preferencias + 1
-        if categoria_elegida != "Cualquiera":
+        if tipo_elegido != "Cualquiera":
            cantidad_preferencias = cantidad_preferencias + 1
 
     # Le damos puntos a cada corto si coincide con las preferencias seleccionadas.
@@ -163,8 +163,8 @@ if opciones == 'MATCH':
                     coincidencias = coincidencias + 1 
                     motivos = motivos + "diálogos, "
 
-            if categoria_elegida != "Cualquiera":
-                if str(corto["Categoria"]).strip() == categoria_elegida: 
+            if tipo_elegido != "Cualquiera":
+                if str(corto["Tipo"]).strip() == tipo_elegido: 
                     puntaje = puntaje + 1 
                     coincidencias = coincidencias + 1 
                     motivos = motivos + "categoría, "
@@ -204,7 +204,7 @@ if opciones == 'MATCH':
                 titulo = corto["Títulos"]
                 minutos = corto["minutos"]
                 edad = corto["Clasificación por edad"]
-                categoria = corto["Categoria"]
+                tipo = corto["Tipo"]
                 estreno = corto["Fecha de estreno"]
                 genero = corto["Género"]
                 especificaciones = corto["dialogo_limpio"]
@@ -242,7 +242,7 @@ if opciones == 'MATCH':
                     st.markdown(
                         f"**Duración:** {minutos} min' |"
                         f"**Edad:** {edad} |"
-                        f"**Categoría:** {categoria} |"
+                        f"**Tipo:** {tipo} |"
                         f"**Estreno:** {estreno}"
                     )
                     st.markdown(f"**Género:** {genero} | **Diálogos:** {especificaciones}")

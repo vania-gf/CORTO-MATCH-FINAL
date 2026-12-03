@@ -4,6 +4,7 @@ import random # nos permite hacer operaciones al azar
 import streamlit as st # hace que podamos crear e interactuar con aplicaciones web
 from streamlit_option_menu import option_menu # nos permite crear menús interactivos dentro de nuestra página
 from openpyxl import load_workbook # hace que podamos abrir,cargar y modificar un archivo excel
+import streamlit.components.v1 as componets 
 
 # Configuramos el nombre de la página. Indicamos el nombre y el ícono elegido
 st.set_page_config(page_title="CORTOMATCH",page_icon="🎬", layout="wide")
@@ -293,6 +294,22 @@ if opciones == 'MATCH':
             st.image("distribucion_puntuaciones_sin_fondo.png")
     with p2: 
             st.image("para_cada_etapa_una_historia.png")
+#PRIMER MAPA 
+#DISTRIBUCIÓN DE CORTOMETRAJES POR PAÍSES 
+    st.subheader("Distribución de cortometrajes por países") 
+    with open("mapa_cortititos.html", "r", encoding = "utf-8") as mapa: 
+        html_content = mapa.read() 
+    
+    components.html(html_content, height=600) 
+
+#SEGUNDO MAPA 
+#ESTUDIOS DE ANIMACIÓN Y PRODUCTORAS AUDIOVISUALES 
+
+    st.subheader("Estudios de animación y productoras audiovisuales") 
+    with open("mapa_estudios.html", "r", encoding = "utf-8") as mapa: 
+        html_content = mapa.read() 
+    
+    components.html(html_content, height=600) 
 
 elif opciones == '¡CORTEN!':
     st.markdown("<h1 style='text-align: center; font-size: 100 px; color: #FBCED5'>¡ADIVINA EL CORTO!</h1>", unsafe_allow_html=True)

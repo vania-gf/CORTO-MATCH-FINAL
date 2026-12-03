@@ -3,7 +3,7 @@ import pandas as pd # para poder trabajar con nuestros datos en las tablas
 import random # nos permite hacer operaciones al azar
 import streamlit as st # hace que podamos crear e interactuar con aplicaciones web
 from streamlit_option_menu import option_menu # nos permite crear menús interactivos dentro de nuestra página
-import streamlit.components.v1 as component
+
 from openpyxl import load_workbook
 
 # Configuramos el nombre de la página

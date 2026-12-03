@@ -29,7 +29,7 @@ with st.sidebar:
 
 # Indicamos el título de la ventana principal y personalizamos el color, tamaño, ubicación. Del mismo modo, personalizamos la frase de bienvenida que va debajo del título.
 if opciones == 'MATCH':
-    st.markdown("<h1 style='text-align: center; font-size: 160px;color: #FBCED5'>CORTOMATCH</h1>", unsafe_allow_html=True)
+    st.markdown("<h1 style='text-align: center; font-size: 120px;color: #FBCED5'>CORTOMATCH</h1>", unsafe_allow_html=True)
     st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el corto ideal para tu tiempo libre, sin dejar historias a la mitad.</p>", unsafe_allow_html=True)
 
 

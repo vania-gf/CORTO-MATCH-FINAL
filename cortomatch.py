@@ -73,7 +73,7 @@ if opciones == 'MATCH':
 
 # Carga el archivo de excel y selecciona la primera hoja del archivo para leer sus celdas
     hoja = load_workbook("BASEDEDATOS.xlsx").active 
-        encabezados = []
+    encabezados = []
     for celda in hoja[1]:
         encabezados.append(str(celda.value).strip())
 # Indicamos 

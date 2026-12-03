@@ -32,7 +32,6 @@ if opciones == 'MATCH':
     st.markdown("<h1 style='text-align: center; font-size: 105px;color: #FBCED5'>CORTOMATCH</h1>", unsafe_allow_html=True)
     st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el corto ideal para tu tiempo libre, sin dejar historias a la mitad.</p>", unsafe_allow_html=True)
 
-
 #Cálculamos los minutos y el intervalo de cada corto
     lista_minutos = []
     lista_intervalos_contados = []
@@ -76,14 +75,14 @@ if opciones == 'MATCH':
     encabezados = []
     for celda in hoja[1]:
         encabezados.append(str(celda.value).strip())
-# Indicamos 
+# Indicamos la posición del link que lleva a la plataforma 
     posicion_link = encabezados.index("Link plataforma")
-
+# Creamos una lista para los links y recurrimos al buble for y a iter_rows, que recorre el archivo excel a partir de las fila 2 por (min_row=2) 
     lista_links = []
     for fila in hoja.iter_rows(min_row=2):
         celda = fila[posicion_link]
         link = ""
-        if celda.hyperlink is not None and celda.hyperlink.target is not None: 
+        if celda.hyperlink is not None and celda.hyperlink.target is not None: # Esta condición nos permite comprobar si la celda contiene un enlace que nos dirija a un sitio web.
             link = str(celda.hyperlink.target)
         elif celda.value is not None: 
             link = str(celda.value)
@@ -93,6 +92,7 @@ if opciones == 'MATCH':
         datos["Link plataforma"] = lista_links
 
 # SECCIÓN MATCH
+# Configuramos la primera sección. Empezamos por las listas de los datos que tomaremos en cuenta para nuestro filtro de recomendaciones
     if opciones == "MATCH":         
         lista_genero = ["Cualquiera", "Drama", "Fantasía","Comedia", "Ciencia ficción", "Romance", "Documental", "La aventura de crecer", "Terror", "Deportes", "Supervivencia", "Baile", "Animación", "Musical", "Acción y aventura", "Crimen", "Animales y naturaleza", "Parodia", "Cine negro", "Amistad", "Héroes y heroínas"]
         lista_intervalos =["2-10","11-20","21-30","31-41"]
@@ -100,7 +100,7 @@ if opciones == 'MATCH':
         lista_dialogos =["Cualquiera", "Con diálogos","Sin diálogos", "Con narración"]
         lista_categorias = ["Cualquiera"] + list(datos["Categoria"].unique())
 
-#FORMULARIO DE FILTRADO
+#Trabajos nuestro filtro de recomendaciones. Establecemos 3 columnas para los primeros datos (tiempo disponible, género y rango de edad) y 2 columnas más para (especificaciones de los cortos y las categorías)
     with st.form("filtro_cortos"):
         col1, col2, col3 = st.columns(3)
         with col1:
@@ -115,14 +115,15 @@ if opciones == 'MATCH':
             dialogo_elegido = st.selectbox("**Especificaciones**", lista_dialogos)
         with col_5:
             categoria_elegida = st.selectbox("**Categoría**", lista_categorias)
-
+# Incorporamos el botón de busqueda para la recomendación
         boton_buscar = st.form_submit_button("**RECOMENDAR CORTOS**", use_container_width=True)
 
 #RESULTADOS DE BÚSQUEDA
+# Esblecemos condicionales para los resultados de recomendación. 
     if boton_buscar: 
-    # Cortos dentro del tiempo elegido
+    # Para los cortos dentro del tiempo elegido
         cortos_tiempo=datos[datos["intervalos"] == intervalo_seleccionado]
-    # Preferencias que haya elegido la persona
+    # Para las preferencias que haya elegido el usuario
         cantidad_preferencias = 0
         if genero_seleccionado != "Cualquiera":
             cantidad_preferencias = cantidad_preferencias + 1
@@ -133,7 +134,8 @@ if opciones == 'MATCH':
         if categoria_elegida != "Cualquiera":
            cantidad_preferencias = cantidad_preferencias + 1
 
-    # Le damos puntos a cada corto según coincida con las preferencias 
+    # Le damos puntos a cada corto si coincide con las preferencias seleccionadas.
+    # Creamos listas vacias para el conteo de puntajes
         lista_puntaje = []
         lista_cantidad_coincidencias = []
         lista_motivos = []

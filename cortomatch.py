@@ -361,7 +361,7 @@ elif opciones == '¡CORTEN!':
     
     st.markdown(
         f"<div style='text-aling: center; font-size: 34px; letter-spacing: 4px; white-space: pre-wrap; color:#FFCED4;'>{palabra_mostrada}</div>", unsafe_allow_html=True)
-    st.wrte(f"El título tiene {cantidad_letras} letras. Te quedan {intentos_total - intentos} intentos.")
+    st.write(f"El título tiene {cantidad_letras} letras. Te quedan {intentos_total - intentos} intentos.")
     
     # Al finalizar se muestra la recomendación del corto
     if juego_terminado:

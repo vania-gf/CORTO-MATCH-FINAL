@@ -27,7 +27,7 @@ with st.sidebar:
         }
                           )
 
-#Filtro
+#Leemos los datos de nuestra base de datos
     datos= pd.read_excel("BASEDEDATOS.xlsx")
 #Se quitan espacios invisibles de los nombres de las columnas
     datos.columns = datos.columns.str.strip()
@@ -336,7 +336,7 @@ elif opciones == '¡CORTEN!':
         palabra_limpia = palabra_limpia.replace(con_tilde, sin_tilde)
     
     #Contamos cúantas letras se debe adivinar 
-    cantidad = 0
+    cantidad_letras = 0
     for letra in palabra_limpia:
         if letra in abc:
             cantidad_letras = cantidad_letras + 1

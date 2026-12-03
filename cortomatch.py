@@ -356,7 +356,7 @@ elif opciones == '¡CORTEN!':
     juego_terminado = palabra_completa or sin_intentos
     
     # Indicamos que se de una pista al usuario
-    fila_corto = datos[datos["Títulos"].astype(str).str.strip() == palbra_secreta].iloc[0]
+    fila_corto = datos[datos["Títulos"].astype(str).str.strip() == palabra_secreta].iloc[0]
     st.caption(f"Pista: género {fila_corto['Género']}")
     
     st.markdown(

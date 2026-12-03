@@ -71,11 +71,12 @@ if opciones == 'MATCH':
 #Guardamos la lista nueva como una columna en nuestra tabla
     datos["dialogo_limpio"]=lista_dialogos_limpios
 
-# Links de Disney+ 
-    encabezados = []
+# Carga el archivo de excel y selecciona la primera hoja del archivo para leer sus celdas
+    hoja = load_workbook("BASEDEDATOS.xlsx").active 
+        encabezados = []
     for celda in hoja[1]:
         encabezados.append(str(celda.value).strip())
-
+# Indicamos 
     posicion_link = encabezados.index("Link plataforma")
 
     lista_links = []

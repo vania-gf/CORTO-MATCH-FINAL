@@ -297,16 +297,16 @@ if opciones == 'MATCH':
             st.image("para_cada_etapa_una_historia.png")
 #PRIMER MAPA 
 #DISTRIBUCIÓN DE CORTOMETRAJES POR PAÍSES 
-    st.markdown("<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>Distribución de cortometrajes por países</h2>", unsafe_allow_html=True)
-    with open("mapa_cortititos.html", "r", encoding = "utf-8") as mapa: 
+    st.markdown("<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>🗺️ Distribución de cortometrajes por países</h2>", unsafe_allow_html=True)
+    with open("mapa_cortossi.html", "r", encoding = "utf-8") as mapa: 
         html_content = mapa.read() 
     components.html(html_content, height=600) 
 
 #SEGUNDO MAPA 
 #ESTUDIOS DE ANIMACIÓN Y PRODUCTORAS AUDIOVISUALES 
 
-    st.markdown("<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>Estudios de animación y productoras audiovisuales</h2>", unsafe_allow_html=True)
-    with open("mapa_estudios.html", "r", encoding = "utf-8") as mapa: 
+    st.markdown("<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>🎥 Estudios de animación y productoras audiovisuales</h2>", unsafe_allow_html=True)
+    with open("mapa_compañías.html", "r", encoding = "utf-8") as mapa: 
         html_content = mapa.read() 
     
     components.html(html_content, height=600) 

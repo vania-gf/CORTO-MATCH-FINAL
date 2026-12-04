@@ -389,7 +389,6 @@ elif opciones == '¡CORTEN!':
     nombre_link = "Link"
     if "Link" not in datos.columns:
         nombre_link = "Link plataforma"
-        nombre_link = "Link plataforma"
         link = str(corto["Link plataforma"]).strip()
         if link.startswith("http"):
             st.link_button("Ver en Disney+", link)

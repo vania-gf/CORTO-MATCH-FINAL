@@ -390,9 +390,7 @@ elif opciones == '¡CORTEN!':
     if "Link" not in datos.columns:
         nombre_link = "Link plataforma"
         link = str(corto["Link plataforma"]).strip()
-        if link.startswith("http"):
-            st.link_button("Ver en Disney+", link)
-               
+        
 
     with st.container(border=True):
         col1, col2 = st.columns([1,3])
@@ -407,4 +405,5 @@ elif opciones == '¡CORTEN!':
             st.markdown(f"**Género:** {fila_corto['Género']}")
             st.write(f"**Sinopsis:** {fila_corto['Sinopsis']}")
             link = str(fila_corto[nombre_link]).strip()
-            if link.startswith("http")
+            if link.startswith("http"):
+                st.link_button("Ver en Disney+", link)

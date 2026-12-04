@@ -408,4 +408,4 @@ elif opciones == '¡CORTEN!':
             st.markdown(f"**Género:** {fila_corto['Género']}")
             st.write(f"**Sinopsis:** {fila_corto['Sinopsis']}")
             link = str(fila_corto[nombre_link]).strip()
-            if link.startswith("http"):
+            if link.startswith("http")

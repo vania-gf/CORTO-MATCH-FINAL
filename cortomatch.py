@@ -389,8 +389,7 @@ elif opciones == '¡CORTEN!':
     nombre_link = "Link"
     if "Link" not in datos.columns:
         nombre_link = "Link plataforma"
-        link = str(corto["Link plataforma"]).strip()
-        
+        link = str(fila_corto["Link plataforma"]).strip()
 
     with st.container(border=True):
         col1, col2 = st.columns([1,3])

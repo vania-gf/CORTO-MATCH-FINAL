@@ -409,7 +409,3 @@ elif opciones == '¡CORTEN!':
             st.write(f"**Sinopsis:** {fila_corto['Sinopsis']}")
             link = str(fila_corto[nombre_link]).strip()
             if link.startswith("http"):
-
-           
-
-

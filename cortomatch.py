@@ -317,14 +317,14 @@ elif opciones == '¡CORTEN!':
     st.markdown("<h1 style='text-align: center; font-size: 70px; color: #FBCED5'>¡ADIVINA EL CORTO!</h1>", unsafe_allow_html=True)
     st.write("Adivina el título del corto. Si no lo logras, **¡TE LO RECOMENDAMOS!**")
 
-    # Creamos una lista del abecedario
-    abc = "ABCDEFGHYJKLMNÑOPQRSTUVWXYZ"
+    # Creamos una cadena de texto con las letras del abecedario
+    abc = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"
     intentos_total= 5 
     
     # Creamos una lista con los títulos de los cortos. Solo consideramos los títulos hasta 20 letras para que el juego no sea tan complejo
     palabras_corto = []
     for titulo_datos in datos["Títulos"]:
-        titulos_datos = str(titulo_datos).strip()
+        titulo_datos = str(titulo_datos).strip()
         if len(titulo_datos) <=20:
             palabras_corto.append(titulo_datos)
             
@@ -356,11 +356,62 @@ elif opciones == '¡CORTEN!':
     for letra in palabra_limpia:
         if letra in abc:
             cantidad_letras = cantidad_letras + 1
+
+    #Comprobamos si el usuario ya adivinó todas las letras del título 
     
+    palabra_completa = True 
+    for letra in palabra_limpia: 
+        if letra in abc and letra not in letras_adivinadas: 
+            palabra_completa = False 
+            break 
+    #Vemos si el usuario completó o agotó sus intentos 
+    juego_terminado = palabra_completa or intentos >= intentos_total 
+
+    #Guardamos el estado del juego antes de que el usuario de sus intentos para identificar 
+    #si la partida termina después de ese intento 
+
+    estado_anterior = juego_terminado
+
+    #Luego, creamos una caja de texto para que el usuario pueda ingresar una letra 
+    #Y si el usuario ya adivinó el título o agotó sus intentos, utilizamos disbled para 
+    #que el jugador no ingrese más letras. 
+    intento = st.text_input("Adivina una letra:", max_chars=1, disabled = juego_terminado) 
+
+    #Creamos un botón que nos permitirá cpmprobar la letra ingresar 
+    if st.button("comprobar letra", disabled = juego_terminado): 
+
+#Comvertimos la letra ingresada a mayúscula para que la diferencia entre mayúsculas y minúculas 
+#a la comparación con las letras del título. 
+        
+        intento = intento.upper().strip() 
+
+#Comprobamos que el usuario haya ingresado una letra válida 
+        if len(intento) != 1 or intento not in abc: 
+            st.warning("Por favor, ingresa una letra válida") 
+
+#Y que la letra no haya sido utilizada anteriormente 
+        elif intento in letras_adivinadas: 
+            st.warning("Ya probaste esa letra")  
+
+#Si la letras es válida y todavía no se ha utilizado, la agregamos a nustra lista de letras adicinadas 
+        else: 
+            letras_adivinadas.append(intento) 
+    #Comprobamos si la letra ingresada pertenece pertenece al título del corto 
+            
+            if intento in palabra_limpia: 
+                st.success("¡Bien hecho!") 
+    #Si la letra no pertenece al título, aumentamos el número de intentod fallidos y 
+    #guardamos el valor 
+            
+            else: 
+                intentos = intentos + 1 
+                st.session_state["intentos"] = intentos 
+                st.error("¡Letra incorrecta!") 
+        
     # Establecemos lo que se mostrará en pantalla
     letras_mostradas = []
     for i in range(len(palabra_limpia)):
-        letra: palabra_limpia[i]
+        letra = palabra_limpia[i]
         if letra in abc and letra not in letras_adivinadas:
             letras_mostradas.append("_")
         else:
@@ -370,13 +421,22 @@ elif opciones == '¡CORTEN!':
     palabra_completa = "_" not in letras_mostradas
     sin_intentos = intentos >= intentos_total
     juego_terminado = palabra_completa or sin_intentos
-    
+
+    #Se acuerdan de las variables estado_anterior que creamos más arriba? Pues, la utilizaremos 
+    #para comparar el estado del juego antes y después del intento del usuario (lo que ya dije). 
+    #Si ambos valores son diferentes, significa que el usuario acaba de ganar o perder la partida 
+    #Por eso, usamos st.rerun() para volver a ejecutar el código y desactivar la caja de texto y 
+    #el botón 
+
+    if estado_anterior != juego_terminado: 
+        st.rerun() 
+        
     # Indicamos que se de una pista al usuario
     fila_corto = datos[datos["Títulos"].astype(str).str.strip() == palabra_secreta].iloc[0]
     st.caption(f"Pista: género {fila_corto['Género']}")
     
     st.markdown(
-        f"<div style='text-aling: center; font-size: 34px; letter-spacing: 4px; white-space: pre-wrap; color:#FFCED4;'>{palabra_mostrada}</div>", unsafe_allow_html=True)
+        f"<div style='text-align: center; font-size: 34px; letter-spacing: 4px; white-space: pre-wrap; color:#FFCED4;'>{palabra_mostrada}</div>", unsafe_allow_html=True)
     st.write(f"El título tiene {cantidad_letras} letras. Te quedan {intentos_total - intentos} intentos.")
     
     # Al finalizar se muestra la recomendación del corto
@@ -386,23 +446,30 @@ elif opciones == '¡CORTEN!':
         else: 
             st.error(f"¡Has perdido! El corto era {palabra_secreta}. ¡Te lo recomendamos!")
     
-    nombre_link = "Link"
-    if "Link" not in datos.columns:
-        nombre_link = "Link plataforma"
-        link = str(fila_corto["Link plataforma"]).strip()
+        nombre_link = "Link"
+        if "Link" not in datos.columns:
+            nombre_link = "Link plataforma"
+            link = str(fila_corto["Link plataforma"]).strip()
+    
+        with st.container(border=True):
+            col1, col2 = st.columns([1,3])
+            with col1:
+                url_portada = str(fila_corto["Portada"]).strip()
+                if url_portada.startswith("http"):
+                    st.image(url_portada)
+                else:
+                    st.info("Sin portada")
+            with col2:
+                st.markdown(f"**{palabra_secreta}**")
+                st.markdown(f"**Género:** {fila_corto['Género']}")
+                st.write(f"**Sinopsis:** {fila_corto['Sinopsis']}")
+                link = str(fila_corto[nombre_link]).strip()
+                if link.startswith("http"):
+                    st.link_button("Ver en Disney+", link) 
+        #Creamos un botón para que el usuario pueda iniciar una nueva partida 
+        if st.button("Volver a jugar"): #Creamos el botón 
+            st.session_state["palabra_secreta"] = random.choice(palabras_corto) #Usamos otra vez el random.choice para que se escoga otro corto
+            st.session_state["letras_adivinadas"] = [] #Tenemos que vaciar la lista de letras ya adivinadas 
+            st.session_state["intentos"] = 0  #Tenemos que reestablecer a 0 los intentos para que haya otra vez 5 intentos 
+            st.rerun() #Y con esto volvemos a ejecutar el programa 
 
-    with st.container(border=True):
-        col1, col2 = st.columns([1,3])
-        with col1:
-            url_portada = str(fila_corto["Portada"]).strip()
-            if url_portada.startswith("http"):
-                st.image(url_portada)
-            else:
-                st.info("Sin portada")
-        with col2:
-            st.markdown(f"**{palabra_secreta}**")
-            st.markdown(f"**Género:** {fila_corto['Género']}")
-            st.write(f"**Sinopsis:** {fila_corto['Sinopsis']}")
-            link = str(fila_corto[nombre_link]).strip()
-            if link.startswith("http"):
-                st.link_button("Ver en Disney+", link)

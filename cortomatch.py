@@ -314,7 +314,7 @@ if opciones == 'MATCH':
 # Desarrollo de la segunda sección 
 # Espacio interactivo para que el usuario participe
 elif opciones == '¡CORTEN!':
-    st.markdown("<h1 style='text-align: center; font-size: 80 px; color: #FBCED5'>¡ADIVINA EL CORTO!</h1>", unsafe_allow_html=True)
+    st.markdown("<h1 style='text-align: center; font-size: 70px; color: #FBCED5'>¡ADIVINA EL CORTO!</h1>", unsafe_allow_html=True)
     st.write("Adivina el título del corto. Si no lo logras, **¡TE LO RECOMENDAMOS!**")
 
     # Creamos una lista del abecedario

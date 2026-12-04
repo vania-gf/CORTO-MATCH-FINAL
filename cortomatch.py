@@ -260,17 +260,17 @@ if opciones == 'MATCH':
                         st.write(f"**Banda sonora:** {corto['Banda sonora']}")
                         st.write(f"**País:** {corto['País']}")
                         st.write(f"**Premios:** {corto['Premios']}")
-    st.divider()
+    st.divider()# incorporamos una división para añadir la información de los gráficos
 
 # Fila de gráficos de barras
 #ESTADISTICAS DEL CATALOGO
-    st.markdown("<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True)
+    st.markdown("<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True) # Añadimos el título de la sección
 
     total_cortos = len(datos)
     duracion_promedio = round(datos["minutos"].mean(), 1)
     puntuaciones = pd.to_numeric(datos["Puntuación"], errors="coerce")
     puntuacion_promedio = round(puntuaciones.mean(), 1)
-
+# Ahora indicamos que la información general de nuestro catalogo aparezca en un contenedor con borde. De esta forma, se diferenciará la información más relevante
     a1, a2, a3 = st.columns(3)
     with a1: 
         with st.container(border=True):
@@ -282,7 +282,7 @@ if opciones == 'MATCH':
         with st.container(border=True):
             st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
 
-    w1, w2, w3 = st.columns(3)
+    w1, w2, w3 = st.columns(3) # Añadimos las imagenes de los gráficos de barras con los datos de nuestro catalogo
     with w1: 
             st.image("generos_seleccionados_sin_fondo.png")
     with w2: 
@@ -311,6 +311,8 @@ if opciones == 'MATCH':
     
     components.html(html_content, height=600) 
 
+# Desarrollo de la segunda sección 
+# Espacio interactivo para que el usuario participe
 elif opciones == '¡CORTEN!':
     st.markdown("<h1 style='text-align: center; font-size: 100 px; color: #FBCED5'>¡ADIVINA EL CORTO!</h1>", unsafe_allow_html=True)
     st.write("Adivina el título del corto. Si no lo logras, **¡TE LO RECOMENDAMOS!**")
@@ -388,7 +390,11 @@ elif opciones == '¡CORTEN!':
     if "Link" not in datos.columns:
         nombre_link = "Link plataforma"
         nombre_link = "Link plataforma"
-    
+        link = str(corto["Link plataforma"]).strip()
+            if link.startswith("http"):
+                st.link_button("Ver en Disney+", link)
+               
+
     with st.container(border=True):
         col1, col2 = st.columns([1,3])
         with col1:
@@ -403,7 +409,7 @@ elif opciones == '¡CORTEN!':
             st.write(f"**Sinopsis:** {fila_corto['Sinopsis']}")
             link = str(fila_corto[nombre_link]).strip()
             if link.startswith("http"):
-                st.link_button("Ver en Disney+", link)
 
+           
 
 

@@ -343,7 +343,7 @@ if opciones == 'MATCH':
 
     # Gráfico de clasificación por edades.
     with p2:
-        st.image("gráfico_clasificacion (2).png")
+        st.image("grafico_clasificacion_sin_fondo.png")
 
 
     # ==========================================================

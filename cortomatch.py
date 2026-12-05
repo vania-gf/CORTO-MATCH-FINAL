@@ -75,7 +75,7 @@ if opciones == 'MATCH':
             lista_especificaciones_limpias.append("Con diálogos")
 
 #Guardamos la lista nueva como una columna en nuestra tabla
-    datos["dialogo_limpio"]=lista_dialogos_limpios
+    datos["dialogo_limpio"]=lista_especificaciones_limpias
 
 # Carga el archivo de excel y selecciona la primera hoja del archivo para leer sus celdas
     hoja = load_workbook("BASEDEDATOS.xlsx").active 

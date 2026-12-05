@@ -311,7 +311,10 @@ if opciones == 'MATCH':
             st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
 
    # VISUALIZACIÓN DE LOS GRÁFICOS ESTADÍSTICOS DEL CATÁLOGO
-     #
+     #Elegimos estas variables porque conectan directamente con el propósito de CORTOMATCH: ayudar a decidir qué ver según el tiempo real disponible y mostrar la identidad del catálogo.
+     #El género importa porque define el tono o la emoción que busca el usuario en un momento dado; la duración es clave porque el usuario puede usar nuestra pagina en descansos breves o con mayor tiempo disponible 
+     #y saber cuántos cortos caben en cada tramo de minutos ayuda a fijar expectativas.
+     #Admemás, el periodo de estreno (desde 1929 hasta 2026) aporta valor cultural e histórico al evidenciar la evolución de los cortos de Disney, haciendo que explorar la página resulte más interesante.
     
     st.image("generos_representados_sin_fondo (2).png", use_container_width=True)
     st.caption("Muestra cuántos cortometrajes tiene cada género en el catálogo; animación y comedia concentran la mayor parte.")
@@ -323,7 +326,9 @@ if opciones == 'MATCH':
     st.caption("Indica cuántos títulos se estrenaron en cada etapa histórica, desde 1929 hasta 2026.")
 
     # VISUALIZACIÓN DE LOS GRÁFICOS CIRCULARES
-    #
+     #Consideramos relevantes la puntuación y la clasificación por edad porque orientan directamente la decisión del usuario según lo que valora o necesita al elegir un cortometraje.
+     #La puntuación ayuda a identificar qué tan bien valorado está el catálogo en general (mostrando si predominan los títulos mejor calificados) y da confianza a quienes buscan algo de calidad asegurada.
+     #Por su parte, la clasificación por edad es esencial para saber qué proporción del catálogo es apta para todo público o para públicos específicos, facilitando tanto a jóvenes como a padres o acompañantes elegir contenido adecuado y seguro en cuestión de segundos.
     
     st.image("distribucion_puntuaciones_sin_fondo (1) (1).png", use_container_width=True)
     st.caption("Resume el porcentaje de cortometrajes según su rango de puntuación (de 0 a 10).")

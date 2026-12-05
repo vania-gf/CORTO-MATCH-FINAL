@@ -312,15 +312,24 @@ if opciones == 'MATCH':
 
    # VISUALIZACIÓN DE LOS GRÁFICOS ESTADÍSTICOS DEL CATÁLOGO
      #
+    
     st.image("generos_representados_sin_fondo (2).png", use_container_width=True)
     st.caption("Muestra cuántos cortometrajes tiene cada género en el catálogo; animación y comedia concentran la mayor parte.")
+    
     st.image("duracion_intervalos_colores (1) (1).png", use_container_width=True)
+    st.caption("Agrupa los cortos según su duración en minutos; la mayoría dura entre 2 y 10 minutos.")
+    
     st.image("coleccion_periodos_sin_fondo (1) (1).png", use_container_width=True)
+    st.caption("Indica cuántos títulos se estrenaron en cada etapa histórica, desde 1929 hasta 2026.")
 
     # VISUALIZACIÓN DE LOS GRÁFICOS CIRCULARES
     #
-    st.image("distribucion_puntuaciones_sin_fondo (1) (1).png", use_container_width=True)       
+    
+    st.image("distribucion_puntuaciones_sin_fondo (1) (1).png", use_container_width=True)
+    st.caption("Resume el porcentaje de cortometrajes según su rango de puntuación (de 0 a 10).")
+    
     st.image("grafico_clasificacion_sin_fondo.png", use_container_width=True)
+    st.caption("Muestra el porcentaje de títulos por edad recomendada; la mayoría es apta para todo público (+0 años).")
 
 
     # PRIMER MAPA: DISTRIBUCIÓN DE CORTOMETRAJES POR PAÍSES

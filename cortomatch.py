@@ -105,14 +105,23 @@ if opciones == 'MATCH':
         datos["Link plataforma"] = lista_links
 
 # SECCIÓN MATCH
-# Configuramos la primera sección. Empezamos por las opciones de los menús desplegables 
-# en cuenta para nuestro filtro de recomendaciones
-    if opciones == "MATCH":         
-        lista_genero = ["Cualquiera", "Drama", "Fantasía","Comedia", "Ciencia ficción", "Romance", "Documental", "La aventura de crecer", "Terror", "Deportes", "Supervivencia", "Baile", "Animación", "Musical", "Acción y aventura", "Crimen", "Animales y naturaleza", "Parodia", "Cine negro", "Amistad", "Héroes y heroínas"]
-        lista_intervalos =["2-10","11-20","21-30","31-41"]
-        lista_edades =["Cualquiera", "0+", "7+", "10+", "12+"]
-        lista_dialogos =["Cualquiera", "Con diálogos","Sin diálogos", "Con narración"]
-        lista_tecnica = ["Cualquiera"] + list(datos["Técnica"].unique()) # .unique() hace que cada técnica sea devuelta una vez
+ # Configuramos las opciones disponibles para el sistema de recomendaciones.
+    # Estas listas alimentan los filtros que utilizará el usuario
+    # para encontrar cortometrajes según sus preferencias.
+
+    lista_genero = ["Cualquiera", "Drama", "Fantasía", "Comedia", "Ciencia ficción", "Romance", "Documental", "La aventura de crecer", "Terror", "Deportes", "Supervivencia", "Baile", "Animación", "Musical", "Acción y aventura", "Crimen", "Animales y naturaleza", "Parodia", "Cine negro", "Amistad", "Héroes y heroínas"]
+
+    # Intervalos de tiempo disponibles para realizar la búsqueda.
+    lista_intervalos = ["2-10", "11-20", "21-30", "31-41"]
+
+    # Clasificaciones de edad disponibles en el catálogo.
+    lista_edades = ["Cualquiera", "0+", "7+", "10+", "12+"]
+
+    # Preferencias relacionadas con las características de los diálogos.
+    lista_dialogos = ["Cualquiera", "Con diálogos", "Sin diálogos", "Con narración"]
+
+    # Obtenemos las técnicas existentes en el Excel sin repetir categorías.
+    lista_tecnica = ["Cualquiera"] + list(datos["Técnica"].unique())
 
 #Trabajos nuestro filtro de recomendaciones. 
 #Establecemos 3 columnas para los primeros datos (tiempo disponible, género y rango de edad) y 2 columnas más para (especificaciones de los cortos y las categorías)
@@ -250,7 +259,9 @@ if opciones == 'MATCH':
                                 unsafe_allow_html=True
                             )
                         else:
-                            st.into("Sin portada")
+                          # Mostramos un aviso cuando el cortometraje
+                            # no tiene una imagen de portada disponible.
+                            st.info("Sin portada").
             
                 with c2: 
                     st.markdown(f"# **{titulo}**")
@@ -281,7 +292,7 @@ if opciones == 'MATCH':
 
 # Fila de gráficos de barras
 #ESTADISTICAS DEL CATALOGO
-    st.markdown("<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True) # Añadimos el título de la sección
+    st.markdown("<h2 style='text-align: center; font-size: 100px; color: #FECDD3;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True) # Añadimos el título de la sección
 
     total_cortos = len(datos)
     duracion_promedio = round(datos["minutos"].mean(), 1)
@@ -300,75 +311,99 @@ if opciones == 'MATCH':
             st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
 
 
-# ==========================================================
-# VISUALIZACIÓN DE LOS RESULTADOS ESTADÍSTICOS DEL CATÁLOGO
-# ==========================================================
+    # ==========================================================
+    # VISUALIZACIÓN DE LOS RESULTADOS ESTADÍSTICOS DEL CATÁLOGO
+    # ==========================================================
 
-# Distribuimos los tres primeros gráficos en columnas iguales.
-# Esta organización permite presentar simultáneamente los resultados
-# del análisis de géneros, duración y periodos de producción.
-w1, w2, w3 = st.columns(3)
+    # Organizamos tres gráficos en columnas del mismo tamaño.
+    # Esta distribución permite presentar simultáneamente
+    # las principales características de nuestra colección.
+    w1, w2, w3 = st.columns(3)
 
-# Gráfico 1: distribución de cortometrajes por género.
-# Permite identificar las categorías con mayor representación
-# dentro del catálogo audiovisual.
-with w1:
-    st.image("generos_representados_sin_fondo(2).png")
+    # GRÁFICO 1: GÉNEROS REPRESENTADOS
+    # Muestra la frecuencia de los géneros presentes
+    # en el catálogo de cortometrajes.
+    with w1:
+        st.image("generos_representados_sin_fondo(2).png")
 
-# Gráfico 2: distribución de cortometrajes por duración.
-# Permite comparar las frecuencias de los diferentes intervalos
-# de duración establecidos durante el procesamiento en Colab.
-with w2:
-    st.image("duracion_intervalos_colores(1)(1).png")
+    # GRÁFICO 2: INTERVALOS DE DURACIÓN
+    # Permite comparar la cantidad de cortometrajes
+    # según los rangos de duración establecidos en Colab.
+    with w2:
+        st.image("duracion_intervalos_colores(1)(1).png")
 
-# Gráfico 3: distribución de la colección por periodos.
-# Permite observar la concentración de títulos según sus
-# respectivos periodos de producción.
-with w3:
-    st.image("coleccion_periodos_sin_fondo(1)(1).png")
-
-
-# ==========================================================
-# VISUALIZACIÓN DE LOS GRÁFICOS CIRCULARES
-# ==========================================================
-
-# Creamos cuatro columnas con proporciones 1:2:2:1.
-# Las columnas laterales sirven como márgenes de separación,
-# mientras que las dos centrales ofrecen mayor espacio para
-# presentar los gráficos circulares de manera centrada.
-margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
-
-# Gráfico 4: distribución de puntuaciones.
-# Permite observar la participación de los diferentes rangos
-# de valoración utilizados en el análisis del catálogo.
-with p1:
-    st.image("distribucion_puntuaciones_sin_fondo(1)(1).png")
-
-# Gráfico 5: clasificación de contenidos por edades.
-# Permite visualizar la distribución de los cortometrajes
-# según las categorías de clasificación por edad.
-with p2:
-    st.image("grafico_clasificacion(1).png")
+    # GRÁFICO 3: COLECCIÓN POR PERIODOS
+    # Permite identificar cómo se distribuyen los títulos
+    # según sus periodos de producción.
+    with w3:
+        st.image("coleccion_periodos_sin_fondo(1)(1).png")
 
 
-#PRIMER MAPA 
-#DISTRIBUCIÓN DE CORTOMETRAJES POR PAÍSES 
-    st.markdown("<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>🗺️ Distribución de cortometrajes por países</h2>", unsafe_allow_html=True)
-    with open("mapa_cortossi.html", "r", encoding = "utf-8") as mapa: 
-        html_content = mapa.read() 
-    components.html(html_content, height=600) 
+    # ==========================================================
+    # VISUALIZACIÓN DE LOS GRÁFICOS CIRCULARES
+    # ==========================================================
 
-#SEGUNDO MAPA 
-#ESTUDIOS DE ANIMACIÓN Y PRODUCTORAS AUDIOVISUALES 
+    # Distribuimos los dos gráficos en columnas centrales.
+    # Las columnas laterales funcionan como márgenes,
+    # utilizando proporciones 1:2:2:1 para centrar las imágenes.
+    margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
 
-    st.markdown("<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>🎥 Estudios de animación y productoras audiovisuales</h2>", unsafe_allow_html=True)
-    with open("mapa_compañías.html", "r", encoding = "utf-8") as mapa: 
-        html_content = mapa.read() 
-    
-    components.html(html_content, height=600) 
+    # GRÁFICO 4: DISTRIBUCIÓN DE PUNTUACIONES
+    # Representa visualmente los diferentes rangos
+    # de valoración de los cortometrajes.
+    with p1:
+        st.image("distribucion_puntuaciones_sin_fondo(1)(1).png")
+
+    # GRÁFICO 5: CLASIFICACIÓN POR EDADES
+    # Muestra la distribución de los contenidos audiovisuales
+    # según sus categorías de clasificación por edad.
+    with p2:
+        st.image("grafico_clasificacion(1).png")
+
+
+    # ==========================================================
+    # PRIMER MAPA: DISTRIBUCIÓN DE CORTOMETRAJES POR PAÍSES
+    # ==========================================================
+
+    # Incorporamos el mapa interactivo para identificar
+    # la procedencia geográfica de las producciones del catálogo.
+    st.markdown(
+        "<h2 style='text-align: center; font-size: 100px; color: #FECDD3;'>"
+        "🗺️ Distribución de cortometrajes por países</h2>",
+        unsafe_allow_html=True
+    )
+
+    # Abrimos el archivo HTML generado previamente con el mapa.
+    with open("mapa_cortossi.html", "r", encoding="utf-8") as mapa:
+        html_content = mapa.read()
+
+    # Insertamos el mapa interactivo dentro de Streamlit.
+    components.html(html_content, height=600)
+
+
+    # ==========================================================
+    # SEGUNDO MAPA: ESTUDIOS Y PRODUCTORAS AUDIOVISUALES
+    # ==========================================================
+
+    # Presentamos la ubicación de los estudios de animación
+    # y las productoras relacionadas con las producciones.
+    st.markdown(
+        "<h2 style='text-align: center; font-size: 100px; color: #FECDD3;'>"
+        "🎥 Estudios de animación y productoras audiovisuales</h2>",
+        unsafe_allow_html=True
+    )
+
+    # Leemos el segundo archivo HTML que contiene el mapa.
+    with open("mapa_compañías.html", "r", encoding="utf-8") as mapa:
+        html_content = mapa.read()
+
+    # Mostramos el mapa interactivo en la aplicación.
+    components.html(html_content, height=600)
+
 
 # Desarrollo de la segunda sección 
 # Espacio interactivo para que el usuario participe
+
 elif opciones == '¡CORTEN!':
     st.markdown("<h1 style='text-align: center; font-size: 70px; color: #FBCED5'>¡ADIVINA EL CORTO!</h1>", unsafe_allow_html=True)
     st.write("Adivina el título del corto. Si no lo logras, **¡TE LO RECOMENDAMOS!**")

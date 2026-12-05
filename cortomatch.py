@@ -300,19 +300,74 @@ if opciones == 'MATCH':
             st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
 
 # Añadimos las imagenes de los gráficos de barras con los datos de nuestro catalogo
+ # GRÁFICO 1: GÉNEROS MÁS REPRESENTADOS
+# En Google Colab se contabilizó la frecuencia de cada género
+# utilizando los datos organizados previamente en df_cant.
+# Se eligió un gráfico de barras horizontales porque facilita
+# la comparación entre categorías y permite leer sus nombres
+# sin dificultad. Así identificamos los géneros con mayor
+# presencia dentro del catálogo de CORTOMATCH.
     with w1: 
     w1, w2, w3 = st.columns(3) 
-            st.image("generos_seleccionados_sin_fondo.png")
+            st.image("generos_representados_sin_fondo(2).png")
+# GRÁFICO 2: DISTRIBUCIÓN POR INTERVALOS DE DURACIÓN
+# En Colab se transformó la duración de los cortometrajes
+# en valores numéricos y se agruparon mediante intervalos
+# de minutos (2-10, 11-20, 21-30 y 31-41).
+# Se utilizó un gráfico de barras verticales para comparar
+# la cantidad de producciones en cada intervalo y reconocer
+# qué duraciones predominan en la colección.
     with w2: 
-            st.image("duracion_intervalos_colores.png")
+            st.image("duracion_intervalos_colores(1)(1).png")
+# GRÁFICO 3: DISTRIBUCIÓN DE LA COLECCIÓN POR PERIODOS
+# En Colab se organizaron los años de producción en cinco
+# periodos históricos: 1929-1949, 1950-1999, 2000-2014,
+# 2015-2020 y 2021-2026.
+# Se eligió un gráfico de barras verticales para comparar
+# la cantidad de títulos de cada periodo e identificar
+# la evolución temporal y la amplitud histórica del catálogo.
     with w3: 
-            st.image("coleccion_periodos_sin_fondo.png")
-# Gráficos circulares
+            st.image("coleccion_periodos_sin_fondo(1)(1).png")
+# ==========================================================
+# SEGUNDO GRUPO: GRÁFICOS CIRCULARES
+# ==========================================================
+
+# Para complementar los gráficos anteriores, incorporamos
+# dos visualizaciones circulares. Estas permiten observar
+# la composición porcentual de las puntuaciones y la
+# distribución de los contenidos según su clasificación
+# por edades.
+#
+# Utilizamos cuatro columnas con proporciones 1:2:2:1.
+# Las columnas laterales funcionan como márgenes, mientras
+# que las centrales tienen mayor espacio para mostrar
+# los gráficos de manera equilibrada y centrada.
     margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
+# GRÁFICO 4: DISTRIBUCIÓN DE PUNTUACIONES
+# En Google Colab se establecieron cinco rangos de puntuación
+# (0-2, 3-4, 5-6, 7-8 y 9-10 puntos), con sus respectivas
+# cantidades, para construir un gráfico circular.
+# Se eligió este formato porque permite representar la
+# participación porcentual de cada rango respecto del total,
+# facilitando la interpretación de la distribución
+# de las puntuaciones del catálogo.
+# Los valores se definieron en el notebook de Colab mediante
+# las listas de rangos y cantidades.
     with p1:
-            st.image("distribucion_puntuaciones_sin_fondo.png")
+            st.image("distribucion_puntuaciones_sin_fondo(1)(1).png")
+    # GRÁFICO 5: CLASIFICACIÓN POR EDADES
+# En Colab se contabilizaron los títulos correspondientes
+# a las categorías 0+, 7+ y 10+, mediante la función
+# value_counts() aplicada a la columna de clasificación
+# por edad de la base de datos.
+# Se utilizó un gráfico circular para mostrar la proporción
+# de contenidos de cada categoría y facilitar la identificación
+# de las opciones disponibles según la edad del público.
+# Esta información complementa el sistema de recomendación,
+# ya que permite considerar la adecuación del contenido
+# a diferentes públicos.
     with p2: 
-            st.image("para_cada_etapa_una_historia.png")
+            st.image("grafico_clasificacion(1).png")
 #PRIMER MAPA 
 #DISTRIBUCIÓN DE CORTOMETRAJES POR PAÍSES 
     st.markdown("<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>🗺️ Distribución de cortometrajes por países</h2>", unsafe_allow_html=True)

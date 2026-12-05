@@ -2,7 +2,8 @@
 primaryColor = "#FBCED5" #color se las secciones del menú
 backgroundColor = "#051C3E" # color de fondo principal
 secondaryBackgroundColor = "#2E3C76" # color de fondo de los botones del filtro
-font = "'Patrick Hand':https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap, cursive, sans-serif"
+#Personalizamos la fuente que utilizares, junto con los colores de acuerdo a nuestra paleta de colores.
+font = "'Acme':https://fonts.googleapis.com/css2?family=Acme&display=swap, sans-serif"
 textColor = "#C0D1F6"
 linkColor = "#FBCED5"
 borderColor = "#687BC4"

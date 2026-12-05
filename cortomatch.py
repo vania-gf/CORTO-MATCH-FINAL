@@ -310,28 +310,20 @@ if opciones == 'MATCH':
         with st.container(border=True):
             st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
 
-    # VISUALIZACIÓN DE LOS GRÁFICOS ESTADÍSTICOS DEL CATÁLOGO
-    # Distribuimos los tres gráficos en columnas iguales.
-    w1, w2, w3 = st.columns(3)
-    # Gráfico de géneros representados.
-    with w1:
-        st.image("generos_representados_sin_fondo (2).png", width=500)
-    # Gráfico de distribución por intervalos de duración.
-    with w2:
-        st.image("duracion_intervalos_colores (1) (1).png", width=500)
-    # Gráfico de distribución de la colección por periodos.
-    with w3:
-        st.image("coleccion_periodos_sin_fondo (1) (1).png", width=500)
+   # VISUALIZACIÓN DE LOS GRÁFICOS ESTADÍSTICOS DEL CATÁLOGO
+    # Un gráfico por fila para que ocupen todo el ancho de la pantalla y se vean grandes
+    st.image("generos_representados_sin_fondo (2).png", use_container_width=True)
+    st.image("duracion_intervalos_colores (1) (1).png", use_container_width=True)
+    st.image("coleccion_periodos_sin_fondo (1) (1).png", use_container_width=True)
 
-    # VISUALIZACIÓN DE LOS GRÁFICOS CIRCULARES                                                                  
-    # Centramos los dos gráficos mediante cuatro columnas.
-    margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
-    # Gráfico de distribución de puntuaciones.
+    # VISUALIZACIÓN DE LOS GRÁFICOS CIRCULARES
+    # Dos columnas amplias sin márgenes laterales que los achiquen
+    p1, p2 = st.columns(2)
     with p1:
-        st.image("distribucion_puntuaciones_sin_fondo (1) (1).png", width=500)
-    # Gráfico de clasificación por edades.
+        st.image("distribucion_puntuaciones_sin_fondo (1) (1).png", use_container_width=True)
     with p2:
-        st.image("grafico_clasificacion_sin_fondo.png", width=500)
+        st.image("grafico_clasificacion_sin_fondo.png", use_container_width=True)
+
 
     # PRIMER MAPA: DISTRIBUCIÓN DE CORTOMETRAJES POR PAÍSES
     # Incorporamos el mapa interactivo para identificar                                                                  

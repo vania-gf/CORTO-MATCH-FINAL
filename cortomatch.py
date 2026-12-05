@@ -311,13 +311,14 @@ if opciones == 'MATCH':
             st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
 
    # VISUALIZACIÓN DE LOS GRÁFICOS ESTADÍSTICOS DEL CATÁLOGO
-    # Un gráfico por fila para que ocupen todo el ancho de la pantalla y se vean grandes
+     #
     st.image("generos_representados_sin_fondo (2).png", use_container_width=True)
+    st.caption("Muestra cuántos cortometrajes tiene cada género en el catálogo; animación y comedia concentran la mayor parte.")
     st.image("duracion_intervalos_colores (1) (1).png", use_container_width=True)
     st.image("coleccion_periodos_sin_fondo (1) (1).png", use_container_width=True)
 
     # VISUALIZACIÓN DE LOS GRÁFICOS CIRCULARES
-    # Dos columnas amplias sin márgenes laterales que los achiquen
+    #
     st.image("distribucion_puntuaciones_sin_fondo (1) (1).png", use_container_width=True)       
     st.image("grafico_clasificacion_sin_fondo.png", use_container_width=True)
 

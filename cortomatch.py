@@ -311,54 +311,41 @@ if opciones == 'MATCH':
             st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
 
 
+
     # ==========================================================
-    # VISUALIZACIÓN DE LOS RESULTADOS ESTADÍSTICOS DEL CATÁLOGO
+    # VISUALIZACIÓN DE LOS GRÁFICOS ESTADÍSTICOS DEL CATÁLOGO
     # ==========================================================
 
-    # Organizamos tres gráficos en columnas del mismo tamaño.
-    # Esta distribución permite presentar simultáneamente
-    # las principales características de nuestra colección.
+    # Distribuimos los tres gráficos en columnas iguales.
     w1, w2, w3 = st.columns(3)
 
-    # GRÁFICO 1: GÉNEROS REPRESENTADOS
-    # Muestra la frecuencia de los géneros presentes
-    # en el catálogo de cortometrajes.
+    # Gráfico de géneros representados.
     with w1:
-        st.image("generos_representados.png")
+        st.image("generos_representados_sin_fondo (2).png")
 
-    # GRÁFICO 2: INTERVALOS DE DURACIÓN
-    # Permite comparar la cantidad de cortometrajes
-    # según los rangos de duración establecidos en Colab.
+    # Gráfico de distribución por intervalos de duración.
     with w2:
-        st.image("duracion_intervalos.png")
+        st.image("duracion_intervalos_colores (1) (1).png")
 
-    # GRÁFICO 3: COLECCIÓN POR PERIODOS
-    # Permite identificar cómo se distribuyen los títulos
-    # según sus periodos de producción.
+    # Gráfico de distribución de la colección por periodos.
     with w3:
-        st.image("coleccion_periodos.png")
+        st.image("coleccion_periodos_sin_fondo (1) (1).png")
 
 
     # ==========================================================
     # VISUALIZACIÓN DE LOS GRÁFICOS CIRCULARES
     # ==========================================================
 
-    # Distribuimos los dos gráficos en columnas centrales.
-    # Las columnas laterales funcionan como márgenes,
-    # utilizando proporciones 1:2:2:1 para centrar las imágenes.
+    # Centramos los dos gráficos mediante cuatro columnas.
     margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
 
-    # GRÁFICO 4: DISTRIBUCIÓN DE PUNTUACIONES
-    # Representa visualmente los diferentes rangos
-    # de valoración de los cortometrajes.
+    # Gráfico de distribución de puntuaciones.
     with p1:
-        st.image("distribucion_puntuaciones.png")
+        st.image("distribucion_puntuaciones_sin_fondo (1) (1).png")
 
-    # GRÁFICO 5: CLASIFICACIÓN POR EDADES
-    # Muestra la distribución de los contenidos audiovisuales
-    # según sus categorías de clasificación por edad.
+    # Gráfico de clasificación por edades.
     with p2:
-        st.image("grafico_clasificacion.png")
+        st.image("gráfico_clasificacion (1).png")
 
 
     # ==========================================================

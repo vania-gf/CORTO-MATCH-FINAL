@@ -460,24 +460,8 @@ elif opciones == '¡CORTEN!':
                 else:
                     st.info("Sin portada")
             with col2:
-                minutos = corto["minutos"]
-                edad = corto["Clasificación por edad"]
-                tecnica = corto["Técnica"]
-                estreno = corto["Fecha de estreno"]
-                genero = corto["Género"]
-                especificaciones = corto["dialogo_limpio"]
-                sinopsis = corto["Sinopsis"]
-  
-           # Puntuación:
                 st.markdown(f"**{palabra_secreta}**")
-                st.markdown(
-                        f"**Duración:** {minutos} min' |"
-                        f"**Edad:** {edad} |"
-                        f"**Técnica:** {tecnica} |"
-                        f"**Estreno:** {estreno}"
-                    )
-                st.markdown(f"**Género:** {genero} | **Diálogos:** {especificaciones}")
-                st.write(f"**Sinopsis:** {sinopsis}")
+                st.markdown(f"**Género:**{fila_corto['Género']}")
                 st.write(f"**Sinopsis:** {fila_corto['Sinopsis']}")
                 link = str(fila_corto[nombre_link]).strip()
                 if link.startswith("http"):

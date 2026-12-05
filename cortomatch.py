@@ -310,47 +310,31 @@ if opciones == 'MATCH':
         with st.container(border=True):
             st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
 
-    # ==========================================================
     # VISUALIZACIÓN DE LOS GRÁFICOS ESTADÍSTICOS DEL CATÁLOGO
-    # ==========================================================
-
     # Distribuimos los tres gráficos en columnas iguales.
     w1, w2, w3 = st.columns(3)
-
     # Gráfico de géneros representados.
     with w1:
         st.image("generos_representados_sin_fondo (2).png")
-
     # Gráfico de distribución por intervalos de duración.
     with w2:
         st.image("duracion_intervalos_colores (1) (1).png")
-
     # Gráfico de distribución de la colección por periodos.
     with w3:
         st.image("coleccion_periodos_sin_fondo (1) (1).png")
 
-
-    # ==========================================================
-    # VISUALIZACIÓN DE LOS GRÁFICOS CIRCULARES
-    # ==========================================================
-
+    # VISUALIZACIÓN DE LOS GRÁFICOS CIRCULARES                                                                  
     # Centramos los dos gráficos mediante cuatro columnas.
     margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
-
     # Gráfico de distribución de puntuaciones.
     with p1:
         st.image("distribucion_puntuaciones_sin_fondo (1) (1).png")
-
     # Gráfico de clasificación por edades.
     with p2:
         st.image("grafico_clasificacion_sin_fondo.png")
 
-
-    # ==========================================================
     # PRIMER MAPA: DISTRIBUCIÓN DE CORTOMETRAJES POR PAÍSES
-    # ==========================================================
-
-    # Incorporamos el mapa interactivo para identificar
+    # Incorporamos el mapa interactivo para identificar                                                                  
     # la procedencia geográfica de las producciones del catálogo.
     st.markdown(
         "<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>"
@@ -365,12 +349,8 @@ if opciones == 'MATCH':
     # Insertamos el mapa interactivo dentro de Streamlit.
     components.html(html_content, height=600)
 
-
-    # ==========================================================
-    # SEGUNDO MAPA: ESTUDIOS Y PRODUCTORAS AUDIOVISUALES
-    # ==========================================================
-
-    # Presentamos la ubicación de los estudios de animación
+       # SEGUNDO MAPA: ESTUDIOS Y PRODUCTORAS AUDIOVISUALES
+        # Presentamos la ubicación de los estudios de animación
     # y las productoras relacionadas con las producciones.
     st.markdown(
         "<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>"

@@ -261,7 +261,7 @@ if opciones == 'MATCH':
                         else:
                           # Mostramos un aviso cuando el cortometraje
                             # no tiene una imagen de portada disponible.
-                            st.info("Sin portada").
+                            st.info("Sin portada")
             
                 with c2: 
                     st.markdown(f"# **{titulo}**")

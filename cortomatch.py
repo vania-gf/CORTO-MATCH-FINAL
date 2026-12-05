@@ -461,6 +461,10 @@ elif opciones == '¡CORTEN!':
                     st.info("Sin portada")
             with col2:
                 st.markdown(f"**{palabra_secreta}**")
+                st.markdown(f"**Duración:** {fila_corto['Duración']}")
+                st.markdown(f"**Edad:** {fila_corto['Edad']}")
+                st.markdown(f"**Técnica:** {fila_corto['Técnica']}")
+                st.markdown(f"**Estreno:** {fila_corto['Estreno']}")
                 st.markdown(f"**Género:** {fila_corto['Género']}")
                 st.write(f"**Sinopsis:** {fila_corto['Sinopsis']}")
                 link = str(fila_corto[nombre_link]).strip()

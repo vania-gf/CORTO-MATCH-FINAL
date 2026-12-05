@@ -310,8 +310,6 @@ if opciones == 'MATCH':
         with st.container(border=True):
             st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
 
-
-
     # ==========================================================
     # VISUALIZACIÓN DE LOS GRÁFICOS ESTADÍSTICOS DEL CATÁLOGO
     # ==========================================================
@@ -345,7 +343,7 @@ if opciones == 'MATCH':
 
     # Gráfico de clasificación por edades.
     with p2:
-        st.image("gráfico_clasificacion (1).png")
+        st.image("generos_seleccionados_sin_fondo.png")
 
 
     # ==========================================================

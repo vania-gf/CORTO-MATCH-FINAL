@@ -324,19 +324,19 @@ if opciones == 'MATCH':
     # Muestra la frecuencia de los géneros presentes
     # en el catálogo de cortometrajes.
     with w1:
-        st.image("generos_representados_sin_fondo(2).png")
+        st.image("generos_representados.png")
 
     # GRÁFICO 2: INTERVALOS DE DURACIÓN
     # Permite comparar la cantidad de cortometrajes
     # según los rangos de duración establecidos en Colab.
     with w2:
-        st.image("duracion_intervalos_colores(1)(1).png")
+        st.image("duracion_intervalos.png")
 
     # GRÁFICO 3: COLECCIÓN POR PERIODOS
     # Permite identificar cómo se distribuyen los títulos
     # según sus periodos de producción.
     with w3:
-        st.image("coleccion_periodos_sin_fondo(1)(1).png")
+        st.image("coleccion_periodos.png")
 
 
     # ==========================================================
@@ -352,13 +352,13 @@ if opciones == 'MATCH':
     # Representa visualmente los diferentes rangos
     # de valoración de los cortometrajes.
     with p1:
-        st.image("distribucion_puntuaciones_sin_fondo(1)(1).png")
+        st.image("distribucion_puntuaciones.png")
 
     # GRÁFICO 5: CLASIFICACIÓN POR EDADES
     # Muestra la distribución de los contenidos audiovisuales
     # según sus categorías de clasificación por edad.
     with p2:
-        st.image("grafico_clasificacion(1).png")
+        st.image("grafico_clasificacion.png")
 
 
     # ==========================================================

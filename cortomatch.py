@@ -341,18 +341,8 @@ if opciones == 'MATCH':
 # Utilizamos cuatro columnas con proporciones 1:2:2:1.
 # Las columnas laterales funcionan como márgenes, mientras
 # que las centrales tienen mayor espacio para mostrar
-# los gráficos de manera equilibrada y centrada.
+# los gráficos de manera equilibrada y centradaas
     margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
-# GRÁFICO 4: DISTRIBUCIÓN DE PUNTUACIONES
-# En Google Colab se establecieron cinco rangos de puntuación
-# (0-2, 3-4, 5-6, 7-8 y 9-10 puntos), con sus respectivas
-# cantidades, para construir un gráfico circular.
-# Se eligió este formato porque permite representar la
-# participación porcentual de cada rango respecto del total,
-# facilitando la interpretación de la distribución
-# de las puntuaciones del catálogo.
-# Los valores se definieron en el notebook de Colab mediante
-# las listas de rangos y cantidades.
     with p1:
             st.image("distribucion_puntuaciones_sin_fondo(1)(1).png")
     # GRÁFICO 5: CLASIFICACIÓN POR EDADES

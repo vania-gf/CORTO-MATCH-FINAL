@@ -433,7 +433,7 @@ elif opciones == '¡CORTEN!':
         
     # Indicamos que se de una pista al usuario
     fila_corto = datos[datos["Títulos"].astype(str).str.strip() == palabra_secreta].iloc[0]
-    st.caption(f"Pista: género {fila_corto['Género']}")
+    st.caption(f"**Pista:** Pertenece al género {fila_corto['Género']}")
     
     st.markdown(
         f"<div style='text-align: center; font-size: 34px; letter-spacing: 4px; white-space: pre-wrap; color:#FFCED4;'>{palabra_mostrada}</div>", unsafe_allow_html=True)
@@ -461,7 +461,7 @@ elif opciones == '¡CORTEN!':
                     st.info("Sin portada")
             with col2:
                 st.markdown(f"**{palabra_secreta}**")
-                st.markdown(f"**Género:**{fila_corto['Género']}")
+                st.markdown(f"**Género:** {fila_corto['Género']}")
                 st.write(f"**Sinopsis:** {fila_corto['Sinopsis']}")
                 link = str(fila_corto[nombre_link]).strip()
                 if link.startswith("http"):

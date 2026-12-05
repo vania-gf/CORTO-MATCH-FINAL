@@ -292,7 +292,7 @@ if opciones == 'MATCH':
 
 # Fila de gráficos de barras
 #ESTADISTICAS DEL CATALOGO
-    st.markdown("<h2 style='text-align: center; font-size: 90 px; color: #FECDD3;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True) # Añadimos el título de la sección
+    st.markdown("<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True) # Añadimos el título de la sección
 
     total_cortos = len(datos)
     duracion_promedio = round(datos["minutos"].mean(), 1)
@@ -353,7 +353,7 @@ if opciones == 'MATCH':
     # Incorporamos el mapa interactivo para identificar
     # la procedencia geográfica de las producciones del catálogo.
     st.markdown(
-        "<h2 style='text-align: center; font-size: 100px; color: #FECDD3;'>"
+        "<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>"
         "🗺️ Distribución de cortometrajes por países</h2>",
         unsafe_allow_html=True
     )
@@ -373,7 +373,7 @@ if opciones == 'MATCH':
     # Presentamos la ubicación de los estudios de animación
     # y las productoras relacionadas con las producciones.
     st.markdown(
-        "<h2 style='text-align: center; font-size: 100px; color: #FECDD3;'>"
+        "<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>"
         "🎥 Estudios de animación y productoras audiovisuales</h2>",
         unsafe_allow_html=True
     )

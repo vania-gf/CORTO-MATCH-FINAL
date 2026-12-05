@@ -315,7 +315,12 @@ if opciones == 'MATCH':
      #El género importa porque define el tono o la emoción que busca el usuario en un momento dado; la duración es clave porque el usuario puede usar nuestra pagina en descansos breves o con mayor tiempo disponible 
      #y saber cuántos cortos caben en cada tramo de minutos ayuda a fijar expectativas.
      #Admemás, el periodo de estreno (desde 1929 hasta 2026) aporta valor cultural e histórico al evidenciar la evolución de los cortos de Disney, haciendo que explorar la página resulte más interesante.
-    
+    st.markdown(
+        "<p style='text-align: center; font-size: 18px; color: #FECDD3; margin-bottom: 8px;'>"
+        "✨ Descubre qué vibra domina el catálogo: desde risas rápidas hasta mundos mágicos."
+        "</p>",
+        unsafe_allow_html=True,
+        
     st.image("generos_representados_sin_fondo (2).png", use_container_width=True)
     st.caption("Muestra cuántos cortometrajes tiene cada género en el catálogo; animación y comedia concentran la mayor parte.")
     

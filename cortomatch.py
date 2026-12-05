@@ -238,7 +238,7 @@ if opciones == 'MATCH':
                     texto_puntuación = "Sin puntuación"
                 else: 
                     texto_puntuación = "⭐" + str(int(numero_puntuacion)) + "/10"
-            
+            #st.container crea una un marco alrededor de cada corto
                 with st.container(border=True):
                     c1, c2, = st.columns([1, 3])
 
@@ -256,7 +256,7 @@ if opciones == 'MATCH':
                     st.markdown(f"# **{titulo}**")
                     if cantidad_preferencias > 0 and cantidad > 0:
                         st.success(f"Coincide en {cantidad} de {cantidad_preferencias} preferencias: {motivos}")
-                    
+                    # Añadimos los datos esenciales que deseamos que se observen en la recomendación de cada corto
                     st.markdown(
                         f"**Duración:** {minutos} min' |"
                         f"**Edad:** {edad} |"
@@ -265,11 +265,12 @@ if opciones == 'MATCH':
                     )
                     st.markdown(f"**Género:** {genero} | **Diálogos:** {especificaciones}")
                     st.write(f"**Sinopsis:** {sinopsis}")
+                #El botón solo aparecerá si el corto tiene un link correcto
 
                     link = str(corto["Link plataforma"]).strip()
                     if link.startswith("http"):
                         st.link_button("Ver en Disney+", link)
-                    
+                # Indicamos que la ficha técnica se despliegue y contenga toda la información importante de cada corto.
                     with st.expander("Ver ficha técnica completa"):
                         st.write(f"**Dirección:** {corto['Dirección']}")
                         st.write(f"**Elenco:** {corto['Elenco']}")
@@ -298,8 +299,9 @@ if opciones == 'MATCH':
         with st.container(border=True):
             st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
 
-    w1, w2, w3 = st.columns(3) # Añadimos las imagenes de los gráficos de barras con los datos de nuestro catalogo
+# Añadimos las imagenes de los gráficos de barras con los datos de nuestro catalogo
     with w1: 
+    w1, w2, w3 = st.columns(3) 
             st.image("generos_seleccionados_sin_fondo.png")
     with w2: 
             st.image("duracion_intervalos_colores.png")

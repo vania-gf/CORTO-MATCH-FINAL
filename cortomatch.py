@@ -32,8 +32,8 @@ with st.sidebar:
 #Del mismo modo, personalizamos la frase de bienvenida que va debajo del título e imagen.
 if opciones == 'MATCH':
     
-    st.markdown("<h1 style='text-align: center; font-size: 85px;color: #FBCED5'>CORTOMATCH</h1>", unsafe_allow_html=True)
-    st.markdown("<p style='text-align: center;font-size: 18px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el corto ideal para tu tiempo libre.</p>", unsafe_allow_html=True)
+    st.markdown("<h1 style='text-align: center; font-size: 100px;color: #FBCED5'>CORTOMATCH</h1>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align: center;font-size: 20px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el corto ideal para tu tiempo libre.</p>", unsafe_allow_html=True)
     st.image("cortomatch_banner_muy_delgado.png")
 
 #Cálculamos los minutos y el intervalo de cada cortometraje

@@ -292,7 +292,7 @@ if opciones == 'MATCH':
 
 # Fila de gráficos de barras
 #ESTADISTICAS DEL CATALOGO
-    st.markdown("<h2 style='text-align: center; font-size: 100px; color: #FECDD3;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True) # Añadimos el título de la sección
+    st.markdown("<h2 style='text-align: center; font-size: 90px; color: #FECDD3;'>Estadísticas del catálogo CORTOMATCH</h2>", unsafe_allow_html=True) # Añadimos el título de la sección
 
     total_cortos = len(datos)
     duracion_promedio = round(datos["minutos"].mean(), 1)

@@ -1,6 +1,6 @@
 # Importamos las librerias que utilizaremos en nuestros códigos
 import pandas as pd # para poder trabajar con nuestros datos en las tablas
-import random # nos permite hacer operaciones al azar
+import random # nos permite elegir un corto al azar en nuestro juego
 import streamlit as st # hace que podamos crear e interactuar con aplicaciones web
 from streamlit_option_menu import option_menu # nos permite crear menús interactivos dentro de nuestra página
 from openpyxl import load_workbook # hace que podamos abrir,cargar y modificar un archivo excel
@@ -9,11 +9,11 @@ import streamlit.components.v1 as components #Para visualizar los mapitas
 # Configuramos el nombre de la página. Indicamos el nombre y el ícono elegido
 st.set_page_config(page_title="CORTOMATCH",page_icon="🎬", layout="wide")
 
-#Configuramos el menú vertical y títulos. Tambien especificamos los colores que manejaremos en nuestra página para una mayor personalización.
+#Configuramos el menú vertical y los títulos, ya que contamos con dos secciones. Tambien especificamos los colores que manejaremos en nuestra página para una mayor personalización.
 with st.sidebar:
     opciones = option_menu("Menú: ",['MATCH', '¡CORTEN!'] , 
         icons=['film','joystick'], menu_icon="gear-fill", default_index=0,
-        styles={
+        styles={ # Nos permite cambiar los colores del menú
             "container": {"background-color": "#08183A"},
             "menu-title": {"color":"#FECDD3"},
             "menu-icon":{"color": "#FECDD3"},
@@ -23,26 +23,30 @@ with st.sidebar:
         }
                           )
 
-#Leemos los datos de nuestra base de datos de excel
+#Leemos los datos de nuestra base de excel
     datos= pd.read_excel("BASEDEDATOS.xlsx")
-# Quitamos los espacios invisibles de los nombres de las columnas
+# Quitamos los espacios invisibles que podrían haber al inicio o final de los nombres de nuestras columnas
     datos.columns = datos.columns.str.strip()
 
-# Indicamos el título de la ventana principal y personalizamos el color, tamaño, ubicación. Del mismo modo, personalizamos la frase de bienvenida que va debajo del título.
+# Indicamos el título de la ventana principal y personalizamos el color, tamaño, ubicación. 
+#Del mismo modo, personalizamos la frase de bienvenida que va debajo del título e imagen.
 if opciones == 'MATCH':
     
     st.markdown("<h1 style='text-align: center; font-size: 85px;color: #FBCED5'>CORTOMATCH</h1>", unsafe_allow_html=True)
     st.markdown("<p style='text-align: center;font-size: 16px;'>¡Bienvenido a la plataforma de recomendación de cortometrajes! Encuentra el corto ideal para tu tiempo libre.</p>", unsafe_allow_html=True)
     st.image("cortomatch_banner_muy_delgado.png")
-#Cálculamos los minutos y el intervalo de cada corto
+
+#Cálculamos los minutos y el intervalo de cada cortometraje
+# Debido a que nuestros datos de la columna "Intervalo" fueron tomadas como fechas
+#calculamos los intervalos desde la columna de "Duración".
     lista_minutos = []
     lista_intervalos_contados = []
 # Añadimos el bucle for, ya que permite repetir un bloque de código por cada elemento de los datos de Duración.
-    for duracion in datos["Duración"]:
+    for duracion in datos["Duración"]: 
         texto = str(duracion)
         numero = int(texto.split()[0])
         lista_minutos.append(numero)
-# Recurrimos a condiciones para controlar qué bloques de código se ejecutaran cuando los intervalos coincidan con el rango establecido.
+# Recurrimos a condicionales para controlar qué bloques de código se ejecutaran cuando los intervalos coincidan con el rango establecido.
         if numero <=10:
             lista_intervalos_contados.append("2-10")
         elif numero <=20:
@@ -51,23 +55,24 @@ if opciones == 'MATCH':
             lista_intervalos_contados.append("21-30")
         else: 
             lista_intervalos_contados.append("31-41")
-
+# Guardamos las listas como columnas 
     datos["minutos"] = lista_minutos
     datos["intervalos"] = lista_intervalos_contados
 
-# Creamos una columna de dialogos limpios 
-    lista_dialogos_limpios = []
+# Creamos una columna de dialogos y los clasificamos en tres tipos
+#
+    lista_especificaciones_limpias = []
 # Establecemos bucle for para los datos de Especificaciones. Se revisaran las condiciones(if, eleif, else) en cada vuelta del bucle.
     for texto in datos["Especificaciones"]:
         texto_minuscula = str(texto).lower()
         texto_minuscula = texto_minuscula.replace(" ", " ") # se quitan espacios dobles
 # Establecemos las condiciones del blucle
         if "no contiene" in texto_minuscula or "sin diálogos" in texto_minuscula:
-            lista_dialogos_limpios.append("Sin diálogos")
+            lista_especificaciones_limpias.append("Sin diálogos")
         elif "narración" in texto_minuscula:
-            lista_dialogos_limpios.append("Con narración")
+            lista_especificaciones_limpias.append("Con narración")
         else:
-            lista_dialogos_limpios.append("Con diálogos")
+            lista_especificaciones_limpias.append("Con diálogos")
 
 #Guardamos la lista nueva como una columna en nuestra tabla
     datos["dialogo_limpio"]=lista_dialogos_limpios

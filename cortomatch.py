@@ -318,11 +318,8 @@ if opciones == 'MATCH':
 
     # VISUALIZACIÓN DE LOS GRÁFICOS CIRCULARES
     # Dos columnas amplias sin márgenes laterales que los achiquen
-    p1, p2 = st.columns(2)
-    with p1:
-        st.image("distribucion_puntuaciones_sin_fondo (1) (1).png", use_container_width=True)
-    with p2:
-        st.image("grafico_clasificacion_sin_fondo.png", use_container_width=True)
+    st.image("distribucion_puntuaciones_sin_fondo (1) (1).png", use_container_width=True)       
+    st.image("grafico_clasificacion_sin_fondo.png", use_container_width=True)
 
 
     # PRIMER MAPA: DISTRIBUCIÓN DE CORTOMETRAJES POR PAÍSES

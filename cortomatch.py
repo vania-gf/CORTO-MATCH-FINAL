@@ -231,14 +231,12 @@ if opciones == 'MATCH':
                 cantidad = corto["coincidencias"]
                 motivos = str(corto["motivos"])
                
-
            # Puntuación:
-                puntuacion = corto["Puntuación"]
-                numero_puntuacion = pd.to_numeric(puntuacion, errors="coerce")
-                if pd.isnull(numero_puntuacion):
+                puntuacion = pd.to_numeric(corto["puntuacion"], errors="coerce")
+                if pd.isnull(puntuacion):
                     texto_puntuación = "Sin puntuación"
                 else: 
-                    texto_puntuación = "⭐" + str(int(numero_puntuacion)) + "/10"
+                    texto_puntuación = "⭐" + str(int(puntuacion)) + "/10"
             
                 with st.container(border=True):
                     c1, c2, = st.columns([1, 3])

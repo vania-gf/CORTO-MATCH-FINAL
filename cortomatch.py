@@ -105,15 +105,17 @@ if opciones == 'MATCH':
         datos["Link plataforma"] = lista_links
 
 # SECCIÓN MATCH
-# Configuramos la primera sección. Empezamos por las listas de los datos que tomaremos en cuenta para nuestro filtro de recomendaciones
+# Configuramos la primera sección. Empezamos por las opciones de los menús desplegables 
+# en cuenta para nuestro filtro de recomendaciones
     if opciones == "MATCH":         
         lista_genero = ["Cualquiera", "Drama", "Fantasía","Comedia", "Ciencia ficción", "Romance", "Documental", "La aventura de crecer", "Terror", "Deportes", "Supervivencia", "Baile", "Animación", "Musical", "Acción y aventura", "Crimen", "Animales y naturaleza", "Parodia", "Cine negro", "Amistad", "Héroes y heroínas"]
         lista_intervalos =["2-10","11-20","21-30","31-41"]
         lista_edades =["Cualquiera", "0+", "7+", "10+", "12+"]
         lista_dialogos =["Cualquiera", "Con diálogos","Sin diálogos", "Con narración"]
-        lista_tecnica = ["Cualquiera"] + list(datos["Técnica"].unique())
+        lista_tecnica = ["Cualquiera"] + list(datos["Técnica"].unique()) # .unique() hace que cada técnica sea devuelta una vez
 
-#Trabajos nuestro filtro de recomendaciones. Establecemos 3 columnas para los primeros datos (tiempo disponible, género y rango de edad) y 2 columnas más para (especificaciones de los cortos y las categorías)
+#Trabajos nuestro filtro de recomendaciones. 
+#Establecemos 3 columnas para los primeros datos (tiempo disponible, género y rango de edad) y 2 columnas más para (especificaciones de los cortos y las categorías)
     with st.form("filtro_cortos"):
         col1, col2, col3 = st.columns(3)
         with col1:
@@ -132,11 +134,12 @@ if opciones == 'MATCH':
         boton_buscar = st.form_submit_button("**RECOMENDAR CORTOS**", use_container_width=True)
 
 #RESULTADOS DE BÚSQUEDA
-# Esblecemos condicionales para los resultados de recomendación. 
+# Esblecemos condicionales para los resultados de recomendación, solo si se presiona el botón 
     if boton_buscar: 
-    # Para los cortos dentro del tiempo elegido
+    # Para los cortos dentro del tiempo elegido. El tiempo es importante y obligatorio
+    # solo se consideran los intervalos con los que contamos en nuestros datos
         cortos_tiempo=datos[datos["intervalos"] == intervalo_seleccionado]
-    # Para las preferencias que haya elegido el usuario
+    # Contamos cuántas preferencias eligió el usuario. No entran las opciones "Cualquiera"
         cantidad_preferencias = 0
         if genero_seleccionado != "Cualquiera":
             cantidad_preferencias = cantidad_preferencias + 1
@@ -147,19 +150,20 @@ if opciones == 'MATCH':
         if tecnica_elegida != "Cualquiera":
            cantidad_preferencias = cantidad_preferencias + 1
 
-    # Le damos puntos a cada corto si coincide con las preferencias seleccionadas.
-    # Creamos listas vacias para el conteo de puntajes
+    # Creamos un sistema de puntaje. 
+    # Le damos puntos a cada corto si coincide con las preferencias seleccionadas por el usuario.
+    # Creamos listas vacias para el conteo de los puntos, si las preferencias coinciden y cuáles
         lista_puntaje = []
         lista_cantidad_coincidencias = []
         lista_motivos = []
-
+# iterrows() recorre fila por fila
         for indice, corto in cortos_tiempo.iterrows():
             puntaje = 0 
             coincidencias = 0 
             motivos = ""
 
             if genero_seleccionado != "Cualquiera":
-                if genero_seleccionado.lower() in str(corto["Género"]).lower():
+                if genero_seleccionado.lower() in str(corto["Género"]).lower(): # lowe() nos permite ignorar mayúsculas y minúsculas
                     puntaje = puntaje + 3
                     coincidencias = coincidencias + 1
                     motivos = motivos + "género, "
@@ -185,21 +189,24 @@ if opciones == 'MATCH':
             lista_puntaje.append(puntaje)
             lista_cantidad_coincidencias.append(coincidencias)
             lista_motivos.append(motivos)
-
+# Copiamos la tabla y añadimos las tres listas cmo columnas nuevas
+# Copy() hace que no se modifiquen los datos de la tabla original
         resultado = cortos_tiempo.copy()
         resultado["puntaje"] = lista_puntaje
         resultado["coincidencias"] = lista_cantidad_coincidencias
         resultado["motivos"] = lista_motivos
 
-    # Mezclamos al azar y luego ordenamos de mator a mejor puntuación  (si hay empateno, no saldrá siempre el mismo)
+    # Mezclamos al azar y luego ordenamos de mayor a menor puntuación  (si hay empate, no saldrá siempre el mismo)
+
         resultado= resultado.sample(frac=1)
         resultado = resultado.sort_values("puntaje", ascending=False)
 
-    # Nos quedamos con las 3 mejores recomendaciones 
+    # Nos quedamos con las 3 mejores recomendaciones
+    # Así ayudamos al usuario a decidir entre menos opciones pero que coinciden con sus preferencias
         top3 = resultado.head(3)
-    # Mensajes
+    # Establecemos mensajes según el resultado
         if len(top3) == 0:
-            st.info("No hay cortometrajes para ese tiempo. Prueba con otro intervalo.")
+            st.info("No ubicamos cortometrajes para ese tiempo. Prueba con otro intervalo.")
         else: 
             st.subheader("Tus 3 mejores opciones")
 
@@ -208,12 +215,11 @@ if opciones == 'MATCH':
             elif top3["puntaje"].max()== 0:
                 st.warning("No hubo MATCH, pero estas son 3 sugerencias para ti.")
 
-        #Mostrar cada corto 
-
-            numero = 0
+        #Mostramos cada corto recomendado en una tarjeta 
+            numero = 0 # el contador nos permite enumerar las opciones
             for indice, corto in top3.iterrows():
                 numero = numero + 1
-
+# Guardamos la información en variables 
                 titulo = corto["Títulos"]
                 minutos = corto["minutos"]
                 edad = corto["Clasificación por edad"]
@@ -224,7 +230,7 @@ if opciones == 'MATCH':
                 sinopsis = corto["Sinopsis"]
                 cantidad = corto["coincidencias"]
                 motivos = str(corto["motivos"])
-                motivos = motivos[:-2]
+               
 
            # Puntuación:
                 puntuacion = corto["Puntuación"]

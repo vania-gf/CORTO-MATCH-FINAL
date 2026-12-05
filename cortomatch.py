@@ -307,9 +307,7 @@ if opciones == 'MATCH':
 # la comparación entre categorías y permite leer sus nombres
 # sin dificultad. Así identificamos los géneros con mayor
 # presencia dentro del catálogo de CORTOMATCH.
-    with w1: 
-    w1, w2, w3 = st.columns(3) 
-            st.image("generos_representados_sin_fondo(2).png")
+
 # GRÁFICO 2: DISTRIBUCIÓN POR INTERVALOS DE DURACIÓN
 # En Colab se transformó la duración de los cortometrajes
 # en valores numéricos y se agruparon mediante intervalos
@@ -317,8 +315,7 @@ if opciones == 'MATCH':
 # Se utilizó un gráfico de barras verticales para comparar
 # la cantidad de producciones en cada intervalo y reconocer
 # qué duraciones predominan en la colección.
-    with w2: 
-            st.image("duracion_intervalos_colores(1)(1).png")
+
 # GRÁFICO 3: DISTRIBUCIÓN DE LA COLECCIÓN POR PERIODOS
 # En Colab se organizaron los años de producción en cinco
 # periodos históricos: 1929-1949, 1950-1999, 2000-2014,
@@ -326,6 +323,11 @@ if opciones == 'MATCH':
 # Se eligió un gráfico de barras verticales para comparar
 # la cantidad de títulos de cada periodo e identificar
 # la evolución temporal y la amplitud histórica del catálogo.
+    with w1: 
+    w1, w2, w3 = st.columns(3) 
+            st.image("generos_representados_sin_fondo(2).png")
+    with w2: 
+            st.image("duracion_intervalos_colores(1)(1).png")
     with w3: 
             st.image("coleccion_periodos_sin_fondo(1)(1).png")
 # ==========================================================
@@ -342,10 +344,8 @@ if opciones == 'MATCH':
 # Las columnas laterales funcionan como márgenes, mientras
 # que las centrales tienen mayor espacio para mostrar
 # los gráficos de manera equilibrada y centradaas
-    margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
-    with p1:
-            st.image("distribucion_puntuaciones_sin_fondo(1)(1).png")
-    # GRÁFICO 5: CLASIFICACIÓN POR EDADES
+
+# GRÁFICO 5: CLASIFICACIÓN POR EDADES
 # En Colab se contabilizaron los títulos correspondientes
 # a las categorías 0+, 7+ y 10+, mediante la función
 # value_counts() aplicada a la columna de clasificación
@@ -356,6 +356,9 @@ if opciones == 'MATCH':
 # Esta información complementa el sistema de recomendación,
 # ya que permite considerar la adecuación del contenido
 # a diferentes públicos.
+    margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
+    with p1:
+            st.image("distribucion_puntuaciones_sin_fondo(1)(1).png")
     with p2: 
             st.image("grafico_clasificacion(1).png")
 #PRIMER MAPA 

@@ -460,6 +460,15 @@ elif opciones == '¡CORTEN!':
                 else:
                     st.info("Sin portada")
             with col2:
+            minutos = corto["minutos"]
+                edad = corto["Clasificación por edad"]
+                tecnica = corto["Técnica"]
+                estreno = corto["Fecha de estreno"]
+                genero = corto["Género"]
+                especificaciones = corto["dialogo_limpio"]
+                sinopsis = corto["Sinopsis"]
+  
+           # Puntuación:
                 st.markdown(f"**{palabra_secreta}**")
                 st.markdown(
                         f"**Duración:** {minutos} min' |"

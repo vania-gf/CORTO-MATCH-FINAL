@@ -299,68 +299,58 @@ if opciones == 'MATCH':
         with st.container(border=True):
             st.metric("Puntuación promedio", f"⭐ {puntuacion_promedio}/10")
 
-# Añadimos las imagenes de los gráficos de barras con los datos de nuestro catalogo
- # GRÁFICO 1: GÉNEROS MÁS REPRESENTADOS
-# En Google Colab se contabilizó la frecuencia de cada género
-# utilizando los datos organizados previamente en df_cant.
-# Se eligió un gráfico de barras horizontales porque facilita
-# la comparación entre categorías y permite leer sus nombres
-# sin dificultad. Así identificamos los géneros con mayor
-# presencia dentro del catálogo de CORTOMATCH.
 
-# GRÁFICO 2: DISTRIBUCIÓN POR INTERVALOS DE DURACIÓN
-# En Colab se transformó la duración de los cortometrajes
-# en valores numéricos y se agruparon mediante intervalos
-# de minutos (2-10, 11-20, 21-30 y 31-41).
-# Se utilizó un gráfico de barras verticales para comparar
-# la cantidad de producciones en cada intervalo y reconocer
-# qué duraciones predominan en la colección.
-
-# GRÁFICO 3: DISTRIBUCIÓN DE LA COLECCIÓN POR PERIODOS
-# En Colab se organizaron los años de producción en cinco
-# periodos históricos: 1929-1949, 1950-1999, 2000-2014,
-# 2015-2020 y 2021-2026.
-# Se eligió un gráfico de barras verticales para comparar
-# la cantidad de títulos de cada periodo e identificar
-# la evolución temporal y la amplitud histórica del catálogo.
-    with w1: 
-    w1, w2, w3 = st.columns(3) 
-            st.image("generos_representados_sin_fondo(2).png")
-    with w2: 
-            st.image("duracion_intervalos_colores(1)(1).png")
-    with w3: 
-            st.image("coleccion_periodos_sin_fondo(1)(1).png")
 # ==========================================================
-# SEGUNDO GRUPO: GRÁFICOS CIRCULARES
+# VISUALIZACIÓN DE LOS RESULTADOS ESTADÍSTICOS DEL CATÁLOGO
 # ==========================================================
 
-# Para complementar los gráficos anteriores, incorporamos
-# dos visualizaciones circulares. Estas permiten observar
-# la composición porcentual de las puntuaciones y la
-# distribución de los contenidos según su clasificación
-# por edades.
-#
-# Utilizamos cuatro columnas con proporciones 1:2:2:1.
-# Las columnas laterales funcionan como márgenes, mientras
-# que las centrales tienen mayor espacio para mostrar
-# los gráficos de manera equilibrada y centradaas
+# Distribuimos los tres primeros gráficos en columnas iguales.
+# Esta organización permite presentar simultáneamente los resultados
+# del análisis de géneros, duración y periodos de producción.
+w1, w2, w3 = st.columns(3)
 
-# GRÁFICO 5: CLASIFICACIÓN POR EDADES
-# En Colab se contabilizaron los títulos correspondientes
-# a las categorías 0+, 7+ y 10+, mediante la función
-# value_counts() aplicada a la columna de clasificación
-# por edad de la base de datos.
-# Se utilizó un gráfico circular para mostrar la proporción
-# de contenidos de cada categoría y facilitar la identificación
-# de las opciones disponibles según la edad del público.
-# Esta información complementa el sistema de recomendación,
-# ya que permite considerar la adecuación del contenido
-# a diferentes públicos.
-    margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
-    with p1:
-            st.image("distribucion_puntuaciones_sin_fondo(1)(1).png")
-    with p2: 
-            st.image("grafico_clasificacion(1).png")
+# Gráfico 1: distribución de cortometrajes por género.
+# Permite identificar las categorías con mayor representación
+# dentro del catálogo audiovisual.
+with w1:
+    st.image("generos_representados_sin_fondo(2).png")
+
+# Gráfico 2: distribución de cortometrajes por duración.
+# Permite comparar las frecuencias de los diferentes intervalos
+# de duración establecidos durante el procesamiento en Colab.
+with w2:
+    st.image("duracion_intervalos_colores(1)(1).png")
+
+# Gráfico 3: distribución de la colección por periodos.
+# Permite observar la concentración de títulos según sus
+# respectivos periodos de producción.
+with w3:
+    st.image("coleccion_periodos_sin_fondo(1)(1).png")
+
+
+# ==========================================================
+# VISUALIZACIÓN DE LOS GRÁFICOS CIRCULARES
+# ==========================================================
+
+# Creamos cuatro columnas con proporciones 1:2:2:1.
+# Las columnas laterales sirven como márgenes de separación,
+# mientras que las dos centrales ofrecen mayor espacio para
+# presentar los gráficos circulares de manera centrada.
+margen1, p1, p2, margen2 = st.columns([1, 2, 2, 1])
+
+# Gráfico 4: distribución de puntuaciones.
+# Permite observar la participación de los diferentes rangos
+# de valoración utilizados en el análisis del catálogo.
+with p1:
+    st.image("distribucion_puntuaciones_sin_fondo(1)(1).png")
+
+# Gráfico 5: clasificación de contenidos por edades.
+# Permite visualizar la distribución de los cortometrajes
+# según las categorías de clasificación por edad.
+with p2:
+    st.image("grafico_clasificacion(1).png")
+
+
 #PRIMER MAPA 
 #DISTRIBUCIÓN DE CORTOMETRAJES POR PAÍSES 
     st.markdown("<h2 style='text-align: center; font-size: 100 px; color: #FECDD3;'>🗺️ Distribución de cortometrajes por países</h2>", unsafe_allow_html=True)

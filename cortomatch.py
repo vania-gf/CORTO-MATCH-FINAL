@@ -318,12 +318,12 @@ if opciones == 'MATCH':
         
     st.markdown("<p style='font-size: 20px; color: #FECDD3; text-align: center;'><b>Descubre qué vibra domina el catálogo: desde risas hasta mundos mágicos</b></p>", unsafe_allow_html=True)
     st.image("generos_representados_sin_fondo (2).png", use_container_width=True)
-
-    st.markdown("<p style='font-size: 20px; color: #FECDD3; text-align: center;'><b>⏳ ¿Poco tiempo o un break más largo? Mira cuántos cortos encajan en tu rutina</b></p>", unsafe_allow_html=True)
     st.caption("Muestra cuántos cortometrajes tiene cada género en el catálogo; animación y comedia concentran la mayor parte.")
     
+    st.markdown("<p style='font-size: 20px; color: #FECDD3; text-align: center;'><b>⏳ ¿Poco tiempo o un break más largo? Mira cuántos cortos encajan en tu rutina</b></p>", unsafe_allow_html=True)
     st.image("duracion_intervalos_colores (1) (1).png", use_container_width=True)
     st.caption("Agrupa los cortos según su duración en minutos; la mayoría dura entre 2 y 10 minutos.")
+
     
     st.image("coleccion_periodos_sin_fondo (1) (1).png", use_container_width=True)
     st.caption("Indica cuántos títulos se estrenaron en cada etapa histórica, desde 1929 hasta 2026.")

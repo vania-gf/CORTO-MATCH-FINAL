@@ -316,6 +316,7 @@ if opciones == 'MATCH':
      #y saber cuántos cortos caben en cada tramo de minutos ayuda a fijar expectativas.
      #Admemás, el periodo de estreno (desde 1929 hasta 2026) aporta valor cultural e histórico al evidenciar la evolución de los cortos de Disney, haciendo que explorar la página resulte más interesante.
         
+    st.caption("Descubre que vibra domina el catálogo: dedsde risas hasta mundos mágicos")
     st.image("generos_representados_sin_fondo (2).png", use_container_width=True)
     st.caption("Muestra cuántos cortometrajes tiene cada género en el catálogo; animación y comedia concentran la mayor parte.")
     

@@ -324,7 +324,7 @@ if opciones == 'MATCH':
     st.image("duracion_intervalos_colores (1) (1).png", use_container_width=True)
     st.caption("Agrupa los cortos según su duración en minutos; la mayoría dura entre 2 y 10 minutos.")
 
-    
+    st.markdown("<p style='font-size: 20px; color: #FECDD3; text-align: center;'><b>🍿 Casi 100 años de historias en pocos minutos: mira en qué eras se estrenaron más títulos</b></p>", unsafe_allow_html=True) 
     st.image("coleccion_periodos_sin_fondo (1) (1).png", use_container_width=True)
     st.caption("Indica cuántos títulos se estrenaron en cada etapa histórica, desde 1929 hasta 2026.")
 

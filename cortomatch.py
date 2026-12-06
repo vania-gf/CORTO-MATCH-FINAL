@@ -317,15 +317,15 @@ if opciones == 'MATCH':
      #Admemás, el periodo de estreno (desde 1929 hasta 2026) aporta valor cultural e histórico al evidenciar la evolución de los cortos de Disney, haciendo que explorar la página resulte más interesante.
         
     st.markdown("<p style='font-size: 35px; color: #FECDD3; text-align: center;'><b>Descubre qué vibra domina el catálogo: desde risas hasta mundos mágicos</b></p>", unsafe_allow_html=True)
-    st.image("generos_representados_sin_fondo (2).png", use_container_width=True)
+    st.image("generos_representados_sin_fondo_.png", use_container_width=True)
     st.caption("Muestra cuántos cortometrajes tiene cada género en el catálogo; animación y comedia concentran la mayor parte.")
     
     st.markdown("<p style='font-size: 35px; color: #FECDD3; text-align: center;'><b>⏳ ¿Poco tiempo o un break más largo? Mira cuántos cortos encajan en tu rutina</b></p>", unsafe_allow_html=True)
-    st.image("duracion_intervalos_colores (1) (1).png", use_container_width=True)
+    st.image("duracion_intervalos_colores_.png", use_container_width=True)
     st.caption("Agrupa los cortos según su duración en minutos; la mayoría dura entre 2 y 10 minutos.")
 
     st.markdown("<p style='font-size: 35px; color: #FECDD3; text-align: center;'><b>🍿 Casi 100 años de historias en pocos minutos: mira en qué eras se estrenaron más títulos</b></p>", unsafe_allow_html=True) 
-    st.image("coleccion_periodos_sin_fondo (1) (1).png", use_container_width=True)
+    st.image("coleccion_periodos_sin_fondo_.png", use_container_width=True)
     st.caption("Indica cuántos títulos se estrenaron en cada etapa histórica, desde 1929 hasta 2026.")
 
     # VISUALIZACIÓN DE LOS GRÁFICOS CIRCULARES
@@ -334,11 +334,11 @@ if opciones == 'MATCH':
      #Por su parte, la clasificación por edad es esencial para saber qué proporción del catálogo es apta para todo público o para públicos específicos, facilitando tanto a jóvenes como a padres o acompañantes elegir contenido adecuado y seguro en cuestión de segundos.
     
     st.markdown("<p style='font-size: 35px; color: #FECDD3; text-align: center;'><b>✨ ¿Vale la pena darle play? Descubre qué porcentaje de cortos alcanza las mejores notas</b></p>", unsafe_allow_html=True) 
-    st.image("distribucion_puntuaciones_sin_fondo (1) (1).png", use_container_width=True)
+    st.image("distribucion_puntuaciones_sin_fondo_.png", use_container_width=True)
     st.caption("Resume el porcentaje de cortometrajes según su rango de puntuación (de 0 a 10).")
 
     st.markdown("<p style='font-size: 35px; color: #FECDD3; text-align: center;'><b>🧸 Desde los más peques hasta públicos más grandes: así se reparte la edad recomendada en los cortos</b></p>", unsafe_allow_html=True) 
-    st.image("grafico_clasificacion_sin_fondo.png", use_container_width=True)
+    st.image("grafico_clasificacion_edad_.png", use_container_width=True)
     st.caption("Muestra el porcentaje de títulos por edad recomendada; la mayoría es apta para todo público (+0 años).")
 
 

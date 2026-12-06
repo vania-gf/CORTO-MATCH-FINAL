@@ -338,7 +338,7 @@ if opciones == 'MATCH':
     st.caption("Resume el porcentaje de cortometrajes según su rango de puntuación (de 0 a 10).")
 
     st.markdown("<p style='font-size: 35px; color: #FECDD3; text-align: center;'><b>🧸 Desde los más peques hasta públicos más grandes: así se reparte la edad recomendada en los cortos</b></p>", unsafe_allow_html=True) 
-    st.image("grafico_clasificacion.png", use_container_width=True)
+    st.image("grafico_clasificacion_sin_fondo (1).png", use_container_width=True)
     st.caption("Muestra el porcentaje de títulos por edad recomendada; la mayoría es apta para todo público (+0 años).")
 
 

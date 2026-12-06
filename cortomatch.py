@@ -28,6 +28,32 @@ with st.sidebar:
 # Quitamos los espacios invisibles que podrían haber al inicio o final de los nombres de nuestras columnas
     datos.columns = datos.columns.str.strip()
 
+# Carga el archivo de excel y selecciona la primera hoja del archivo para leer sus celdas
+# Sacamos los links de los cortos en Disney+
+# Openpyxl nos permite sacar la dirección de cada corto.
+    hoja = load_workbook("BASEDEDATOS.xlsx").active 
+    encabezados = []
+    for celda in hoja[1]:
+        encabezados.append(str(celda.value).strip())
+        
+# Indicamos la posición de los links en nuestra tabla 
+    posicion_link = encabezados.index("Link plataforma")
+# Creamos una lista para los links y recurrimos al buble for y a iter_rows, que recorre el archivo excel a partir de las fila 2 por (min_row=2) 
+    lista_links = []
+    for fila in hoja.iter_rows(min_row=2):
+        celda = fila[posicion_link]
+        link = ""
+        if celda.hyperlink is not None and celda.hyperlink.target is not None: # Esta condición nos permite comprobar si la celda contiene un enlace que nos dirija a un sitio web.
+            link = str(celda.hyperlink.target)
+        elif celda.value is not None: 
+            link = str(celda.value)  # si no hay una dirección, se usrá el texto de la celda
+        lista_links.append(link.strip())
+# Establecemos la condición que solo se reemplazara si la cantidad de links coincide con la 
+#cantidad de filas de la tabla
+    if len(lista_links) == len(datos):
+        datos["Link plataforma"] = lista_links
+
+
 # Indicamos el título de la ventana principal y personalizamos el color, tamaño, ubicación. 
 #Del mismo modo, personalizamos la frase de bienvenida que va debajo del título e imagen.
 if opciones == 'MATCH':
@@ -58,34 +84,6 @@ if opciones == 'MATCH':
 # Guardamos las listas como columnas 
     datos["minutos"] = lista_minutos
     datos["intervalos"] = lista_intervalos_contados
-
-# Creamos una columna de dialogos y los clasificamos en tres tipos
-#ya que nuestra columna contenia textos un poco largos y no se adecuaban a lo que queriamos
-#mostrar en nuestra barra de filtrado final
-    lista_especificaciones_limpias = []
-# Establecemos bucle for para los datos de Especificaciones. Se revisaran las condiciones(if, eleif, else) en cada vuelta del bucle.
-    for texto in datos["Especificaciones"]:
-        texto_minuscula = str(texto).lower() 
-        texto_minuscula = texto_minuscula.replace(" ", " ") # se quitan espacios dobles
-
-    # Establecemos las condiciones del blucle
-        if "no contiene" in texto_minuscula or "sin diálogos" in texto_minuscula:
-            lista_especificaciones_limpias.append("Sin diálogos")
-        elif "narración" in texto_minuscula:
-            lista_especificaciones_limpias.append("Con narración")
-        else:
-            lista_especificaciones_limpias.append("Con diálogos")
-
-#Guardamos la lista nueva como una columna en nuestra tabla
-    datos["dialogo_limpio"]=lista_especificaciones_limpias
-
-# Carga el archivo de excel y selecciona la primera hoja del archivo para leer sus celdas
-# Sacamos los links de los cortos en Disney+
-# Openpyxl nos permite sacar la dirección de cada corto.
-    hoja = load_workbook("BASEDEDATOS.xlsx").active 
-    encabezados = []
-    for celda in hoja[1]:
-        encabezados.append(str(celda.value).strip())
         
 # Indicamos la posición de los links en nuestra tabla 
     posicion_link = encabezados.index("Link plataforma")

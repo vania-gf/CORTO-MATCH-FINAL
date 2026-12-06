@@ -374,10 +374,8 @@ if opciones == 'MATCH':
     # Mostramos el mapa interactivo en la aplicación.
     components.html(html_content, height=600)
 
-
 # Desarrollo de la segunda sección 
-# Espacio interactivo para que el usuario participe
-
+# Creamos un espacio interactivo para que el usuario juegue
 elif opciones == '¡CORTEN!':
     st.markdown("<h1 style='text-align: center; font-size: 70px; color: #FBCED5'>¡ADIVINA EL CORTO!</h1>", unsafe_allow_html=True)
     st.write("Adivina el título del corto. Si no lo logras, **¡TE LO RECOMENDAMOS!**")
@@ -498,7 +496,7 @@ elif opciones == '¡CORTEN!':
         
     # Indicamos que se de una pista al usuario
     fila_corto = datos[datos["Títulos"].astype(str).str.strip() == palabra_secreta].iloc[0]
-    st.caption(f"**Pista:** {fila_corto['Género']}")
+    st.caption(f"Pista: género {fila_corto['Género']}")
     
     st.markdown(
         f"<div style='text-align: center; font-size: 34px; letter-spacing: 4px; white-space: pre-wrap; color:#FFCED4;'>{palabra_mostrada}</div>", unsafe_allow_html=True)
@@ -537,4 +535,3 @@ elif opciones == '¡CORTEN!':
             st.session_state["letras_adivinadas"] = [] #Tenemos que vaciar la lista de letras ya adivinadas 
             st.session_state["intentos"] = 0  #Tenemos que reestablecer a 0 los intentos para que haya otra vez 5 intentos 
             st.rerun() #Y con esto volvemos a ejecutar el programa 
-
